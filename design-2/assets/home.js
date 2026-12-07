@@ -17,24 +17,34 @@ const T = [
 const li = (dup) => T.map(([d, t]) => `<li${dup ? ' class="dup" aria-hidden="true"' : ''}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="${d}"/></svg>${t}</li>`).join('');
 $('trust').innerHTML = `<ul class="trust-t" aria-label="Why Monèshrey">${li(false)}${li(true)}</ul>`;
 
-/* shade wall: arched frames, every shade on real lips */
-$('arches').innerHTML = S.map((s, i) => `
-<article class="arch rv" style="--d:${(i % 4) * 70}ms">
-  <a class="ar-img" href="${url.shade(s)}" aria-label="${s.n} — view shade">
-    <img src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:600px) 70vw, (max-width:900px) 45vw, 24vw" alt="${s.n} worn on lips" loading="lazy">
-    <img class="ar-pk" src="${pk(s, 400)}" alt="" loading="lazy">
-    ${s.tag ? `<span class="ar-tag ui">${s.tag}</span>` : ''}
-  </a>
-  <div class="ar-meta">
-    <h3><i style="background:${s.c}"></i>${s.n}</h3>
+/* shade wall: eight lip panels in one row; the open one shows the shade */
+const sw = $('swall');
+sw.innerHTML = S.map((s, i) => `
+<article class="sp${i === 0 ? ' on' : ''}" role="listitem" data-i="${i}" style="--c:${s.c}">
+  <img class="sp-lip" src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:700px) 100vw, 46vw" alt="${s.n} worn on lips" loading="lazy">
+  <button class="sp-tab" aria-expanded="${i === 0}" aria-label="Show ${s.n}"><span class="ui">${String(i + 1).padStart(2, '0')}</span><b>${s.n}</b></button>
+  <div class="sp-info">
+    ${s.tag ? `<span class="sp-tag ui">${s.tag}</span>` : ''}
+    <h3>${s.n}</h3>
     <p>${s.t}</p>
-    <div class="ar-buy"><span class="ar-pr">₹520<s>₹650</s></span><button class="ar-add" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add</button></div>
+    <div class="sp-buy">
+      <span class="sp-pr">₹520<s>₹650</s></span>
+      <button class="pill solid light-s" data-add="${s.i}">Add to bag</button>
+      <a class="lnk" href="${url.shade(s)}">View shade <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </article>`).join('');
+const spOpen = el => {
+  if (!el || el.classList.contains('on')) return;
+  sw.querySelectorAll('.sp').forEach(p => { const on = p === el; p.classList.toggle('on', on); p.querySelector('.sp-tab').setAttribute('aria-expanded', on); });
+};
+sw.addEventListener('click', e => { const t = e.target.closest('.sp-tab'); if (t) spOpen(t.closest('.sp')); });
+if (matchMedia('(hover:hover) and (min-width:701px)').matches)
+  sw.querySelectorAll('.sp').forEach(p => p.addEventListener('mouseenter', () => spOpen(p)));
 $('waTry').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
 
 /* manifesto + trio + season images */
-pic($('maniImg'), 'lip-drip', '(max-width:900px) 100vw, 40vw', [800, 1400, 2000]);
+pic($('maniImg'), 'lip-drip', '(max-width:900px) 100vw, 42vw', [800, 1400, 2000]);
 pic($('trioImg'), 'trio', '100vw', [800, 1600, 2400]);
 
 /* trio builder */

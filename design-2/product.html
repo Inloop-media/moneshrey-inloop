@@ -20,7 +20,7 @@
 
   <main>
     <section class="pdp">
-      <div>
+      <div class="pdp-g">
         <div class="gal" id="gal" aria-label="Product photos"></div>
         <div class="dots" id="dots" aria-hidden="true"></div>
       </div>
@@ -186,6 +186,20 @@ const ld = document.createElement('script'); ld.type = 'application/ld+json';
 ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: `${s.n} Liquid Matte Lipstick`, brand: { '@type': 'Brand', name: 'Monèshrey' }, image: location.origin + pk(s, 1400), description: s.d[0], offers: { '@type': 'Offer', priceCurrency: 'INR', price: s.price, availability: 'https://schema.org/InStock' } });
 document.head.appendChild(ld);
 reveal();
+})();
+</script>
+<script>
+/* photos and details scroll together: each column scrolls until its bottom
+   reaches the screen bottom, then holds while the longer one finishes */
+(() => {
+  const cols = [document.querySelector('.pdp-g'), document.getElementById('buy')];
+  const set = () => {
+    const desk = innerWidth > 900, head = 100;
+    cols.forEach(c => { c.style.top = desk ? Math.min(head, innerHeight - c.offsetHeight - 24) + 'px' : ''; });
+  };
+  addEventListener('resize', set); addEventListener('load', set);
+  new ResizeObserver(set).observe(document.getElementById('buy'));
+  new ResizeObserver(set).observe(document.querySelector('.pdp-g'));
 })();
 </script>
 </body>
