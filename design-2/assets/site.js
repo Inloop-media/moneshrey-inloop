@@ -11,6 +11,8 @@ const CFG = {
   EMAIL: 'moneshrey@gmail.com',  // from the live Contact page; the brief recommends a brand address
   PHONE: '',                     // customer-care number; empty hides it
   RESPONSE: 'within 24 hours',   // promised reply time
+  POPUP_DELAY: 18,               // seconds before the sign-up pop-up (0 turns it off)
+  POPUP_OFFER: 'Get 10% off your first order',  // the brief's suggestion: confirm the offer before launch
   INSTAGRAM: 'https://www.instagram.com/moneshreyy/',
   CHECKOUT: 'https://moneshrey.in/cart',
   ADDRESS: '84A/B-1, Sector-5, Akash Plaza, Rajendra Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201005, India',
@@ -116,7 +118,7 @@ document.querySelectorAll('[data-nav]').forEach(el => {
 const isHome = document.body.dataset.page === 'home';
 const chrome = `
 ${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button><img src="${LOGO}" alt="Monèshrey" width="94" height="20"><a href="/design-2/shop">Shop</a><a href="/design-2/find-your-shade">Find your shade</a><a href="/design-2/trio">The Trio</a><a class="bag" href="#" data-bag aria-controls="bagD">Bag <span class="bc">0</span></a></div>` : ''}
-<a class="wa ui" id="waF" href="#" target="_blank" rel="noopener" aria-label="Ask us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Ask about your shade</span></a>
+<a class="wa ui" id="waF" href="#" target="_blank" rel="noopener" aria-label="Ask us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Confused about your shade? Ask us</span></a>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
   <div class="dr-in">
     <div class="dr-top"><img src="${LOGO}" alt="Monèshrey"><button class="ui" data-close>Close</button></div>
@@ -165,6 +167,7 @@ if (foot) foot.outerHTML = `
         <button class="pill solid" type="submit">Subscribe</button>
       </form>
       <div class="ok" id="ok" role="status"></div>
+      <p class="wa-join">Prefer WhatsApp? <a id="waJoin" href="/design-2/contact">Get new drops and offers on WhatsApp →</a></p>
     </div>
   </div>
   <div class="cols">
@@ -195,6 +198,45 @@ const mkDrawer = (el, openers) => {
 const menu = mkDrawer($('drawer'), [...document.querySelectorAll('.menu,.mm')]);
 matchMedia('(min-width:901px)').addEventListener('change', e => { if (e.matches) menu.close(); });
 const bagD = mkDrawer($('bagD'), [...document.querySelectorAll('[data-bag]')]);
+
+/* ---- sign-up pop-up (brief): after a delay or when leaving the page; never over the first screen on a phone; once per visitor ---- */
+let popSeen = false;
+try { popSeen = !!localStorage.getItem('mb_pop'); } catch (e) { popSeen = false; }
+if (!popSeen && CFG.POPUP_DELAY) {
+  document.body.insertAdjacentHTML('beforeend', `
+<div class="drawer pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popH" inert>
+  <div class="pop-in">
+    <div class="pop-img"><img src="/images/campaign/trio-800.webp" alt=""></div>
+    <div class="pop-tx">
+      <button class="pop-x" data-close aria-label="Close">×</button>
+      <span class="ui eyebrow">Join the list</span>
+      <h2 class="disp" id="popH">${CFG.POPUP_OFFER}</h2>
+      <p>New shades first, shade advice and members-only offers. No spam, unsubscribe any time.</p>
+      <!-- Posts to Shopify's customer form; on the Shopify theme replace with {% form 'customer' %} -->
+      <form id="popF" class="pop-f" method="post" action="https://moneshrey.in/contact#contact_form" accept-charset="UTF-8" target="_blank">
+        <input type="hidden" name="form_type" value="customer"><input type="hidden" name="contact[tags]" value="newsletter,popup">
+        <input type="email" name="contact[email]" required placeholder="Email address" aria-label="Email address" autocomplete="email">
+        <input type="tel" name="contact[phone]" placeholder="WhatsApp number (optional)" aria-label="WhatsApp number (optional)" autocomplete="tel">
+        <button class="pill solid" type="submit">Claim my offer</button>
+      </form>
+      <p class="ok" id="popOk" role="status"></p>
+      <button class="pop-no ui" data-close>No thanks</button>
+    </div>
+  </div>
+</div>`);
+  const pop = $('pop'), popD = mkDrawer(pop, []);
+  let fired = false, timeUp = false;
+  const isPhone = matchMedia('(max-width:600px)').matches;
+  const fire = () => {
+    if (fired || document.querySelector('.drawer.on, .vw.on')) return;
+    fired = true; popD.open();
+    try { localStorage.setItem('mb_pop', '1'); } catch (e) { /* private mode */ }
+  };
+  setTimeout(() => { timeUp = true; if (!isPhone || scrollY > innerHeight * 0.9) fire(); }, CFG.POPUP_DELAY * 1000);
+  if (isPhone) addEventListener('scroll', () => { if (timeUp && scrollY > innerHeight * 0.9) fire(); }, { passive: true });
+  else document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0) fire(); });
+  $('popF').addEventListener('submit', () => { $('popOk').textContent = 'Thank you — your welcome offer is on its way.'; });
+}
 
 /* ---- bag (saved in this browser so it follows you between pages) ---- */
 let bag = [];
@@ -229,6 +271,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-add]
 /* ---- WhatsApp button: appears once you scroll ---- */
 const waF = $('waF');
 waF.href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
+if ($('waJoin')) $('waJoin').href = wa('Hi Monèshrey! Please add me to your WhatsApp list for new drops and offers.');
 if (!CFG.WA_NUMBER) waF.removeAttribute('target');
 const heroEl = $('hero');
 if (heroEl) new IntersectionObserver(([en]) => waF.classList.toggle('on', !en.isIntersecting)).observe(heroEl);

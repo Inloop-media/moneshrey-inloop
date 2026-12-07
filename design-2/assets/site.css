@@ -772,3 +772,45 @@ details[open]::details-content{block-size:auto}
 .dr-fam a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:30px;color:var(--ox)}
 .dr-fam a i{order:-1;width:10px;height:10px;border-radius:50%}
 @media (min-width:901px) and (max-width:1199px){.nav .r a.fys{display:none}}
+
+
+/* =====================================================================
+   BRIEF ADDITIONS: seasonal banner, sign-up pop-up, small helpers
+   ===================================================================== */
+.season{display:grid;grid-template-columns:1fr 1fr;min-height:min(70vh,640px);background:var(--ox);color:var(--cream)}
+.season[hidden]{display:none}
+.season .pic{position:relative;overflow:hidden}
+.season .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.season .txt{padding:var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(16px,1.8vw,24px)}
+.season .eyebrow{color:var(--blush)}
+.season h2{color:var(--cream);font-size:clamp(42px,4.8vw,80px)}
+.season p{margin:0;max-width:440px;color:rgba(255,250,247,.8);font-size:16px}
+.season .pill.solid{background:var(--cream);border-color:var(--cream);color:var(--ox)}
+.season .pill.solid:hover{background:var(--blush);border-color:var(--blush)}
+.sea-sh{display:flex;flex-wrap:wrap;gap:8px}
+.sea-sh a{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 8px;border:1px solid rgba(255,250,247,.3);border-radius:30px;font:500 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--cream);transition:border-color .3s}
+.sea-sh a:hover{border-color:var(--cream)}
+.sea-sh i{width:22px;height:22px;border-radius:50%}
+.faq-ft{display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:28px}
+.deliv{margin:-6px 0 0;color:var(--ox)}
+.tone-l{justify-self:start}
+.wa-join{margin:12px 0 0;font-size:13px;color:var(--ink)}
+.wa-join a{color:var(--ox);border-bottom:1px solid currentColor}
+/* pop-up (uses the drawer behaviour for open, close, focus and Escape) */
+.pop{display:grid;place-items:center;padding:16px;z-index:96}
+.pop-in{position:relative;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:1fr 1.1fr;background:var(--cream);border-radius:var(--r);box-shadow:0 40px 90px -40px rgba(20,9,11,.7);transform:translateY(24px) scale(.98);transition:transform .55s var(--ease)}
+.drawer.on .pop-in{transform:none}
+.pop-img{position:relative;min-height:420px}
+.pop-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pop-tx{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.pop-tx h2{font-size:clamp(34px,3.4vw,48px)}
+.pop-tx p{margin:0;font-size:14.5px}
+.pop-x{position:absolute;top:10px;right:14px;width:40px;height:40px;font-size:26px;line-height:1;color:var(--ox)}
+.pop-f{display:grid;gap:10px}
+.pop-f input{height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;font:16px var(--ui);color:var(--ink)}
+.pop-f input:focus{outline:none;border-color:var(--ox)}
+.pop-f .pill{height:50px}
+.pop-no{align-self:flex-start;color:var(--mute);border-bottom:1px solid currentColor;padding-bottom:2px}
+.pop .ok{margin:0;color:var(--ox);font-size:14px;min-height:0}
+@media (max-width:900px){.season{grid-template-columns:1fr}.season .pic{aspect-ratio:1/1.05}}
+@media (max-width:600px){.pop-in{grid-template-columns:1fr}.pop-img{min-height:0;aspect-ratio:16/10}}

@@ -42,6 +42,8 @@
           <button class="pill solid" id="add" type="button"></button>
         </div>
         <a class="upsell-b" id="ups" href="/design-2/trio"><span>Add 2 more shades for <b>₹999</b> — build your trio</span><span aria-hidden="true">→</span></a>
+        <p class="deliv ui" id="deliv"></p>
+        <a class="lnk tone-l" href="#onlip">See it on your skin tone <span aria-hidden="true">↓</span></a>
         <div class="pin">
           <span class="ui">Check delivery</span>
           <form id="pinF" novalidate><input id="pinI" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Enter your pincode" aria-label="Pincode"><button type="submit">Check</button></form>
@@ -52,7 +54,7 @@
       </aside>
     </section>
 
-    <section class="onlip">
+    <section class="onlip" id="onlip">
       <div class="im reveal"><img id="olImg" alt="" loading="lazy"></div>
       <div class="tx rv">
         <span class="ui eyebrow">On real lips</span>
@@ -139,6 +141,7 @@ $('assure').innerHTML = [
   ['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1', `Usually delivered in ${CFG.DELIVERY_DAYS} days`],
   ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z M9 12l2 2 4-4', 'Damaged or wrong item? We’ll replace it'],
 ].filter(Boolean).map(([d, t]) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
+$('deliv').textContent = `${CFG.COD ? 'COD available · ' : ''}Delivery by ${eta}`;
 $('waP').href = wa(`Hi Monèshrey! Is ${s.n} right for my skin tone?`);
 if (!CFG.WA_NUMBER) $('waP').firstChild.textContent = 'Ask us ';
 

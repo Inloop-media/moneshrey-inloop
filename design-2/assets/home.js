@@ -4,7 +4,15 @@ const { S, $, lip, pk, pic, wa, card, note, addShade, addTrio, reviewsHTML, faqH
 
 requestAnimationFrame(() => $('hero').classList.add('on'));
 pic($('s1img'), 'model', '(max-width:600px) 100vw, 50vw', [800, 1400, 2000, 2800]);
-pic($('s2img'), 'hearts', '(max-width:600px) 100vw, 50vw', [800, 1600]);
+pic($('s2img'), 'trio', '(max-width:600px) 100vw, 50vw', [800, 1600, 2400]);
+/* seasonal banner: shown until its end date, then it hides itself */
+const sea = $('season');
+if (sea && new Date() <= new Date(sea.dataset.until + 'T23:59:59')) {
+  sea.hidden = false;
+  pic($('s5img'), 'pinkmodel', '(max-width:600px) 100vw, 50vw', [800, 1620]);
+  $('seaSh').innerHTML = ['Bronze Flame', 'Chocolate Obsessed', 'Dusky Petal'].map(n => { const s = S.find(x => x.n === n); return `<a href="${MB.url.shade(s)}"><i style="background:${s.c}"></i>${s.n}</a>`; }).join('');
+}
+if ($('waFaq')) $('waFaq').href = MB.wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
 pic($('s3img'), 'lip-drip', '(max-width:600px) 100vw, 50vw', [800, 1400, 2000, 2205]);
 pic($('s4img'), 'noughts-crosses', '(max-width:600px) 100vw, (max-width:900px) 50vw, 45vw', [800, 1600]);
 
