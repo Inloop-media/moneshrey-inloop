@@ -75,9 +75,9 @@ const FAQ = [
 /* ---- helpers ---- */
 const $ = id => document.getElementById(id);
 const fmt = n => '₹' + n.toLocaleString('en-IN');
-const lip = (s, w) => `/images/lips/${s.slug}-${w}.webp`;            // on-lip swatch 900 / 1600
-const pk = (s, w, v = '') => `/images/products/${s.slug}${v}-${w}.webp`; // pack shot 400 / 800 / 1400 (v = '-open')
-const img = (n, ws) => ({ src: `/images/campaign/${n}-${ws[1] || ws[0]}.webp`, srcset: ws.map(w => `/images/campaign/${n}-${w}.webp ${w}w`).join(', ') });
+const lip = (s, w) => `/images-hd/lips/${s.slug}-${w}.webp`;            // on-lip swatch 900 / 1600
+const pk = (s, w, v = '') => `/images-hd/products/${s.slug}${v}-${w}.webp`; // pack shot 400 / 800 / 1400 (v = '-open')
+const img = (n, ws) => ({ src: `/images-hd/campaign/${n}-${ws[1] || ws[0]}.webp`, srcset: ws.map(w => `/images-hd/campaign/${n}-${w}.webp ${w}w`).join(', ') });
 const wa = t => CFG.WA_NUMBER ? `https://wa.me/${CFG.WA_NUMBER}?text=${encodeURIComponent(t)}` : '/design-2/contact';
 const bySlug = slug => S.find(s => s.slug === slug);
 const byName = n => S.find(s => s.n === n) || S[0];
@@ -88,7 +88,7 @@ const url = {
 const eta = new Date(Date.now() + CFG.DELIVERY_DAYS * 864e5).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const cur = href => (href === path ? ' aria-current="page"' : '');
-const LOGO = '/images/brand/logo-600.webp';
+const LOGO = '/images-hd/brand/logo-600.webp';
 
 /* ---- product card (used on Home, Shop and product pages) ---- */
 const card = s => `
@@ -206,7 +206,7 @@ if (!popSeen && CFG.POPUP_DELAY) {
   document.body.insertAdjacentHTML('beforeend', `
 <div class="drawer pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popH" inert>
   <div class="pop-in">
-    <div class="pop-img"><img src="/images/campaign/trio-800.webp" alt=""></div>
+    <div class="pop-img"><img src="/images-hd/campaign/trio-800.webp" alt=""></div>
     <div class="pop-tx">
       <button class="pop-x" data-close aria-label="Close">×</button>
       <span class="ui eyebrow">Join the list</span>

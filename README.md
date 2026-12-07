@@ -9,7 +9,7 @@ The home page (`/`) is a picker with one card per design. Each design is a compl
 | Folder | Design | What it is |
 |---|---|---|
 | `design-1/` | 1 · The Editorial | The demo as it was live on 21 Nov 2026: white editorial page, four-slide hero carousel, creator reels in the hero, dark footer |
-| `design-2/` | 2 · The Vanity | The audit's revamp direction: wine-black and powder pink, serif + sans, rounded panels, lip try-on, reviews, creator reels |
+| `design-2/` | 2 · The Atelier | The audit's revamp direction, built to the brief: full-bleed editorial layout, arched shade wall, Build-your-trio banner, wedding-season banner, reviews, creator reels, delayed sign-up pop-up |
 
 Inside each folder the pages are the same:
 
@@ -22,7 +22,9 @@ Inside each folder the pages are the same:
 | `/design-N/find-your-shade` | `find-your-shade.html` | 3-question shade quiz |
 | `/design-N/about`, `/contact`, `/help` | | Brand story, contact, help centre |
 
-Clean URLs and the `/design-N/shades/*` routes come from `vercel.json`. Photography in `images/` is shared by both designs; `previews/` holds the card images.
+Clean URLs and the `/design-N/shades/*` routes come from `vercel.json`. `previews/` holds the card images.
+
+**Photography.** Design 1 uses `images/`. Design 2 uses `images-hd/`: the same photos upscaled locally with Real-ESRGAN (Qualcomm's ONNX build of realesr-general-x4v3) with the colour locked to the original, so every lipstick shade stays as photographed.
 
 ## Shared files per design
 

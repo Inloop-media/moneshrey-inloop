@@ -1,61 +1,41 @@
-/* Homepage: product grid, try-on, trio builder, reels, reviews, FAQ */
+/* Design 2 homepage: shade wall, manifesto, trio, season, reviews, reels, FAQ */
 (() => {
-const { S, $, lip, pk, pic, wa, card, note, addShade, addTrio, reviewsHTML, faqHTML } = window.MB;
+const { S, CFG, $, lip, pk, pic, wa, url, note, addShade, addTrio, REV, byName, faqHTML, reveal } = window.MB;
 
 requestAnimationFrame(() => $('hero').classList.add('on'));
-pic($('s1img'), 'model', '(max-width:600px) 100vw, 50vw', [800, 1400, 2000, 2800]);
-pic($('s2img'), 'trio', '(max-width:600px) 100vw, 50vw', [800, 1600, 2400]);
-/* seasonal banner: shown until its end date, then it hides itself */
-const sea = $('season');
-if (sea && new Date() <= new Date(sea.dataset.until + 'T23:59:59')) {
-  sea.hidden = false;
-  pic($('s5img'), 'pinkmodel', '(max-width:600px) 100vw, 50vw', [800, 1620]);
-  $('seaSh').innerHTML = ['Bronze Flame', 'Chocolate Obsessed', 'Dusky Petal'].map(n => { const s = S.find(x => x.n === n); return `<a href="${MB.url.shade(s)}"><i style="background:${s.c}"></i>${s.n}</a>`; }).join('');
-}
-if ($('waFaq')) $('waFaq').href = MB.wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
-pic($('s3img'), 'lip-drip', '(max-width:600px) 100vw, 50vw', [800, 1400, 2000, 2205]);
-pic($('s4img'), 'noughts-crosses', '(max-width:600px) 100vw, (max-width:900px) 50vw, 45vw', [800, 1600]);
-
-/* mini header appears once the hero scrolls away */
 new IntersectionObserver(([en]) => $('mini').classList.toggle('on', !en.isIntersecting), { threshold: 0 }).observe($('hero'));
 
+/* trust strip (brief): cruelty free · paraben free · fragrance free · COD */
+const T = [
+  ['M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2', 'Made for Indian skin'],
+  ['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Zm0 2.3V8l2.6 1.6', 'Up to 16-hour wear'],
+  ['M8 1.5S3.5 6.6 3.5 9.7a4.5 4.5 0 0 0 9 0C12.5 6.6 8 1.5 8 1.5Z', 'Waterproof'],
+  ['M2.5 13.5c0-6 4-10 11-11-1 7-5 11-11 11Zm0 0 6-6', 'Paraben & fragrance free'],
+  ['M8 13.6S2 10 2 5.9A3.2 3.2 0 0 1 8 4.3a3.2 3.2 0 0 1 6 1.6C14 10 8 13.6 8 13.6Z', 'Cruelty free'],
+  ...(CFG.COD ? [['M1.5 4h13v8.5h-13zM8 6.4a1.8 1.8 0 1 0 0 3.7 1.8 1.8 0 0 0 0-3.7Z', 'Cash on delivery']] : []),
+];
+const li = (dup) => T.map(([d, t]) => `<li${dup ? ' class="dup" aria-hidden="true"' : ''}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="${d}"/></svg>${t}</li>`).join('');
+$('trust').innerHTML = `<ul class="trust-t" aria-label="Why Monèshrey">${li(false)}${li(true)}</ul>`;
 
-/* drag-to-scroll + progress bar for swipe rails */
-const dragify = (el, bar) => {
-  let down = false, x0 = 0, s0 = 0, moved = 0;
-  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; x0 = e.clientX; s0 = el.scrollLeft; el.classList.add('drag'); });
-  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; moved = Math.abs(dx); el.scrollLeft = s0 - dx; });
-  addEventListener('pointerup', () => { if (!down) return; down = false; el.classList.remove('drag'); });
-  el.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
-  const upd = () => { const m = el.scrollWidth - el.clientWidth; const vis = Math.min(1, el.clientWidth / el.scrollWidth); bar.style.width = (vis * 100) + '%'; bar.style.transform = `translateX(${m > 0 ? (el.scrollLeft / m) * (1 / vis - 1) * 100 : 0}%)`; };
-  el.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-};
+/* shade wall: arched frames, every shade on real lips */
+$('arches').innerHTML = S.map((s, i) => `
+<article class="arch rv" style="--d:${(i % 4) * 70}ms">
+  <a class="ar-img" href="${url.shade(s)}" aria-label="${s.n} — view shade">
+    <img src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:600px) 70vw, (max-width:900px) 45vw, 24vw" alt="${s.n} worn on lips" loading="lazy">
+    <img class="ar-pk" src="${pk(s, 400)}" alt="" loading="lazy">
+    ${s.tag ? `<span class="ar-tag ui">${s.tag}</span>` : ''}
+  </a>
+  <div class="ar-meta">
+    <h3><i style="background:${s.c}"></i>${s.n}</h3>
+    <p>${s.t}</p>
+    <div class="ar-buy"><span class="ar-pr">₹520<s>₹650</s></span><button class="ar-add" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add</button></div>
+  </div>
+</article>`).join('');
+$('waTry').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
 
-/* try-on list */
-let cur = -1, front = 'lipA';
-const lipW = () => $('lipcol').clientWidth * Math.min(2, devicePixelRatio || 1) > 900 ? 1600 : 900;
-const show = i => {
-  if (i === cur) return; cur = i; const s = S[i];
-  const back = front === 'lipA' ? 'lipB' : 'lipA', im = $(back);
-  const swap = () => { im.onload = null; if (cur !== i) return; im.style.opacity = 1; $(front).style.opacity = 0; front = back; };
-  im.onload = swap;
-  im.src = lip(s, lipW()); im.alt = s.n + ' on lips'; if (im.complete && im.naturalWidth) swap();
-  $('capN').textContent = s.n; $('capE').textContent = s.t; $('capC').textContent = (i + 1) + ' / ' + S.length;
-  $('waTry').href = wa(`Hi Monèshrey! Would ${s.n} suit my skin tone?`);
-  document.querySelectorAll('.row').forEach((r, j) => r.classList.toggle('act', j === i));
-};
-$('rows').innerHTML = S.map((s, i) => `
-<div class="row" data-i="${i}" tabindex="0" role="button" aria-label="Show ${s.n}">
-  <div class="th"><img src="${pk(s, 400)}" alt="" loading="lazy"></div>
-  <div><div class="nm"><i style="background:${s.c}"></i>${s.n}</div><small>${s.t}</small></div>
-  <div class="r"><span class="p">₹520<s>₹650</s></span><button class="pill" data-add="${i}">Add</button></div>
-</div>`).join('');
-const rows = $('rows');
-rows.addEventListener('mouseover', e => { const r = e.target.closest('.row'); if (r) show(+r.dataset.i); });
-rows.addEventListener('click', e => { if (e.target.closest('[data-add]')) return; const r = e.target.closest('.row'); if (r) show(+r.dataset.i); });
-rows.addEventListener('keydown', e => { const r = e.target.closest('.row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(+r.dataset.i); } });
-show(0);
-new IntersectionObserver(([en], o) => { if (en.isIntersecting) { const w = lipW(); S.forEach(s => { const i = new Image(); i.src = lip(s, w); }); o.disconnect(); } }, { rootMargin: '600px' }).observe($('try'));
+/* manifesto + trio + season images */
+pic($('maniImg'), 'lip-drip', '(max-width:900px) 100vw, 40vw', [800, 1400, 2000]);
+pic($('trioImg'), 'trio', '100vw', [800, 1600, 2400]);
 
 /* trio builder */
 let trio = [];
@@ -69,9 +49,39 @@ $('slots').addEventListener('click', e => { const b = e.target.closest('.slot.fu
 $('trioAdd').addEventListener('click', () => { if (trio.length < 3) return; addTrio(trio); trio = []; drawTrio(); });
 drawTrio();
 
-/* reviews + faq */
-$('qs').innerHTML = reviewsHTML();
+/* seasonal banner: shown until its end date, then it hides itself */
+const sea = $('season');
+if (sea && new Date() <= new Date(sea.dataset.until + 'T23:59:59')) {
+  sea.hidden = false;
+  pic($('seasonImg'), 'pinkmodel', '(max-width:900px) 100vw, 60vw', [800, 1620]);
+  $('seaSh').innerHTML = ['Bronze Flame', 'Chocolate Obsessed', 'Dusky Petal'].map(n => { const s = byName(n); return `<a href="${url.shade(s)}"><i style="background:${s.c}"></i>${s.n}</a>`; }).join('');
+}
+
+/* reviews: one at a time */
+let ri = 0, rt;
+const drawRev = () => {
+  const r = REV[ri], s = byName(r.s);
+  $('r2').innerHTML = `<figure class="r2-q"><span class="st" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“${r.q}”</blockquote><figcaption class="ui"><i style="background:${s.c}"></i>Verified buyer · <a href="${url.shade(s)}">${s.n}</a></figcaption></figure>`;
+  $('r2d').innerHTML = REV.map((_, j) => `<i${j === ri ? ' class="on"' : ''}></i>`).join('');
+};
+const goRev = d => { ri = (ri + d + REV.length) % REV.length; drawRev(); clearInterval(rt); rt = setInterval(() => goRev(1), 7000); };
+$('r2p').onclick = () => goRev(-1); $('r2n').onclick = () => goRev(1);
+drawRev(); rt = setInterval(() => goRev(1), 7000);
+
+/* faq */
 $('faq').innerHTML = faqHTML();
+$('waFaq').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
+
+/* drag-to-scroll + progress bar */
+const dragify = (el, bar) => {
+  let down = false, x0 = 0, s0 = 0, moved = 0;
+  el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; x0 = e.clientX; s0 = el.scrollLeft; el.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; moved = Math.abs(dx); el.scrollLeft = s0 - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; el.classList.remove('drag'); });
+  el.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
+  const upd = () => { const m = el.scrollWidth - el.clientWidth; const vis = Math.min(1, el.clientWidth / el.scrollWidth); bar.style.width = (vis * 100) + '%'; bar.style.transform = `translateX(${m > 0 ? (el.scrollLeft / m) * (1 / vis - 1) * 100 : 0}%)`; };
+  el.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+};
 
 /* reels — the 7 real creator reels from the store. Add a creator by adding one row:
    v = short preview file, p = video id, hd = HD file number, s = shade name, by = creator handle (optional) */
@@ -85,8 +95,7 @@ const R = [
   { v: 'reelUp_qjf6wzo6zfr1779668269196_short.mp4', p: '1ba620cfd3bf4937acce9eb7a19b967b', hd: '84852290', s: 'Brown Theory', by: '' },
   { v: 'reelUp_3rvaxth03491779668269193_short.mp4', p: 'd4666e3edd494f6c9dca4b5b2b234d00', hd: '84852291', s: 'Dusky Petal', by: '' },
 ];
-const byName = n => S.find(s => s.n === n) || S[0];
-const vsrc = r => SH + r.v; const fsrc = r => r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r); const psrc = r => `/images/reels/reel-${r.p}.webp`;
+const vsrc = r => SH + r.v; const fsrc = r => r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r); const psrc = r => `/images-hd/reels/reel-${r.p}.webp`;
 $('reelRail').innerHTML = R.map((r, i) => { const s = byName(r.s); return `
   <article class="reel" data-i="${i}">
     <img class="po" src="${psrc(r)}" alt="Creator reel wearing ${s.n}" draggable="false" loading="lazy">
@@ -99,7 +108,7 @@ const rio = new IntersectionObserver(es => es.forEach(en => { const c = en.targe
 document.querySelectorAll('.reel').forEach(c => rio.observe(c));
 $('reelRail').addEventListener('click', e => { const c = e.target.closest('.reel'); if (!c) return; const r = R[+c.dataset.i]; if (e.target.closest('.radd')) { addShade(byName(r.s).i); return; } openV(+c.dataset.i); });
 dragify($('reelRail'), $('reelBar'));
-const step = d => { const el = $('reelRail'); const f = el.querySelector('.reel'); if (!f) return; el.scrollBy({ left: d * (f.offsetWidth + 12) * 2, behavior: 'smooth' }); };
+const step = d => { const el = $('reelRail'); const f = el.querySelector('.reel'); if (!f) return; el.scrollBy({ left: d * (f.offsetWidth + 16) * 2, behavior: 'smooth' }); };
 $('uL').onclick = () => step(-1); $('uR').onclick = () => step(1);
 
 /* full-screen story viewer */
@@ -122,4 +131,6 @@ $('vAdd').onclick = () => { const s = byName(R[vi].s); closeV(); addShade(s.i); 
 addEventListener('keydown', e => { if (!$('vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 let ty = 0; $('vw').addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
 $('vw').addEventListener('touchend', e => { const d = e.changedTouches[0].clientY - ty; if (d > 90) closeV(); else if (d < -60) go(1); });
+
+reveal();
 })();

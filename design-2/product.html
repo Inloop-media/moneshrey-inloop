@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/design-2/assets/site.css">
+<link rel="stylesheet" href="/design-2/assets/v2.css">
 </head>
 <body data-page="product" class="has-stick">
 <div class="page">
@@ -112,7 +113,7 @@ const G = [
   { cls: 'pk', src: pk(s, 1400), set: `${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w`, alt: `${s.n} liquid matte lipstick with swatch` },
   { cls: 'lipf', src: lip(s, 1600), set: `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w`, alt: `${s.n} worn on lips`, cap: 'On lips' },
   { cls: 'pk', src: pk(s, 1400, '-open'), set: `${pk(s, 800, '-open')} 800w, ${pk(s, 1400, '-open')} 1400w`, alt: `${s.n} tube with applicator` },
-  { cls: 'pk', src: '/images/products/box-1400.webp', set: '/images/products/box-800.webp 800w, /images/products/box-1400.webp 1400w', alt: 'Monèshrey liquid lipstick box', cap: 'Net vol. 6 ml' },
+  { cls: 'pk', src: '/images-hd/products/box-1400.webp', set: '/images-hd/products/box-800.webp 800w, /images-hd/products/box-1400.webp 1400w', alt: 'Monèshrey liquid lipstick box', cap: 'Net vol. 6 ml' },
   { cls: '', src: camp.src, set: camp.srcset, alt: 'Monèshrey lipstick on pink velvet' },
 ];
 $('gal').innerHTML = G.map((g, i) => `<figure class="${g.cls}"><img src="${g.src}" srcset="${g.set}" sizes="(max-width:900px) 100vw, ${i ? 28 : 56}vw" alt="${g.alt}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>${g.cap ? `<figcaption class="ui">${g.cap}</figcaption>` : ''}</figure>`).join('');

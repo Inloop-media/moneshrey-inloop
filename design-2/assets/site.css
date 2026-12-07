@@ -285,7 +285,7 @@ details[open]::details-content{block-size:auto}
 /* footer */
 .wordmark{background:var(--blush);padding:var(--pad) var(--pad) clamp(20px,2.4vw,32px)}
 .wordmark{display:grid;gap:clamp(14px,2vw,26px)}
-.wordmark .wm{width:100%;aspect-ratio:4996/1250;background:var(--ox);-webkit-mask:url(/images/brand/logo-2400.webp) center/contain no-repeat;mask:url(/images/brand/logo-2400.webp) center/contain no-repeat}
+.wordmark .wm{width:100%;aspect-ratio:4996/1250;background:var(--ox);-webkit-mask:url(/images-hd/brand/logo-2400.webp) center/contain no-repeat;mask:url(/images-hd/brand/logo-2400.webp) center/contain no-repeat}
 .wordmark .tl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ox);border-top:1px solid var(--line);padding-top:14px}
 .foot{background:var(--sand);padding:var(--pad) var(--pad) 22px;color:var(--ox)}
 .news{display:grid;grid-template-columns:1fr 1.2fr;gap:24px 48px;align-items:end;padding-bottom:clamp(28px,3.4vw,48px);border-bottom:1px solid var(--line)}
