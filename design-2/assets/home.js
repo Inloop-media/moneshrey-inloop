@@ -19,8 +19,6 @@ pic($('s4img'), 'noughts-crosses', '(max-width:600px) 100vw, (max-width:900px) 5
 /* mini header appears once the hero scrolls away */
 new IntersectionObserver(([en]) => $('mini').classList.toggle('on', !en.isIntersecting), { threshold: 0 }).observe($('hero'));
 
-/* product grid */
-$('rail').innerHTML = S.map(card).join('');
 
 /* drag-to-scroll + progress bar for swipe rails */
 const dragify = (el, bar) => {
@@ -32,7 +30,6 @@ const dragify = (el, bar) => {
   const upd = () => { const m = el.scrollWidth - el.clientWidth; const vis = Math.min(1, el.clientWidth / el.scrollWidth); bar.style.width = (vis * 100) + '%'; bar.style.transform = `translateX(${m > 0 ? (el.scrollLeft / m) * (1 / vis - 1) * 100 : 0}%)`; };
   el.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 };
-dragify($('rail'), $('railBar'));
 
 /* try-on list */
 let cur = -1, front = 'lipA';
