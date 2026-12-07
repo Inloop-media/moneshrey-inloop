@@ -1,218 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Monèshrey – Matte Liquid Lipsticks for Indian Skin Tones</title>
-<meta name="description" content="Eight soft-matte liquid lipsticks built around Indian undertones. Up to 16-hour wear, waterproof, fragrance free, paraben free and cruelty free. Any 3 shades for ₹999.">
-<meta name="theme-color" content="#FFFAF7">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Monèshrey Beauty">
-<meta property="og:title" content="Monèshrey – Matte Liquid Lipsticks for Indian Skin Tones">
-<meta property="og:description" content="Eight soft-matte shades built around Indian undertones. Any 3 shades for ₹999.">
-<meta property="og:image" content="https://moneshrey.in/cdn/shop/files/Matte_that_survives_chai_chaos_bad_decisions._1.png?width=1200">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monèshrey · Website revamp designs</title>
+<meta name="description" content="Monèshrey website revamp: two design directions, side by side.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C0B0E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1215'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F3DCDC'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.shopify.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" fetchpriority="high"
-  imagesrcset="/images/campaign/velvet-800.webp 800w, /images/campaign/velvet-1400.webp 1400w, /images/campaign/velvet-2000.webp 2000w, /images/campaign/velvet-2800.webp 2800w"
-  imagesizes="(max-width:900px) 100vw, 46vw">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#FFFAF7; --muted:rgba(255,250,247,.64); --pink:#F3DCDC; --line:rgba(243,220,220,.24); --card:#22100F; }
+  * { box-sizing:border-box; }
+  html { background:#140709; }
+  body { margin:0; min-height:100vh; color:var(--ink); font:400 15px/1.6 Jost, Arial, sans-serif; -webkit-font-smoothing:antialiased;
+    background:radial-gradient(90% 70% at 22% 0%, #4A2328 0%, #241012 48%, #140709 100%); }
+  main { max-width:1240px; margin:0 auto; padding:clamp(48px,9vh,96px) clamp(18px,7vw,96px) 80px; }
+  .logo { display:block; width:150px; aspect-ratio:4996/1250; background:var(--pink); -webkit-mask:url(/images/brand/logo-600.webp) left center/contain no-repeat; mask:url(/images/brand/logo-600.webp) left center/contain no-repeat; margin-bottom:clamp(28px,5vh,48px); }
+  h1 { margin:0; font:italic 400 clamp(40px,6vw,76px)/1.05 'Cormorant Garamond', Georgia, serif; letter-spacing:-.005em; max-width:900px; }
+  .sub { margin:18px 0 0; padding-left:clamp(120px,26vw,300px); font-size:11px; font-weight:500; letter-spacing:.32em; text-transform:uppercase; color:var(--pink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap:24px; margin-top:clamp(36px,6vh,54px); }
+  .card { display:block; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--card);
+    transition:transform .6s cubic-bezier(.22,.7,.16,1), border-color .4s, box-shadow .6s; }
+  .card:hover { transform:translateY(-4px); border-color:rgba(243,220,220,.6); box-shadow:0 24px 60px -24px rgba(0,0,0,.8); }
+  .card:focus-visible { outline:1px solid var(--pink); outline-offset:4px; }
+  .shot { position:relative; aspect-ratio:16/10; overflow:hidden; background:#FFFAF7; }
+  .shot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; transition:transform 1.2s cubic-bezier(.22,.7,.16,1); }
+  .card:hover .shot img { transform:scale(1.02); }
+  .shot::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 72%, rgba(34,16,15,.45)); pointer-events:none; }
+  .meta { padding:22px 24px 24px; }
+  .meta h2 { margin:0; font:italic 400 30px/1.15 'Cormorant Garamond', Georgia, serif; }
+  .meta p { margin:8px 0 0; color:var(--muted); font-size:14px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+  .tags span { font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--pink); border:1px solid var(--line); border-radius:20px; padding:5px 10px; }
+  .open { display:inline-block; margin-top:18px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:500; color:var(--pink); }
+  .open span { display:inline-block; transition:transform .4s; }
+  .card:hover .open span { transform:translateX(4px); }
+  footer { margin-top:56px; color:rgba(255,250,247,.4); font-size:12px; letter-spacing:.04em; }
+  @media (prefers-reduced-motion:reduce) { .card, .card:hover, .shot img, .card:hover .shot img { transition:none; transform:none; } }
+</style>
 </head>
-<body data-page="home">
-<div class="page">
+<body>
+<main>
+  <span class="logo" role="img" aria-label="Monèshrey Beauty"></span>
+  <h1>Monèshrey — Website revamp</h1>
+  <p class="sub" id="count">Two design directions</p>
 
-  <a class="ann ui" href="/trio"><b>Winter offer</b> — any 3 shades for ₹999 <u>Build your trio →</u></a>
-
-  <header class="panel hero hero-r" id="hero">
-    <nav class="nav ui" data-nav></nav>
-    <div class="hs" id="hs" role="region" aria-roledescription="carousel" aria-label="Featured">
-      <div class="slide s-r act" aria-roledescription="slide" aria-label="1 of 4">
-        <h1 class="wm-big"><span class="vh">Monèshrey Beauty — </span><span class="wm-img" role="img" aria-label="Monèshrey Beauty"></span></h1>
-        <div class="hr-grid">
-          <div class="hr-txt">
-            <p class="hr-h">Matte that survives chai, chaos &amp; bad decisions.</p>
-            <div>
-              <p class="sub">Eight soft-matte shades built around Indian undertones. Up to 16-hour wear, from ₹520.</p>
-              <div class="ctas"><a class="pill solid" href="/shop">Shop all shades</a><a class="pill" href="/find-your-shade">Find your shade</a></div>
-            </div>
-          </div>
-          <div class="hr-pic"><img fetchpriority="high" alt="Monèshrey liquid matte lipstick on pink velvet" src="/images/campaign/velvet-1400.webp" srcset="/images/campaign/velvet-800.webp 800w, /images/campaign/velvet-1400.webp 1400w, /images/campaign/velvet-2000.webp 2000w" sizes="(max-width:900px) 100vw, 68vw"></div>
-        </div>
+  <div class="grid" id="grid">
+    <a class="card" href="/design-1/">
+      <div class="shot"><img src="/previews/design-1.jpg" alt="Preview of design 1: white editorial homepage led by the Monèshrey wordmark"></div>
+      <div class="meta">
+        <h2>1 · The Editorial</h2>
+        <p>The current demo, exactly as it is live: a white editorial page, a four-slide hero carousel led by the wordmark, creator reels inside the hero and a dark footer.</p>
+        <div class="tags"><span>White page</span><span>Hero carousel</span><span>8 pages</span></div>
+        <span class="open">Open design <span>→</span></span>
       </div>
-
-      <div class="slide s-c" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
-        <div class="c-head">
-          <p class="hr-h big">Matte that survives chai, chaos &amp; bad decisions.</p>
-          <div class="ctas"><a class="pill solid" href="/shop" tabindex="-1">Shop all shades</a><a class="pill" href="/find-your-shade" tabindex="-1">Find your shade</a></div>
-        </div>
-        <div class="c-tri">
-          <img loading="lazy" alt="Lip drip with a Monèshrey lipstick" src="/images/campaign/lip-drip-1400.webp" style="object-position:70% 40%">
-          <img loading="lazy" alt="Model holding a Monèshrey lipstick" src="/images/campaign/model-1400.webp" style="object-position:50% 25%">
-          <img loading="lazy" alt="Monèshrey lipstick on pink velvet" src="/images/campaign/velvet-1400.webp" style="object-position:60% 50%">
-        </div>
+    </a>
+    <a class="card" href="/design-2/">
+      <div class="shot"><img src="/previews/design-2.jpg" alt="Preview of design 2: powder-pink and wine-black homepage with a campaign hero"></div>
+      <div class="meta">
+        <h2>2 · The Vanity</h2>
+        <p>The revamp direction from the audit: wine-black and powder pink, an elegant serif with a clean sans, rounded panels with a fine paper grain, a lip try-on, reviews and creator reels.</p>
+        <div class="tags"><span>Pink &amp; black</span><span>Lip try-on</span><span>8 pages</span></div>
+        <span class="open">Open design <span>→</span></span>
       </div>
-
-      <div class="slide s-e" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
-        <p class="e-big">Matte that survives.</p>
-        <img class="e-pk" loading="lazy" alt="Brown Theory liquid matte lipstick" src="/images/products/brown-theory-1400.webp">
-        <div class="e-foot">
-          <p class="e-copy">Chai, chaos &amp; bad decisions. Eight soft-matte shades made for Indian undertones.</p>
-          <span class="ui e-tag">Brown Theory · ₹520</span>
-          <div class="ctas"><a class="pill solid" href="/shop" tabindex="-1">Shop all shades</a><a class="pill" href="/find-your-shade" tabindex="-1">Find your shade</a></div>
-        </div>
-      </div>
-
-      <div class="slide s-j" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
-        <div class="j-main">
-          <img loading="lazy" alt="Monèshrey lipstick on pink velvet" src="/images/campaign/velvet-2000.webp">
-          <div class="j-txt">
-            <span class="ui">Liquid matte · 8 shades</span>
-            <p class="hr-h big">Matte that survives chai, chaos &amp; bad decisions.</p>
-            <div class="ctas"><a class="pill solid light-s" href="/shop" tabindex="-1">Shop all shades</a><a class="pill light" href="/find-your-shade" tabindex="-1">Find your shade</a></div>
-          </div>
-        </div>
-        <div class="j-side">
-          <a class="j-reel" href="#irl" tabindex="-1"><img loading="lazy" alt="Creator reel wearing Nude Eclipse" src="/images/reels/reel-1673de170a4a46c8b2a9a242e560d50f.webp"><video muted loop playsinline preload="none" poster="/images/reels/reel-1673de170a4a46c8b2a9a242e560d50f.webp" data-src="https://cdn.shopify.com/videos/c/vp/1673de170a4a46c8b2a9a242e560d50f/1673de170a4a46c8b2a9a242e560d50f.HD-720p-1.6Mbps-84852368.mp4"></video><span><b>Nude Eclipse</b><b>₹520</b></span></a>
-          <a class="j-reel" href="#irl" tabindex="-1"><img loading="lazy" alt="Creator reel wearing Pink Whisper" src="/images/reels/reel-bee3068c50854aa0b6f4fb3a0067f5bc.webp"><video muted loop playsinline preload="none" poster="/images/reels/reel-bee3068c50854aa0b6f4fb3a0067f5bc.webp" data-src="https://cdn.shopify.com/videos/c/vp/bee3068c50854aa0b6f4fb3a0067f5bc/bee3068c50854aa0b6f4fb3a0067f5bc.HD-720p-1.6Mbps-84852369.mp4"></video><span><b>Pink Whisper</b><b>₹520</b></span></a>
-        </div>
-      </div>
-    </div>
-    <div class="hs-ctl">
-      <div class="hs-bars" id="hsBars" role="group" aria-label="Choose slide"></div>
-      <div class="hs-r"><span class="ui" id="hsCount">01 / 04</span><button class="arr" id="hsPrev" aria-label="Previous slide"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 2 4 7l5 5"/></svg></button><button class="arr" id="hsNext" aria-label="Next slide"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 2 5 5-5 5"/></svg></button></div>
-    </div>
-  </header>
-
-  <div class="trust"><ul class="trust-t" aria-label="Why Monèshrey"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2"/></svg>Made for Indian skin</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.3V8l2.6 1.6"/></svg>Up to 16-hour wear</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 1.5S3.5 6.6 3.5 9.7a4.5 4.5 0 0 0 9 0C12.5 6.6 8 1.5 8 1.5Z"/></svg>Waterproof</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 13.5c0-6 4-10 11-11-1 7-5 11-11 11Zm0 0 6-6"/></svg>Paraben &amp; fragrance free</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 13.6S2 10 2 5.9A3.2 3.2 0 0 1 8 4.3a3.2 3.2 0 0 1 6 1.6C14 10 8 13.6 8 13.6Z"/></svg>Cruelty free</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2"/></svg>Made for Indian skin</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.3V8l2.6 1.6"/></svg>Up to 16-hour wear</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 1.5S3.5 6.6 3.5 9.7a4.5 4.5 0 0 0 9 0C12.5 6.6 8 1.5 8 1.5Z"/></svg>Waterproof</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2.5 13.5c0-6 4-10 11-11-1 7-5 11-11 11Zm0 0 6-6"/></svg>Paraben &amp; fragrance free</li><li class="dup" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 13.6S2 10 2 5.9A3.2 3.2 0 0 1 8 4.3a3.2 3.2 0 0 1 6 1.6C14 10 8 13.6 8 13.6Z"/></svg>Cruelty free</li></ul></div>
-
-  <section class="panel rail-wrap" id="shop">
-    <div class="rail-head">
-      <div><span class="ui">The collection · 8 shades</span><h2 class="disp">The <em>line-up</em></h2></div>
-      <a class="lnk" href="/shop">Shop all shades <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="rail four" id="rail"></div>
-    <div class="bar"><i id="railBar"></i></div>
-  </section>
-
-  <section class="panel split" id="about">
-    <div class="txt rv">
-      <span class="ui eyebrow">Made for Indian skin</span>
-      <h2 class="disp">Shades that get <em>brown girls</em></h2>
-      <p>Not copied from Western shade charts. Every Monèshrey shade is built around Indian undertones — no chalky nudes, no weird orange.</p>
-      <a class="lnk" href="/find-your-shade">Take the shade quiz <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="pic reveal"><img id="s1img" alt="Model wearing Monèshrey lipstick" style="object-position:55% 28%" loading="lazy"></div>
-  </section>
-
-  <section class="try" id="try">
-    <div class="lipcol" id="lipcol">
-      <img id="lipA" alt=""><img id="lipB" alt="" style="opacity:0">
-      <div class="cap"><span><span class="n" id="capN"></span><span class="e ui" id="capE"></span></span><span class="cnt" id="capC"></span></div>
-    </div>
-    <div class="list">
-      <div class="hd">
-        <h2 class="disp">Try every <em>shade</em></h2>
-        <p>Swatched on real brown lips. Hover or tap a shade to see it on.</p>
-      </div>
-      <div id="rows"></div>
-      <div class="consult"><p>Still not sure which one is yours?</p><a class="lnk" id="waTry" href="/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
-    </div>
-  </section>
-
-  <section class="panel rail-wrap" id="shop2">
-    <div class="rail-head">
-      <div><span class="ui">The collection · 4 more</span><h2 class="disp">More shades <em>to love</em></h2></div>
-      <a class="lnk" href="/shop">Shop all shades <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="rail four" id="rail2"></div>
-    <div class="bar"><i id="railBar2"></i></div>
-  </section>
-
-  <section class="panel split blush rev" id="trio">
-    <div class="txt">
-      <span class="ui eyebrow">Winter offer · The Trio</span>
-      <h2 class="disp">Any 3 shades, <em>₹999</em></h2>
-      <p>A nude for work, a brown for dinner, a pink for the plot twist.</p>
-      <div class="trio-c">
-        <div class="slots" id="slots"></div>
-        <div class="chips" id="chips"></div>
-        <div class="sum"><b>₹999<s>₹1,950</s></b><button class="pill solid" id="trioAdd" disabled>Pick 3 shades</button></div>
-      </div>
-    </div>
-    <div class="pic reveal"><img id="s2img" alt="Monèshrey lipsticks arranged in a heart" loading="lazy"></div>
-  </section>
-
-  <section class="panel split" id="formula">
-    <div class="txt rv">
-      <span class="ui eyebrow">The formula</span>
-      <h2 class="disp">Matte, minus <em>the trauma</em></h2>
-      <p>Lightweight, comfy and non-crusty. Transfer-resistant, waterproof and Delhi-heat approved — through coffee dates, weddings, crying, gossip and late-night fries.</p>
-      <dl class="specs">
-        <div><dt class="ui">Finish</dt><dd>Creamy soft matte</dd></div>
-        <div><dt class="ui">Wear</dt><dd>Up to 16 hours</dd></div>
-        <div><dt class="ui">Holds through</dt><dd>Water, sweat &amp; humidity</dd></div>
-        <div><dt class="ui">Free from</dt><dd>Parabens &amp; fragrance</dd></div>
-      </dl>
-    </div>
-    <div class="pic reveal"><img id="s3img" alt="Monèshrey lipstick with lip drip on pink" style="object-position:62% 40%" loading="lazy"></div>
-  </section>
-
-  <section class="panel reels" id="irl">
-    <div class="hd">
-      <div><h2 class="disp">Monèshrey IRL</h2><p>Real girls, real lips, every shade. Tap a reel to watch it and shop the look.</p></div>
-      <a class="pill" href="https://www.instagram.com/moneshreyy/">Follow on Instagram</a>
-    </div>
-    <div class="rail" id="reelRail"></div>
-    <div class="ft"><div class="bar"><i id="reelBar"></i></div>
-      <button class="arr" id="uL" aria-label="Previous reels"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 2 4 7l5 5"/></svg></button>
-      <button class="arr" id="uR" aria-label="Next reels"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 2 5 5-5 5"/></svg></button>
-    </div>
-  </section>
-
-  <!-- DEMO COPY: replace with the founder's own story (full version lives on /about) -->
-  <section class="panel story" id="story">
-    <div class="rv">
-      <span class="ui eyebrow">Our story</span>
-      <h2 class="disp">Built around <em>our</em> undertones</h2>
-    </div>
-    <div class="rv">
-      <p>Monèshrey started with a familiar problem: lipstick shade charts made for someone else’s skin. So we started with Indian undertones and worked backwards — eight shades, each swatched on real brown lips, in a soft matte made for Indian weather and very long days.</p>
-      <a class="lnk" href="/about">Read our story <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <section class="vals">
-    <div class="box">
-      <p class="lead">To make <em>matte that feels like nothing</em> and looks like everything — on Indian skin, in Indian weather, for real Indian days.</p>
-      <div id="faq"></div>
-      <p style="margin:28px 0 0"><a class="lnk" href="/help#faq">More answers in Help <span aria-hidden="true">→</span></a></p>
-    </div>
-    <div class="pic reveal"><img id="s4img" alt="Monèshrey lipsticks on a game of noughts and crosses" loading="lazy"><span class="ui">Good lips change everything</span></div>
-  </section>
-
-  <div id="site-foot"></div>
-</div>
-
-<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Reel viewer">
-  <button class="nav-b" id="vPrev" aria-label="Previous reel"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 2 4 7l5 5"/></svg></button>
-  <div class="stage">
-    <div class="bars" id="vBars"></div>
-    <div class="top"><span id="vBy"></span><div class="ctl">
-      <button id="vMute" aria-label="Unmute"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h3l4-3v10L5 10H2z"/><path id="vMuteX" d="m11 6 4 4m0-4-4 4"/></svg></button>
-      <button id="vClose" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
-    </div></div>
-    <video id="vVid" playsinline muted></video>
-    <button class="tapL" id="vTapL" aria-label="Previous reel"></button><button class="tapR" id="vTapR" aria-label="Next reel"></button>
-    <div class="card"><img id="vImg" alt=""><div><b id="vName"></b><small id="vTone"></small></div><button class="pill solid" id="vAdd">Shop the look</button></div>
+    </a>
   </div>
-  <button class="nav-b" id="vNext" aria-label="Next reel"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 2 5 5-5 5"/></svg></button>
-</div>
-
-<script src="/assets/site.js"></script>
-<script src="/assets/home.js"></script>
+  <footer>Open a design to see it full screen. Each is a complete site: home, shop, a page for every shade, Build your trio, Find your shade, About, Contact and Help.</footer>
+</main>
+<script>
+  const n = document.querySelectorAll('.card').length;
+  const words = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  document.getElementById('count').textContent = `${words[n] || n} design direction${n === 1 ? '' : 's'}`;
+</script>
 </body>
 </html>

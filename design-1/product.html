@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/design-1/assets/site.css">
 </head>
 <body data-page="product" class="has-stick">
 <div class="page">
-  <a class="ann ui" href="/trio"><b>Winter offer</b> — any 3 shades for ₹999 <u>Build your trio →</u></a>
+  <a class="ann ui" href="/design-1/trio"><b>Winter offer</b> — any 3 shades for ₹999 <u>Build your trio →</u></a>
   <header class="sh ui" data-nav></header>
 
   <main>
@@ -25,7 +25,7 @@
       </div>
 
       <aside class="buy" id="buy">
-        <nav class="crumb ui" aria-label="Breadcrumb"><a href="/shop">Shop</a><span>/</span><a id="crFam" href="/shop"></a></nav>
+        <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-1/shop">Shop</a><span>/</span><a id="crFam" href="/design-1/shop"></a></nav>
         <div>
           <h1 class="disp" id="name"></h1>
           <p class="tone ui" id="tone"></p>
@@ -40,14 +40,14 @@
           <div class="qty"><button type="button" id="qm" aria-label="Decrease quantity">−</button><span id="qn">1</span><button type="button" id="qp" aria-label="Increase quantity">+</button></div>
           <button class="pill solid" id="add" type="button"></button>
         </div>
-        <a class="upsell-b" id="ups" href="/trio"><span>Add 2 more shades for <b>₹999</b> — build your trio</span><span aria-hidden="true">→</span></a>
+        <a class="upsell-b" id="ups" href="/design-1/trio"><span>Add 2 more shades for <b>₹999</b> — build your trio</span><span aria-hidden="true">→</span></a>
         <div class="pin">
           <span class="ui">Check delivery</span>
           <form id="pinF" novalidate><input id="pinI" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Enter your pincode" aria-label="Pincode"><button type="submit">Check</button></form>
           <p id="pinR" role="status"></p>
         </div>
         <ul class="assure-l" id="assure"></ul>
-        <div class="help-l"><span>Confused about your shade?</span><a class="lnk" id="waP" href="/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
+        <div class="help-l"><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-1/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
       </aside>
     </section>
 
@@ -58,7 +58,7 @@
         <h2 class="disp" id="olH"></h2>
         <p id="olP"></p>
         <span class="todo">Fair · medium · wheatish · deep swatches to be added</span>
-        <a class="lnk" href="/#try">Compare every shade on lips <span aria-hidden="true">→</span></a>
+        <a class="lnk" href="/design-1/#try">Compare every shade on lips <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -70,7 +70,7 @@
     <section class="panel rail-wrap">
       <div class="rail-head">
         <div><span class="ui">Pairs well with</span><h2 class="disp">More <em>shades</em></h2></div>
-        <a class="lnk" href="/shop">Shop all <span aria-hidden="true">→</span></a>
+        <a class="lnk" href="/design-1/shop">Shop all <span aria-hidden="true">→</span></a>
       </div>
       <div class="rail" id="more"></div>
       <div class="bar"><i id="moreBar"></i></div>
@@ -82,7 +82,7 @@
 
 <div class="stickbar" id="stick" aria-hidden="true"><b id="stN"></b><button class="pill solid" id="stAdd" type="button" tabindex="-1"></button></div>
 
-<script src="/assets/site.js"></script>
+<script src="/design-1/assets/site.js"></script>
 <script>
 (() => {
 const { S, FAM, CFG, $, fmt, lip, pk, img, wa, url, bySlug, eta, card, addShade, reviewsHTML, reveal } = window.MB;
@@ -151,7 +151,7 @@ const ACC = [
   ['Finish & wear', '<ul><li>Creamy soft matte finish</li><li>Up to 16-hour wear</li><li>Waterproof and smudge-resistant</li><li>Transfer-resistant (oily food can test it)</li><li>Net volume 6 ml</li></ul>'],
   ['How to apply', '<ol><li>Start with clean, dry lips. On very dry days, a little balm — blotted off — helps.</li><li>Outline the cupid’s bow and outer corners with the tip of the applicator.</li><li>Fill in from the centre outwards in one thin, even layer.</li><li>Let it set for a minute. Add a second layer for deeper colour.</li></ol>'],
   ['Ingredients', '<p>Paraben free · Fragrance free · Cruelty free · Tested for safety.</p><p><span class="todo">Full ingredient list to be added from the pack</span></p>'],
-  ['Delivery & returns', `<p>${CFG.COD ? 'Cash on delivery available. ' : ''}Usually delivered in ${CFG.DELIVERY_DAYS} days.</p><p>For hygiene reasons, opened beauty products can’t be returned. If your order arrives damaged or incorrect, we’ll fix it as soon as possible. <a class="lnk" href="/help#returns">Returns policy</a></p>`],
+  ['Delivery & returns', `<p>${CFG.COD ? 'Cash on delivery available. ' : ''}Usually delivered in ${CFG.DELIVERY_DAYS} days.</p><p>For hygiene reasons, opened beauty products can’t be returned. If your order arrives damaged or incorrect, we’ll fix it as soon as possible. <a class="lnk" href="/design-1/help#returns">Returns policy</a></p>`],
 ];
 $('acc').innerHTML = ACC.map((a, i) => `<details${i ? '' : ' open'}><summary>${a[0]}<span>+</span></summary><div>${a[1]}</div></details>`).join('');
 

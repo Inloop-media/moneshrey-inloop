@@ -76,12 +76,12 @@ const fmt = n => '₹' + n.toLocaleString('en-IN');
 const lip = (s, w) => `/images/lips/${s.slug}-${w}.webp`;            // on-lip swatch 900 / 1600
 const pk = (s, w, v = '') => `/images/products/${s.slug}${v}-${w}.webp`; // pack shot 400 / 800 / 1400 (v = '-open')
 const img = (n, ws) => ({ src: `/images/campaign/${n}-${ws[1] || ws[0]}.webp`, srcset: ws.map(w => `/images/campaign/${n}-${w}.webp ${w}w`).join(', ') });
-const wa = t => CFG.WA_NUMBER ? `https://wa.me/${CFG.WA_NUMBER}?text=${encodeURIComponent(t)}` : '/contact';
+const wa = t => CFG.WA_NUMBER ? `https://wa.me/${CFG.WA_NUMBER}?text=${encodeURIComponent(t)}` : '/design-2/contact';
 const bySlug = slug => S.find(s => s.slug === slug);
 const byName = n => S.find(s => s.n === n) || S[0];
 const url = {
-  shop: '/shop', fam: f => '/shop?family=' + f, shade: s => '/shades/' + s.slug, trio: '/trio',
-  trioWith: s => '/trio?with=' + s.slug, about: '/about', contact: '/contact', help: '/help', finder: '/find-your-shade',
+  shop: '/design-2/shop', fam: f => '/design-2/shop?family=' + f, shade: s => '/design-2/shades/' + s.slug, trio: '/design-2/trio',
+  trioWith: s => '/design-2/trio?with=' + s.slug, about: '/design-2/about', contact: '/design-2/contact', help: '/design-2/help', finder: '/design-2/find-your-shade',
 };
 const eta = new Date(Date.now() + CFG.DELIVERY_DAYS * 864e5).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
@@ -101,35 +101,35 @@ const card = s => `
 /* ---- header (hero overlay on Home, sticky bar elsewhere) ---- */
 const famLinks = Object.entries(FAM).map(([k, v]) => `<a href="${url.fam(k)}">${v}<i style="background:${S.find(s => s.fam.includes(k)).c}"></i></a>`).join('');
 const navL = `<button class="menu ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button>
-  <a href="/shop"${cur('/shop')}>Shop</a>
+  <a href="/design-2/shop"${cur('/design-2/shop')}>Shop</a>
   <div class="dd"><button type="button" aria-haspopup="true">Shades</button><div class="dd-m ui">${famLinks}</div></div>
-  <a href="/trio"${cur('/trio')}>The Trio</a>`;
-const navR = `<a href="/about"${cur('/about')}>About</a>
-  <div class="dd"><button type="button" aria-haspopup="true">Help</button><div class="dd-m ui"><a href="/contact">Contact us</a><a href="/help#track">Track order</a><a href="/help#returns">Returns</a><a href="/help">Help centre</a></div></div>
-  <a class="fys" href="/find-your-shade"${cur('/find-your-shade')}>Find your shade</a>
+  <a href="/design-2/trio"${cur('/design-2/trio')}>The Trio</a>`;
+const navR = `<a href="/design-2/about"${cur('/design-2/about')}>About</a>
+  <div class="dd"><button type="button" aria-haspopup="true">Help</button><div class="dd-m ui"><a href="/design-2/contact">Contact us</a><a href="/design-2/help#track">Track order</a><a href="/design-2/help#returns">Returns</a><a href="/design-2/help">Help centre</a></div></div>
+  <a class="fys" href="/design-2/find-your-shade"${cur('/design-2/find-your-shade')}>Find your shade</a>
   <a class="bagl" href="#" data-bag aria-controls="bagD">Bag (<span class="bc">0</span>)</a>`;
 document.querySelectorAll('[data-nav]').forEach(el => {
-  el.innerHTML = `<div class="l">${navL}</div><a class="logo" href="/" aria-label="Monèshrey home"><img src="${LOGO}" alt="Monèshrey Beauty" width="140" height="30"></a><div class="r">${navR}</div>`;
+  el.innerHTML = `<div class="l">${navL}</div><a class="logo" href="/design-2/" aria-label="Monèshrey home"><img src="${LOGO}" alt="Monèshrey Beauty" width="140" height="30"></a><div class="r">${navR}</div>`;
 });
 
 /* ---- body-level chrome: mini header (home), drawers, toast, WhatsApp ---- */
 const isHome = document.body.dataset.page === 'home';
 const chrome = `
-${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button><img src="${LOGO}" alt="Monèshrey" width="94" height="20"><a href="/shop">Shop</a><a href="/find-your-shade">Find your shade</a><a href="/trio">The Trio</a><a class="bag" href="#" data-bag aria-controls="bagD">Bag <span class="bc">0</span></a></div>` : ''}
+${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button><img src="${LOGO}" alt="Monèshrey" width="94" height="20"><a href="/design-2/shop">Shop</a><a href="/design-2/find-your-shade">Find your shade</a><a href="/design-2/trio">The Trio</a><a class="bag" href="#" data-bag aria-controls="bagD">Bag <span class="bc">0</span></a></div>` : ''}
 <a class="wa ui" id="waF" href="#" target="_blank" rel="noopener" aria-label="Ask us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Ask about your shade</span></a>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
   <div class="dr-in">
     <div class="dr-top"><img src="${LOGO}" alt="Monèshrey"><button class="ui" data-close>Close</button></div>
     <nav class="dr-nav">
-      <a href="/shop">Shop all <span>8 shades</span></a>
-      <a href="/find-your-shade">Find your shade <span>Quiz</span></a>
-      <a href="/trio">The Trio <span>3 for ₹999</span></a>
-      <a href="/about">Our story</a>
-      <a href="/help">Help</a>
+      <a href="/design-2/shop">Shop all <span>8 shades</span></a>
+      <a href="/design-2/find-your-shade">Find your shade <span>Quiz</span></a>
+      <a href="/design-2/trio">The Trio <span>3 for ₹999</span></a>
+      <a href="/design-2/about">Our story</a>
+      <a href="/design-2/help">Help</a>
     </nav>
     <div class="dr-fam ui">${famLinks}</div>
-    <div class="dr-sub ui"><a href="/contact">Contact</a><a href="/help#track">Track order</a><a href="/help#returns">Returns</a><a href="${CFG.INSTAGRAM}">Instagram</a></div>
-    <a class="pill solid" href="/trio">Any 3 shades for ₹999</a>
+    <div class="dr-sub ui"><a href="/design-2/contact">Contact</a><a href="/design-2/help#track">Track order</a><a href="/design-2/help#returns">Returns</a><a href="${CFG.INSTAGRAM}">Instagram</a></div>
+    <a class="pill solid" href="/design-2/trio">Any 3 shades for ₹999</a>
   </div>
 </div>
 <div class="drawer right" id="bagD" role="dialog" aria-modal="true" aria-label="Your bag" inert>
@@ -137,7 +137,7 @@ ${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Ope
     <div class="dr-top"><span class="disp bag-h">Your <em>bag</em><small class="ui" id="bagN"></small></span><button class="ui" data-close>Close</button></div>
     <div class="ship"><p class="ui" id="shipT"></p><div class="bar"><i id="shipBar"></i></div></div>
     <div class="items" id="bagItems"></div>
-    <a class="upsell" id="upsell" href="/trio" hidden><span>Any 3 shades for <b>₹999</b> — build your trio</span><span aria-hidden="true">→</span></a>
+    <a class="upsell" id="upsell" href="/design-2/trio" hidden><span>Any 3 shades for <b>₹999</b> — build your trio</span><span aria-hidden="true">→</span></a>
     <div class="bag-ft" id="bagFt">
       <label class="gift"><input type="checkbox" id="gift"><span><b>Gift wrap this order</b><small>Complimentary — wrapped in our signature pink, with your note inside.</small></span></label>
       <textarea id="giftNote" maxlength="200" placeholder="Your gift note (optional)" aria-label="Gift note" hidden></textarea>
@@ -153,27 +153,27 @@ document.body.insertAdjacentHTML('beforeend', chrome);
 /* ---- footer ---- */
 const foot = $('site-foot');
 if (foot) foot.outerHTML = `
+<section class="panel wordmark" aria-hidden="true"><div class="wm"></div><div class="tl ui"><span>Made for Indian skin</span><span>Liquid matte · 8 shades</span><span>Ghaziabad, India</span></div></section>
 <footer class="panel foot">
   <div class="news">
-    <div><span class="ui eb">The Monèshrey list</span><h3 class="disp">Join the <em>list</em></h3><p>Sign up to unlock any 3 shades for ₹999, plus first dibs on new drops.</p></div>
+    <div><h3 class="disp">Join the <em>list</em></h3><p>Sign up to unlock any 3 shades for ₹999, plus first dibs on new drops.</p></div>
     <div>
       <!-- Posts to Shopify's built-in customer (newsletter) form; on the Shopify theme replace with {% form 'customer' %} -->
       <form id="news" method="post" action="https://moneshrey.in/contact#contact_form" accept-charset="UTF-8" target="_blank">
         <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓"><input type="hidden" name="contact[tags]" value="newsletter">
-        <input type="email" name="contact[email]" id="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email">
-        <button class="sub ui" type="submit">Subscribe <span aria-hidden="true">→</span></button>
+        <input type="email" name="contact[email]" id="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
+        <button class="pill solid" type="submit">Subscribe</button>
       </form>
       <div class="ok" id="ok" role="status"></div>
     </div>
   </div>
   <div class="cols">
-    <div class="brand"><a class="flogo" href="/" aria-label="Monèshrey home"></a><p>Liquid matte lipsticks made for Indian skin tones — comfort, confidence &amp; compliments in one swipe.</p><a class="ig ui" href="${CFG.INSTAGRAM}">Instagram · @moneshreyy</a></div>
-    <div><h4>Shop</h4><ul><li><a href="/shop">Shop all</a></li>${Object.entries(FAM).map(([k, v]) => `<li><a href="${url.fam(k)}">${v}</a></li>`).join('')}<li><a href="/trio">The Trio — 3 for ₹999</a></li></ul></div>
-    <div><h4>Discover</h4><ul><li><a href="/find-your-shade">Find your shade</a></li><li><a href="/about">Our story</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="/contact">Contact us</a></li><li><a href="/help#track">Track order</a></li><li><a href="/help#shipping">Shipping</a></li><li><a href="/help#returns">Returns &amp; exchange</a></li><li><a href="/help#cancellation">Cancellation</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="/design-2/shop">Shop all</a></li>${Object.entries(FAM).map(([k, v]) => `<li><a href="${url.fam(k)}">${v}</a></li>`).join('')}<li><a href="/design-2/trio">The Trio — 3 for ₹999</a></li></ul></div>
+    <div><h4>Discover</h4><ul><li><a href="/design-2/find-your-shade">Find your shade</a></li><li><a href="/design-2/about">Our story</a></li><li><a href="/design-2/#reviews">Reviews</a></li><li><a href="${CFG.INSTAGRAM}">Instagram</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="/design-2/contact">Contact us</a></li><li><a href="/design-2/help#track">Track order</a></li><li><a href="/design-2/help#shipping">Shipping</a></li><li><a href="/design-2/help#returns">Returns &amp; exchange</a></li><li><a href="/design-2/help#cancellation">Cancellation</a></li></ul></div>
+    <div><h4>Official</h4><ul><li><a href="/design-2/help#privacy">Privacy policy</a></li><li><a href="/design-2/help#terms">Terms &amp; conditions</a></li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 Monèshrey Beauty · Ghaziabad, India</span><span>Made for Indian skin · Paraben free · Cruelty free</span><span><a href="/help#privacy">Privacy</a> · <a href="/help#terms">Terms</a></span></div>
-  <div class="wm" aria-hidden="true"></div>
+  <div class="legal"><span>© 2026 Monèshrey Beauty</span><span>Made for Indian skin · Paraben free · Cruelty free</span></div>
 </footer>`;
 const news = $('news');
 if (news) news.addEventListener('submit', () => { $('ok').textContent = 'You’re in — your 3 for ₹999 code is on its way.'; setTimeout(() => { $('email').value = ''; }, 0); });
@@ -214,7 +214,7 @@ const drawBag = () => {
   <div class="it"><img src="${b.img}" alt=""><div><b>${b.n}</b><small>${b.sub}</small>
     <div class="qty"><button data-k="${b.k}" data-d="-1" aria-label="Decrease quantity">−</button><span>${b.qty}</span><button data-k="${b.k}" data-d="1" aria-label="Increase quantity">+</button></div></div>
     <div class="pr">${fmt(b.price * b.qty)}<s>${fmt(b.mrp * b.qty)}</s><button class="rm" data-k="${b.k}">Remove</button></div></div>`).join('')
-    : `<div class="empty"><span class="disp">Your bag is <em>empty</em></span><span>Eight shades, made for Indian skin.</span><a class="pill" href="/shop">Shop all shades</a></div>`;
+    : `<div class="empty"><span class="disp">Your bag is <em>empty</em></span><span>Eight shades, made for Indian skin.</span><a class="pill" href="/design-2/shop">Shop all shades</a></div>`;
 };
 $('bagItems').addEventListener('click', e => {
   const b = e.target.closest('[data-k]'); if (!b) return; const it = bag.find(x => x.k === b.dataset.k); if (!it) return;

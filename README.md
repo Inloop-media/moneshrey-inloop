@@ -2,32 +2,37 @@
 
 Redesigned storefront for moneshrey.in by Inloop Media, built from the website revamp brief. Static HTML, CSS and JavaScript, deployed on Vercel.
 
-## Pages
+## Two design directions
+
+The home page (`/`) is a picker with one card per design. Each design is a complete site in its own folder:
+
+| Folder | Design | What it is |
+|---|---|---|
+| `design-1/` | 1 · The Editorial | The demo as it was live on 21 Nov 2026: white editorial page, four-slide hero carousel, creator reels in the hero, dark footer |
+| `design-2/` | 2 · The Vanity | The audit's revamp direction: wine-black and powder pink, serif + sans, rounded panels, lip try-on, reviews, creator reels |
+
+Inside each folder the pages are the same:
 
 | URL | File | What it is |
 |---|---|---|
-| `/` | `index.html` | Homepage: hero, trust strip, line-up, try-on, The Trio, formula, reviews, reels, story, FAQ |
-| `/shop` | `shop.html` | Shade wall with Nudes / Pinks / Browns / Bolds filters (`/shop?family=browns`) |
-| `/shades/<shade>` | `product.html` | One template for all 8 shades, e.g. `/shades/nude-eclipse` |
-| `/trio` | `trio.html` | Build your trio, any 3 for ₹999 (`/trio?with=<shade>` pre-selects one) |
-| `/find-your-shade` | `find-your-shade.html` | 3-question shade quiz |
-| `/about` | `about.html` | Brand story |
-| `/contact` | `contact.html` | WhatsApp, email, contact form |
-| `/help` | `help.html` | Track order, shipping, returns, cancellation, FAQ |
+| `/design-N/` | `index.html` | Homepage |
+| `/design-N/shop` | `shop.html` | Shade wall with Nudes / Pinks / Browns / Bolds filters (`?family=browns`) |
+| `/design-N/shades/<shade>` | `product.html` | One template for all 8 shades, e.g. `/design-2/shades/nude-eclipse` |
+| `/design-N/trio` | `trio.html` | Build your trio, any 3 for ₹999 (`?with=<shade>` pre-selects one) |
+| `/design-N/find-your-shade` | `find-your-shade.html` | 3-question shade quiz |
+| `/design-N/about`, `/contact`, `/help` | | Brand story, contact, help centre |
 
-Clean URLs and the `/shades/*` route come from `vercel.json`.
+Clean URLs and the `/design-N/shades/*` routes come from `vercel.json`. Photography in `images/` is shared by both designs; `previews/` holds the card images.
 
-## Shared files
+## Shared files per design
 
-- `assets/site.css`: all styles. Spacing is controlled by `--sec`, `--pad` and `--head` at the top.
-- `assets/site.js`: shade data, header, menu, bag (saved in the browser), footer and WhatsApp button.
-  **Store settings** (WhatsApp number, COD, free-shipping limit, delivery days, email, phone) are in `CFG` at the top.
+- `assets/site.css`: all styles.
+- `assets/site.js`: shade data, header, menu, bag, footer and WhatsApp button. **Store settings** (WhatsApp number, COD, free-shipping limit, delivery days, email, phone) are in `CFG` at the top.
 - `assets/home.js`: homepage-only behaviour.
-- `images/`: retouched photography as responsive WebP (colour untouched).
 
 ## Preview locally
 
-Pages use root-relative paths, so serve the folder rather than opening the file:
+Pages use root-relative paths, so serve the folder rather than opening a file:
 
 ```
 npx vercel dev
@@ -35,5 +40,4 @@ npx vercel dev
 
 ## Demo content to replace before launch
 
-- Sample reviews (connect Judge.me), story copy on Home and About, the quiz matching table in `find-your-shade.html`.
-- Items marked "to be added" on the product and Help pages: ingredient list, skin-tone swatches, policy texts.
+Sample reviews (connect Judge.me), story copy, the quiz matching table, and items marked "to be added" (ingredient list, skin-tone swatches, policy texts).

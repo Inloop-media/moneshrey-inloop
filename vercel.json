@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/shades/:slug", "destination": "/product" }
+    { "source": "/design-1/shades/:slug", "destination": "/design-1/product" },
+    { "source": "/design-2/shades/:slug", "destination": "/design-2/product" }
   ]
 }
