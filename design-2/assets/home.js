@@ -17,17 +17,19 @@ const T = [
 const li = (dup) => T.map(([d, t]) => `<li${dup ? ' class="dup" aria-hidden="true"' : ''}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="${d}"/></svg>${t}</li>`).join('');
 $('trust').innerHTML = `<ul class="trust-t" aria-label="Why Monèshrey">${li(false)}${li(true)}</ul>`;
 
-/* shade wall: the whole line-up on one shelf — open pack, lip swatch, name, price */
-$('shelf').innerHTML = S.map((s, i) => `
-<article class="sh-it rv" role="listitem" style="--d:${i * 60}ms">
-  <a class="sh-pk" href="${url.shade(s)}" aria-label="${s.n} — view shade">
-    <img src="/images-hd/products/${s.slug}-open-cut.webp" alt="${s.n} liquid lipstick, open" loading="lazy">
+/* shade grid: HD pack shots on white; hover shows the open lipstick */
+$('pgrid').innerHTML = S.map((s, i) => `
+<article class="pg-it rv" role="listitem" style="--d:${(i % 4) * 70}ms">
+  <a class="pg-im" href="${url.shade(s)}" aria-label="${s.n} — view shade">
+    <img src="${pk(s, 800)}" srcset="${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w" sizes="(max-width:900px) 50vw, 25vw" alt="${s.n} liquid matte lipstick" loading="lazy">
+    <img class="pg-alt" src="${pk(s, 800, '-open')}" srcset="${pk(s, 800, '-open')} 800w, ${pk(s, 1400, '-open')} 1400w" sizes="(max-width:900px) 50vw, 25vw" alt="" loading="lazy">
+    ${s.tag ? `<span class="pg-tag ui">${s.tag}</span>` : ''}
   </a>
-  <a class="sh-lip" href="${url.shade(s)}" tabindex="-1" aria-hidden="true"><img src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="240px" alt="" loading="lazy"></a>
-  ${s.tag ? `<span class="sh-tag ui">${s.tag}</span>` : ''}
-  <h3><a href="${url.shade(s)}">${s.n}</a></h3>
-  <p class="sh-t">${s.t}</p>
-  <div class="sh-buy"><span>₹520<s>₹650</s></span><button class="sh-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add +</button></div>
+  <div class="pg-meta">
+    <div><h3><a href="${url.shade(s)}">${s.n}</a></h3><p>${s.t}</p></div>
+    <span class="pg-pr">₹520<s>₹650</s></span>
+  </div>
+  <button class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add to bag</button>
 </article>`).join('');
 $('waTry').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
 
