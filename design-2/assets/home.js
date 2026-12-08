@@ -22,7 +22,7 @@ $('pgrid').innerHTML = S.map((s, i) => `
 <article class="pg-it rv" role="listitem" style="--d:${(i % 4) * 70}ms">
   <a class="pg-im" href="${url.shade(s)}" aria-label="${s.n} — view shade">
     <img src="${pk(s, 800)}" srcset="${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w" sizes="(max-width:900px) 50vw, 25vw" alt="${s.n} liquid matte lipstick" loading="lazy">
-    <img class="pg-alt" src="${pk(s, 800, '-open')}" srcset="${pk(s, 800, '-open')} 800w, ${pk(s, 1400, '-open')} 1400w" sizes="(max-width:900px) 50vw, 25vw" alt="" loading="lazy">
+    <img class="pg-alt" src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:900px) 50vw, 25vw" alt="${s.n} worn on lips" loading="lazy">
     ${s.tag ? `<span class="pg-tag ui">${s.tag}</span>` : ''}
   </a>
   <div class="pg-meta">
