@@ -32,11 +32,12 @@ const skShow = i => {
   const swap = () => { skBack.style.opacity = 1; skFront.style.opacity = 0; [skFront, skBack] = [skBack, skFront]; };
   skBack.complete ? swap() : skBack.addEventListener('load', swap, { once: true });
   $('skNo').textContent = `Shade ${String(i + 1).padStart(2, '0')} / ${String(S.length).padStart(2, '0')}${s.tag ? ' · ' + s.tag : ''}`;
+  $('skBig').textContent = String(i + 1).padStart(2, '0');
   $('skName').textContent = s.n; $('skTone').textContent = s.t;
   $('skD').textContent = s.x || '';
   $('skAdd').dataset.add = s.i; $('skAdd').setAttribute('aria-label', `Add ${s.n} to bag`);
   $('skLink').href = url.shade(s);
-  $('skPack').src = pk(s, 800, '-open'); $('skPack').alt = `${s.n} pack, open`;
+  $('skPack').src = `/images-hd/products/${s.slug}-open-cut.webp`; $('skPack').alt = `${s.n} pack, open`;
 };
 skRow.addEventListener('click', e => { const b = e.target.closest('.sk-sw'); if (b) skShow(+b.dataset.i); });
 if (matchMedia('(hover:hover)').matches) skRow.addEventListener('mouseover', e => { const b = e.target.closest('.sk-sw'); if (b) skShow(+b.dataset.i); });
