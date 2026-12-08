@@ -55,14 +55,17 @@
       </aside>
     </section>
 
-    <section class="onlip" id="onlip">
-      <div class="im reveal"><img id="olImg" alt="" loading="lazy"></div>
-      <div class="tx rv">
-        <span class="ui eyebrow">On real lips</span>
+    <section class="onlip2" id="onlip">
+      <figure class="ol-im reveal"><img id="olImg" alt="" loading="lazy"></figure>
+      <div class="ol-tx rv">
+        <span class="ui eyebrow">On brown skin</span>
         <h2 class="disp" id="olH"></h2>
         <p id="olP"></p>
-        <span class="todo">Fair · medium · wheatish · deep swatches to be added</span>
-        <a class="lnk" href="/design-2/#try">Compare every shade on lips <span aria-hidden="true">→</span></a>
+        <div class="ol-cmp">
+          <span class="ui">Compare the shades</span>
+          <div class="ol-row" id="olRow"></div>
+        </div>
+        <p class="ol-note">Lip visual is AI-enhanced from the brand's swatch photo and colour-matched to the shade.</p>
       </div>
     </section>
 
@@ -125,7 +128,7 @@ $('crFam').textContent = FAM[fam]; $('crFam').href = url.fam(fam);
 $('name').textContent = s.n;
 $('tone').textContent = `${s.t} · Liquid matte · 6 ml`;
 $('pr').textContent = fmt(s.price); $('mrp').textContent = fmt(s.mrp);
-$('intro').textContent = s.d[0];
+$('intro').textContent = `${s.x}. ${s.end}`;
 $('swName').textContent = s.n;
 $('sw').innerHTML = S.map(x => `<a href="${url.shade(x)}" style="background:${x.c}" aria-label="${x.n}" title="${x.n}" data-n="${x.n}"${x === s ? ' aria-current="true"' : ''}></a>`).join('');
 $('sw').addEventListener('mouseover', e => { const a = e.target.closest('[data-n]'); if (a) $('swName').textContent = a.dataset.n; });
@@ -155,7 +158,8 @@ $('pinF').addEventListener('submit', e => {
 /* on lips */
 $('olImg').src = lip(s, 1600); $('olImg').srcset = `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w`; $('olImg').sizes = '(max-width:900px) 100vw, 50vw'; $('olImg').alt = `${s.n} worn on lips`;
 $('olH').innerHTML = `${s.n.split(' ')[0]} <em>${s.n.split(' ').slice(1).join(' ')}</em>`;
-$('olP').textContent = `${s.t} — swatched on real brown lips, no filters. ${s.end}`;
+$('olP').textContent = `${s.t} on a medium-brown Indian skin tone. ${s.end}`;
+$('olRow').innerHTML = S.map(x => `<a href="${url.shade(x)}" title="${x.n}" aria-label="${x.n}"${x === s ? ' aria-current="true"' : ''}><i><img src="${lip(x, 900)}" alt="" loading="lazy"></i><span>${x.n}</span></a>`).join('');
 
 /* details */
 $('detH').innerHTML = `Everything about <em>${s.n}</em>`;

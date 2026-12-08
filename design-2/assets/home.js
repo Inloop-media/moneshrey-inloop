@@ -17,31 +17,18 @@ const T = [
 const li = (dup) => T.map(([d, t]) => `<li${dup ? ' class="dup" aria-hidden="true"' : ''}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="${d}"/></svg>${t}</li>`).join('');
 $('trust').innerHTML = `<ul class="trust-t" aria-label="Why Monèshrey">${li(false)}${li(true)}</ul>`;
 
-/* shade wall: one featured shade on lips, eight round swatches to switch it */
-const skRow = $('skRow'); let skCur = -1, skFront = $('skLipA'), skBack = $('skLipB');
-skRow.innerHTML = S.map((s, i) => `
-<button class="sk-sw" role="tab" aria-selected="false" data-i="${i}">
-  <span class="sk-dot"><img src="${lip(s, 900)}" alt="" loading="lazy"></span>
-  <span class="sk-n">${s.n}</span>
-</button>`).join('');
-const skShow = i => {
-  if (i === skCur) return; skCur = i; const s = S[i];
-  skRow.querySelectorAll('.sk-sw').forEach((b, j) => b.setAttribute('aria-selected', j === i));
-  skBack.srcset = `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w`; skBack.sizes = '(max-width:900px) 100vw, 50vw';
-  skBack.src = lip(s, 1600); skBack.alt = `${s.n} worn on lips`;
-  const swap = () => { skBack.style.opacity = 1; skFront.style.opacity = 0; [skFront, skBack] = [skBack, skFront]; };
-  skBack.complete ? swap() : skBack.addEventListener('load', swap, { once: true });
-  $('skNo').textContent = `Shade ${String(i + 1).padStart(2, '0')} / ${String(S.length).padStart(2, '0')}${s.tag ? ' · ' + s.tag : ''}`;
-  $('skBig').textContent = String(i + 1).padStart(2, '0');
-  $('skName').textContent = s.n; $('skTone').textContent = s.t;
-  $('skD').textContent = s.x || '';
-  $('skAdd').dataset.add = s.i; $('skAdd').setAttribute('aria-label', `Add ${s.n} to bag`);
-  $('skLink').href = url.shade(s);
-  $('skPack').src = `/images-hd/products/${s.slug}-open-cut.webp`; $('skPack').alt = `${s.n} pack, open`;
-};
-skRow.addEventListener('click', e => { const b = e.target.closest('.sk-sw'); if (b) skShow(+b.dataset.i); });
-if (matchMedia('(hover:hover)').matches) skRow.addEventListener('mouseover', e => { const b = e.target.closest('.sk-sw'); if (b) skShow(+b.dataset.i); });
-skShow(0);
+/* shade wall: the whole line-up on one shelf — open pack, lip swatch, name, price */
+$('shelf').innerHTML = S.map((s, i) => `
+<article class="sh-it rv" role="listitem" style="--d:${i * 60}ms">
+  <a class="sh-pk" href="${url.shade(s)}" aria-label="${s.n} — view shade">
+    <img src="/images-hd/products/${s.slug}-open-cut.webp" alt="${s.n} liquid lipstick, open" loading="lazy">
+  </a>
+  <a class="sh-lip" href="${url.shade(s)}" tabindex="-1" aria-hidden="true"><img src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="240px" alt="" loading="lazy"></a>
+  ${s.tag ? `<span class="sh-tag ui">${s.tag}</span>` : ''}
+  <h3><a href="${url.shade(s)}">${s.n}</a></h3>
+  <p class="sh-t">${s.t}</p>
+  <div class="sh-buy"><span>₹520<s>₹650</s></span><button class="sh-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add +</button></div>
+</article>`).join('');
 $('waTry').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
 
 /* manifesto + trio + season images */
