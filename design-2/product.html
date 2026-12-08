@@ -155,7 +155,7 @@ $('pinF').addEventListener('submit', e => {
 });
 
 /* on lips */
-$('olImg').src = lip(s, 1600); $('olImg').srcset = `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w`; $('olImg').sizes = '(max-width:900px) 100vw, 50vw'; $('olImg').alt = `${s.n} worn on lips`;
+$('olImg').src = lip(s, 1600); $('olImg').srcset = `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w, ${lip(s, 2400)} 2400w`; $('olImg').sizes = '(max-width:900px) 100vw, 50vw'; $('olImg').alt = `${s.n} worn on lips`;
 $('olH').innerHTML = `${s.n.split(' ')[0]} <em>${s.n.split(' ').slice(1).join(' ')}</em>`;
 $('olP').textContent = `${s.t} — swatched on brown skin. ${s.end}`;
 $('olRow').innerHTML = S.map(x => `<a href="${url.shade(x)}" title="${x.n}" aria-label="${x.n}"${x === s ? ' aria-current="true"' : ''}><i><img src="${lip(x, 900)}" alt="" loading="lazy"></i><span>${x.n}</span></a>`).join('');

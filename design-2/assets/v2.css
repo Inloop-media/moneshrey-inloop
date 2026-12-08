@@ -214,7 +214,7 @@ main [id], .trust{scroll-margin-top:96px}
 .buy h1 { line-height:1.02; }
 .buy .tone { margin-top:12px; }
 .onlip2 { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(36px, 6vw, 110px); align-items:center; max-width:1400px; margin:0 auto; padding:var(--sec) var(--side); }
-.ol-im { margin:0; position:relative; aspect-ratio:1024/850; overflow:hidden; background:#d9b3a5; }
+.ol-im { margin:0; position:relative; aspect-ratio:1; overflow:hidden; background:#c99a84; }
 .ol-im img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 .ol-tx { display:flex; flex-direction:column; align-items:flex-start; }
 .ol-tx h2 { margin:16px 0 14px; font-size:clamp(44px, 4.6vw, 76px); }
