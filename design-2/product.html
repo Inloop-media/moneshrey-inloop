@@ -44,15 +44,16 @@
         </div>
         <a class="upsell-b" id="ups" href="/design-2/trio"><span>Add 2 more shades for <b>₹999</b> — build your trio</span><span aria-hidden="true">→</span></a>
         <p class="deliv ui" id="deliv"></p>
-        <a class="lnk tone-l" href="#onlip">See it on your skin tone <span aria-hidden="true">↓</span></a>
-        <div class="pin">
-          <span class="ui">Check delivery</span>
-          <form id="pinF" novalidate><input id="pinI" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Enter your pincode" aria-label="Pincode"><button type="submit">Check</button></form>
-          <p id="pinR" role="status"></p>
-        </div>
-        <ul class="assure-l" id="assure"></ul>
-        <div class="help-l"><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-2/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
       </aside>
+    </section>
+    <section class="pdp-x" aria-label="Delivery and help">
+      <div class="pin">
+        <span class="ui">Check delivery</span>
+        <form id="pinF" novalidate><input id="pinI" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Enter your pincode" aria-label="Pincode"><button type="submit">Check</button></form>
+        <p id="pinR" role="status"></p>
+      </div>
+      <ul class="assure-l" id="assure"></ul>
+      <div class="help-l"><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-2/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
     </section>
 
     <section class="onlip2" id="onlip">
@@ -118,7 +119,7 @@ const G = [
   { cls: 'pk', src: '/images-hd/products/box-1400.webp', set: '/images-hd/products/box-800.webp 800w, /images-hd/products/box-1400.webp 1400w', alt: 'Monèshrey liquid lipstick box', cap: 'Net vol. 6 ml' },
   { cls: '', src: camp.src, set: camp.srcset, alt: 'Monèshrey lipstick on pink velvet' },
 ];
-$('gal').innerHTML = G.map((g, i) => `<figure class="${g.cls}"><img src="${g.src}" srcset="${g.set}" sizes="(max-width:900px) 100vw, ${i ? 28 : 56}vw" alt="${g.alt}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>${g.cap ? `<figcaption class="ui">${g.cap}</figcaption>` : ''}</figure>`).join('');
+$('gal').innerHTML = G.map((g, i) => `<figure class="${g.cls}"><img src="${g.src}" srcset="${g.set}" sizes="(max-width:900px) 100vw, 56vw" alt="${g.alt}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>${g.cap ? `<figcaption class="ui">${g.cap}</figcaption>` : ''}</figure>`).join('');
 $('dots').innerHTML = G.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
 $('gal').addEventListener('scroll', () => { const i = Math.round($('gal').scrollLeft / $('gal').clientWidth); [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
 
@@ -192,17 +193,13 @@ reveal();
 })();
 </script>
 <script>
-/* photos and details scroll together: each column scrolls until its bottom
-   reaches the screen bottom, then holds while the longer one finishes */
+/* details panel holds still while the photos scroll; if it is taller than the
+   screen it first scrolls to its bottom, then holds */
 (() => {
-  const cols = [document.querySelector('.pdp-g'), document.getElementById('buy')];
-  const set = () => {
-    const desk = innerWidth > 900, head = 100;
-    cols.forEach(c => { c.style.top = desk ? Math.min(head, innerHeight - c.offsetHeight - 24) + 'px' : ''; });
-  };
+  const buy = document.getElementById('buy');
+  const set = () => { buy.style.top = innerWidth > 900 ? Math.min(100, innerHeight - buy.offsetHeight - 24) + 'px' : ''; };
   addEventListener('resize', set); addEventListener('load', set);
-  new ResizeObserver(set).observe(document.getElementById('buy'));
-  new ResizeObserver(set).observe(document.querySelector('.pdp-g'));
+  new ResizeObserver(set).observe(buy);
 })();
 </script>
 </body>
