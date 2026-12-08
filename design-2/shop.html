@@ -23,7 +23,6 @@
       <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/">Home</a><span>/</span><span id="crumbNow">Shop</span></nav>
       <h1 class="disp" id="title">All <em>shades</em></h1>
       <p id="lede">Eight soft-matte liquid lipsticks, built around Indian undertones. Up to 16-hour wear, waterproof and comfortable all day.</p>
-      <a class="lnk" id="allLnk" href="/design-2/shop" hidden>View all 8 shades <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="wall-wrap" aria-label="Shade wall">
@@ -52,22 +51,8 @@
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { S, FAM, $, card, reveal } = window.MB;
-const LEDE = {
-  all: 'Eight soft-matte liquid lipsticks, built around Indian undertones. Up to 16-hour wear, waterproof and comfortable all day.',
-  nudes: 'Everyday nudes with warmth — no chalky, washed-out finish on brown skin.',
-  pinks: 'From a soft flush to a full statement pink.',
-  browns: 'Rich, earthy browns made for Indian undertones — never orange.',
-  bolds: 'Statement shades for festive nights, weddings and anything with a dress code.',
-};
+const { S, $, card, reveal } = window.MB;
 $('wall').innerHTML = S.map(card).join('');
-/* menu links like /shop?family=nudes still open a filtered view; the page itself has no filter chips */
-const f = FAM[new URLSearchParams(location.search).get('family')] ? new URLSearchParams(location.search).get('family') : 'all';
-[...document.querySelectorAll('#wall .pg-it')].forEach((c, i) => { c.hidden = f !== 'all' && !S[i].fam.includes(f); });
-if (f !== 'all') {
-  $('title').innerHTML = `<em>${FAM[f]}</em>`; $('crumbNow').textContent = FAM[f]; $('lede').textContent = LEDE[f];
-  document.title = FAM[f] + ' – Monèshrey'; $('allLnk').hidden = false;
-}
 reveal();
 })();
 </script>

@@ -106,10 +106,8 @@ const card = (s, i = 0) => `
 </article>`;
 
 /* ---- header (hero overlay on Home, sticky bar elsewhere) ---- */
-const famLinks = Object.entries(FAM).map(([k, v]) => `<a href="${url.fam(k)}">${v}<i style="background:${S.find(s => s.fam.includes(k)).c}"></i></a>`).join('');
 const navL = `<button class="menu ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button>
   <a href="/design-2/shop"${cur('/design-2/shop')}>Shop</a>
-  <div class="dd"><button type="button" aria-haspopup="true">Shades</button><div class="dd-m ui">${famLinks}</div></div>
   <a href="/design-2/trio"${cur('/design-2/trio')}>The Trio</a>`;
 const navR = `<a href="/design-2/about"${cur('/design-2/about')}>About</a>
   <div class="dd"><button type="button" aria-haspopup="true">Help</button><div class="dd-m ui"><a href="/design-2/contact">Contact us</a><a href="/design-2/help#track">Track order</a><a href="/design-2/help#returns">Returns</a><a href="/design-2/help">Help centre</a></div></div>
@@ -134,7 +132,6 @@ ${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Ope
       <a href="/design-2/about">Our story</a>
       <a href="/design-2/help">Help</a>
     </nav>
-    <div class="dr-fam ui">${famLinks}</div>
     <div class="dr-sub ui"><a href="/design-2/contact">Contact</a><a href="/design-2/help#track">Track order</a><a href="/design-2/help#returns">Returns</a><a href="${CFG.INSTAGRAM}">Instagram</a></div>
     <a class="pill solid" href="/design-2/trio">Any 3 shades for ₹999</a>
   </div>
@@ -176,7 +173,7 @@ if (foot) foot.outerHTML = `
     </div>
   </div>
   <div class="cols">
-    <div><h4>Shop</h4><ul><li><a href="/design-2/shop">Shop all</a></li>${Object.entries(FAM).map(([k, v]) => `<li><a href="${url.fam(k)}">${v}</a></li>`).join('')}<li><a href="/design-2/trio">The Trio — 3 for ₹999</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="/design-2/shop">Shop all shades</a></li><li><a href="/design-2/find-your-shade">Find your shade</a></li><li><a href="/design-2/trio">The Trio — 3 for ₹999</a></li></ul></div>
     <div><h4>Discover</h4><ul><li><a href="/design-2/find-your-shade">Find your shade</a></li><li><a href="/design-2/about">Our story</a></li><li><a href="/design-2/#reviews">Reviews</a></li><li><a href="${CFG.INSTAGRAM}">Instagram</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="/design-2/contact">Contact us</a></li><li><a href="/design-2/help#track">Track order</a></li><li><a href="/design-2/help#shipping">Shipping</a></li><li><a href="/design-2/help#returns">Returns &amp; exchange</a></li><li><a href="/design-2/help#cancellation">Cancellation</a></li></ul></div>
     <div><h4>Official</h4><ul><li><a href="/design-2/help#privacy">Privacy policy</a></li><li><a href="/design-2/help#terms">Terms &amp; conditions</a></li></ul></div>

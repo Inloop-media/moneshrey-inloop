@@ -19,35 +19,49 @@
   <header class="sh ui" data-nav></header>
 
   <main>
-    <section class="panel ab-hero">
-      <div class="tx">
+    <section class="ab2-hero">
+      <div class="ab2-ht">
         <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/">Home</a><span>/</span><span>Our story</span></nav>
+        <span class="ui eyebrow">Our story</span>
         <h1 class="disp">Built around <em>our</em> undertones</h1>
         <p>Liquid matte lipsticks made for Indian skin, Indian weather and very real Indian days.</p>
+        <dl class="ab2-stats">
+          <div><dt class="disp">8</dt><dd class="ui">Shades, swatched on brown lips</dd></div>
+          <div><dt class="disp">16<small>h</small></dt><dd class="ui">Wear, through chai and heat</dd></div>
+          <div><dt class="disp">0</dt><dd class="ui">Parabens or fragrance</dd></div>
+        </dl>
       </div>
-      <div class="pic reveal"><img id="hImg" alt="Model wearing Monèshrey liquid matte lipstick"></div>
+      <div class="ab2-hp reveal"><img id="hImg" alt="Model wearing Monèshrey liquid matte lipstick"></div>
     </section>
 
     <!-- DEMO COPY: replace with the founder's own story, name and photo before launch -->
-    <section class="box-c">
-      <div class="longform rv">
-        <span class="ui eyebrow" style="display:block;margin-bottom:22px">Why Monèshrey exists</span>
-        <p>Monèshrey started with a familiar problem: lipstick shade charts made for someone else’s skin. Nudes that turned chalky on brown skin, browns that turned orange, reds that never quite sat right.</p>
-        <p>So we started with Indian undertones and worked backwards. Every one of our eight shades is swatched on real brown lips before it makes the cut — no filters, no guesswork.</p>
-        <p>The formula had its own brief: a matte that doesn’t crack, doesn’t dry your lips out and doesn’t give up in the heat. Lightweight enough to forget you’re wearing it, and long-lasting enough to make it through chai, a commute and a wedding.</p>
-        <p class="sig">— Team Monèshrey, Ghaziabad, India</p>
+    <section class="ab2-story">
+      <figure class="ab2-sp reveal"><img id="d2" alt="Monèshrey lipstick with a lip drip" loading="lazy"><figcaption class="ui">Swatched on real lips — no filters</figcaption></figure>
+      <div class="ab2-st">
+        <span class="ui eyebrow">Why Monèshrey exists</span>
+        <blockquote class="disp rv">“Shade charts were made for someone else’s skin. So we started with <em>ours</em>.”</blockquote>
+        <div class="ab2-cols rv">
+          <p>Monèshrey started with a familiar problem: lipstick shade charts made for someone else’s skin. Nudes that turned chalky on brown skin, browns that turned orange, reds that never quite sat right.</p>
+          <p>So we started with Indian undertones and worked backwards. Every one of our eight shades is swatched on real brown lips before it makes the cut — no filters, no guesswork.</p>
+          <p>The formula had its own brief: a matte that doesn’t crack, doesn’t dry your lips out and doesn’t give up in the heat. Lightweight enough to forget you’re wearing it, and long-lasting enough to make it through chai, a commute and a wedding.</p>
+        </div>
+        <p class="ab2-sig">— Team Monèshrey, Ghaziabad, India</p>
       </div>
     </section>
 
-    <section class="pillars">
-      <div class="pillar rv"><span class="n">01</span><h3 class="disp">Made for Indian <em>undertones</em></h3><p>Eight shades — nudes, pinks, browns and bolds — designed for brown skin, not adapted from a Western chart.</p></div>
-      <div class="pillar rv"><span class="n">02</span><h3 class="disp">A matte that <em>lasts</em></h3><ul><li>Up to 16-hour wear</li><li>Waterproof and smudge-resistant</li><li>Transfer-resistant</li><li>Creamy soft matte, never cakey</li></ul></div>
-      <div class="pillar rv"><span class="n">03</span><h3 class="disp">Kind by <em>design</em></h3><ul><li>Paraben free</li><li>Fragrance free</li><li>Cruelty free</li><li>Tested for safety</li></ul></div>
+    <section class="ab2-eight" aria-label="The eight shades">
+      <div class="ab2-eh"><span class="ui eyebrow">The edit</span><h2 class="disp">Eight shades. <em>Every one</em> earned its place.</h2></div>
+      <div class="ab2-row" id="eight"></div>
     </section>
 
-    <section class="duo">
-      <div class="im reveal"><img id="d1" alt="Monèshrey lipsticks arranged in a heart" loading="lazy"></div>
-      <div class="im reveal"><img id="d2" alt="Monèshrey lipstick with a lip drip" loading="lazy" style="object-position:62% 40%"></div>
+    <section class="ab2-pil">
+      <div class="ab2-ph"><span class="ui eyebrow">What we promise</span><h2 class="disp">Three things we <em>never</em> compromise on</h2>
+        <figure class="ab2-pp reveal"><img id="d1" alt="Monèshrey lipsticks arranged in a heart" loading="lazy"></figure></div>
+      <ol class="ab2-list">
+        <li class="rv"><span class="disp">01</span><div><h3 class="disp">Made for Indian <em>undertones</em></h3><p>Eight shades — nudes, pinks, browns and bolds — designed for brown skin, not adapted from a Western chart.</p></div></li>
+        <li class="rv"><span class="disp">02</span><div><h3 class="disp">A matte that <em>lasts</em></h3><p>Up to 16-hour wear. Waterproof, smudge- and transfer-resistant. A creamy soft matte that never turns cakey.</p></div></li>
+        <li class="rv"><span class="disp">03</span><div><h3 class="disp">Kind by <em>design</em></h3><p>Paraben free, fragrance free and cruelty free — and tested for safety before it ever reaches you.</p></div></li>
+      </ol>
     </section>
 
     <section class="cta-band">
@@ -66,10 +80,11 @@
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { $, pic, reveal } = window.MB;
+const { S, $, pic, lip, url, reveal } = window.MB;
 pic($('hImg'), 'model', '(max-width:900px) 100vw, 50vw', [800, 1400, 2000, 2800]);
 pic($('d1'), 'hearts', '(max-width:600px) 100vw, 50vw', [800, 1600]);
-pic($('d2'), 'lip-drip', '(max-width:600px) 100vw, 50vw', [800, 1400, 2000]);
+pic($('d2'), 'lip-drip', '(max-width:900px) 100vw, 45vw', [800, 1400, 2000]);
+$('eight').innerHTML = S.map(s => `<a class="ab2-sh" href="${url.shade(s)}"><span class="ab2-si"><img src="${lip(s, 900)}" alt="" loading="lazy"></span><b class="disp">${s.n}</b><small class="ui">${s.t}</small></a>`).join('');
 reveal();
 })();
 </script>

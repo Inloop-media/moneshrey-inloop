@@ -19,15 +19,14 @@
   <header class="sh ui" data-nav></header>
 
   <main>
-    <section class="ph">
-      <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/">Home</a><span>/</span><span>Find your shade</span></nav>
-      <h1 class="disp">Find your <em>shade</em></h1>
-      <p>Three quick questions. We’ll match you with the shades made for your skin and your style.</p>
-    </section>
-
-    <section class="box-s">
-      <div class="quiz">
-        <div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="qz" aria-label="Shade quiz">
+      <figure class="qz-vis" aria-hidden="true">
+        <img id="qzA" alt=""><img id="qzB" alt="" class="off">
+        <figcaption class="qz-cap"><span class="ui" id="qzLean">Your shade, in three questions</span><b class="disp" id="qzName">Find your <em>shade</em></b></figcaption>
+      </figure>
+      <div class="qz-main">
+        <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/">Home</a><span>/</span><span>Find your shade</span></nav>
+        <div class="qz-prog" aria-hidden="true"><span class="disp" id="qzNum">01</span><span class="qz-bar"><i id="qzBar"></i></span><span class="ui" id="qzOf">of 03</span></div>
         <div id="stage" aria-live="polite"></div>
       </div>
     </section>
@@ -39,17 +38,17 @@
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { S, $, lip, url, wa, addShade, addTrio, reveal } = window.MB;
+const { S, $, lip, pk, url, wa, bySlug, addShade, addTrio, reveal } = window.MB;
 const QS = [
-  { k: 'tone', h: 'What’s your <em>skin tone</em>?', cls: '', o: [
+  { k: 'tone', h: 'What’s your <em>skin tone</em>?', sub: 'Pick the closest — there’s no wrong answer.', kind: 'skin', o: [
     ['fair', 'Fair', 'Light, burns easily', '#EFD2BE'], ['medium', 'Medium', 'Light-to-mid brown', '#D9AE8C'],
     ['wheatish', 'Wheatish', 'Warm golden brown', '#BF8A63'], ['deep', 'Deep', 'Rich dark brown', '#7E5038']] },
-  { k: 'under', h: 'And your <em>undertone</em>?', cls: 'three', o: [
-    ['warm', 'Warm', 'Gold jewellery suits you; veins look greenish', '#C9925A'], ['cool', 'Cool', 'Silver suits you; veins look bluish', '#B6849A'],
-    ['neutral', 'Not sure', 'Both look fine — or you can’t tell', '#B58C7A']] },
-  { k: 'vibe', h: 'What are you <em>shopping for</em>?', cls: 'three', o: [
-    ['everyday', 'Everyday', 'Office, college, brunch — easy to wear', '#C99A8E'], ['glam', 'Soft glam', 'Dinners, dates, a little more colour', '#A65D55'],
-    ['bold', 'Statement', 'Weddings, festive nights, all eyes on you', '#8F2F3B']] },
+  { k: 'under', h: 'Which jewellery <em>loves you</em> back?', sub: 'It’s the quickest way to read your undertone.', kind: 'metal', o: [
+    ['warm', 'Gold', 'Warm undertone', 'linear-gradient(135deg,#F6E3A8,#C99A3B 55%,#8E6A1E)'], ['cool', 'Silver', 'Cool undertone', 'linear-gradient(135deg,#F4F4F6,#B9BCC4 55%,#7D828C)'],
+    ['neutral', 'Both', 'Neutral — or not sure', 'linear-gradient(135deg,#F6E3A8 0 49%,#D8DAE0 51% 100%)']] },
+  { k: 'vibe', h: 'Where is this lipstick <em>going</em>?', sub: 'We’ll match the intensity to the moment.', kind: 'lips', o: [
+    ['everyday', 'Everyday', 'Office, college, brunch', 'nude-eclipse'], ['glam', 'Soft glam', 'Dinners, dates, a little more', 'miss-mauve'],
+    ['bold', 'Statement', 'Weddings and festive nights', 'chocolate-obsessed']] },
 ];
 /* DEMO matching logic (0–3 per answer) — for Monèshrey to fine-tune */
 const W = {
@@ -62,38 +61,71 @@ const W = {
   'Chocolate Obsessed': { fair: 0, medium: 1, wheatish: 2, deep: 3, warm: 3, cool: 1, neutral: 2, everyday: 1, glam: 2, bold: 3 },
   'Shocking Pink':      { fair: 2, medium: 2, wheatish: 2, deep: 2, warm: 1, cool: 3, neutral: 2, everyday: 0, glam: 1, bold: 3 },
 };
+const WT = { tone: 1.2, under: 1, vibe: 1.4 };
 const A = {}; let step = 0;
-const dots = () => [...$('steps').children].forEach((d, i) => d.classList.toggle('on', i <= step));
+const score = s => Object.entries(A).reduce((t, [k, v]) => t + W[s.n][v] * WT[k], 0);
+const rank = () => S.map(s => ({ s, sc: score(s) })).sort((a, b) => b.sc - a.sc);
+
+/* live visual: crossfade the lip photo of the shade you're leaning towards */
+let shown = '';
+const show = (s, lean) => {
+  $('qzLean').textContent = lean; $('qzName').innerHTML = `${s.n.split(' ')[0]} <em>${s.n.split(' ').slice(1).join(' ')}</em>`;
+  if (shown === s.slug) return; shown = s.slug;
+  const a = $('qzA'), b = $('qzB'), on = a.classList.contains('off') ? a : b, off = on === a ? b : a;
+  on.src = lip(s, 1600); on.onload = () => { on.classList.remove('off'); off.classList.add('off'); };
+};
+const prog = () => {
+  const n = Math.min(step + 1, QS.length);
+  $('qzNum').textContent = step >= QS.length ? '✓' : String(n).padStart(2, '0');
+  $('qzBar').style.width = (Math.min(step, QS.length) / QS.length * 100) + '%';
+  $('qzOf').textContent = step >= QS.length ? 'Your matches' : `of ${String(QS.length).padStart(2, '0')}`;
+};
+const optHTML = (q, [v, b, sm, x]) => {
+  const vis = q.kind === 'skin' ? `<span class="qz-sk" style="background:${x}"></span>`
+    : q.kind === 'metal' ? `<span class="qz-ring" style="--m:${x}"></span>`
+    : `<span class="qz-lp"><img src="${lip(S.find(s => s.slug === x), 900)}" alt="" loading="lazy"></span>`;
+  return `<button type="button" class="qz-o qz-${q.kind}" data-v="${v}" aria-pressed="${A[q.k] === v}">${vis}<b>${b}</b><small>${sm}</small></button>`;
+};
 const ask = () => {
-  dots(); const q = QS[step];
-  $('stage').innerHTML = `<div class="q-step">
-    <span class="ui eyebrow">Question ${step + 1} of ${QS.length}</span>
-    <h2 class="disp">${q.h}</h2>
-    <div class="opts ${q.cls}">${q.o.map(([v, b, sm, c]) => `<button type="button" class="opt" data-v="${v}" aria-pressed="${A[q.k] === v}"><span class="sk" style="background:${c}"></span><b>${b}</b><small>${sm}</small></button>`).join('')}</div>
-    </div>
-    <div class="q-nav">${step ? '<button type="button" class="lnk" id="back">← Back</button>' : '<span></span>'}<span class="ui" style="color:var(--mute)">${step + 1} / ${QS.length}</span></div>`;
-  const back = $('back'); if (back) back.onclick = () => { step--; ask(); };
+  prog(); const q = QS[step];
+  $('stage').innerHTML = `<div class="qz-q">
+    <h1 class="disp">${q.h}</h1><p>${q.sub}</p>
+    <div class="qz-opts qz-n${q.o.length}">${q.o.map(o => optHTML(q, o)).join('')}</div>
+    <div class="qz-nav">${step ? '<button type="button" class="lnk" id="back">← Back</button>' : '<span></span>'}</div>
+  </div>`;
+  const back = $('back'); if (back) back.onclick = () => { step--; delete A[QS[step].k]; ask(); };
+  if (!Object.keys(A).length) { shown = ''; show(bySlug('nude-eclipse'), 'Your shade, in three questions'); $('qzName').innerHTML = 'Find your <em>shade</em>'; }
 };
 $('stage').addEventListener('click', e => {
-  const b = e.target.closest('.opt'); if (!b) return;
+  const b = e.target.closest('.qz-o'); if (!b) return;
   A[QS[step].k] = b.dataset.v; b.setAttribute('aria-pressed', 'true');
-  setTimeout(() => { if (step < QS.length - 1) { step++; ask(); } else result(); }, 220);
+  show(rank()[0].s, 'Leaning towards');
+  setTimeout(() => { if (step < QS.length - 1) { step++; ask(); } else result(); }, 420);
 });
+const WHY = {
+  tone: { fair: 'reads clean and fresh on fair skin', medium: 'sits naturally on medium skin', wheatish: 'warms up a wheatish complexion', deep: 'shows true colour on deep skin' },
+  under: { warm: 'its warmth echoes your gold undertone', cool: 'its rosy base flatters a cool undertone', neutral: 'balanced enough for a neutral undertone' },
+  vibe: { everyday: 'easy enough for every day', glam: 'just the right amount of glam', bold: 'made for a statement' },
+};
 const result = () => {
-  step = QS.length; dots();
-  const top = S.map(s => ({ s, sc: W[s.n][A.tone] * 1.2 + W[s.n][A.under] + W[s.n][A.vibe] * 1.4 })).sort((a, b) => b.sc - a.sc).slice(0, 3).map(x => x.s);
+  step = QS.length; prog();
+  const R = rank(), max = R[0].sc, top = R.slice(0, 3);
+  show(top[0].s, 'Your best match');
   const label = QS.map(q => q.o.find(o => o[0] === A[q.k])[1]).join(' · ');
-  $('stage').innerHTML = `<div class="q-step">
-    <span class="ui eyebrow">${label}</span>
-    <h2 class="disp">Your <em>matches</em></h2>
-    <div class="res">${top.map((s, i) => `<div class="pk-c"><span class="im"><img src="${lip(s, 900)}" alt="${s.n} on lips"></span><span class="rank ui">${i ? 'Also try' : 'Best match'}</span>
-      <span class="tx"><span><a href="${url.shade(s)}"><b>${s.n}</b></a><small>${s.t}</small></span><button type="button" class="pill" data-add="${s.i}" style="height:38px;padding:0 16px">Add</button></span></div>`).join('')}</div>
-    <div class="res-act"><button type="button" class="pill solid" id="all3">Add all 3 as a trio — ₹999</button><button type="button" class="pill" id="redo">Retake the quiz</button></div>
-    <p class="demo-note">Still unsure? <a class="lnk" href="${wa(`Hi Monèshrey! My quiz matches were ${top.map(s => s.n).join(', ')} — which would you pick for me?`)}">Ask us</a></p>
+  $('stage').innerHTML = `<div class="qz-q qz-res">
+    <span class="ui qz-tag">${label}</span>
+    <h1 class="disp">Your shade is <em>${top[0].s.n}</em></h1>
+    <p>${top[0].s.t} — ${WHY.tone[A.tone]}, ${WHY.under[A.under]}, and ${WHY.vibe[A.vibe]}.</p>
+    <ol class="qz-top">${top.map(({ s, sc }, i) => `<li>
+      <a class="qz-ti" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt=""></a>
+      <div class="qz-tm"><a href="${url.shade(s)}"><b>${s.n}</b></a><span class="qz-m"><i style="width:${Math.round(sc / max * 100)}%;background:${s.c}"></i></span><small>${Math.round(70 + 28 * sc / max)}% match${i ? '' : ' · best'}</small></div>
+      <button type="button" class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add</button></li>`).join('')}</ol>
+    <div class="qz-act"><button type="button" class="pill solid" id="all3">Add all 3 as a trio — ₹999</button><button type="button" class="pill" id="redo">Retake</button></div>
+    <p class="qz-help">Still unsure? <a class="lnk" href="${wa(`Hi Monèshrey! My quiz matches were ${top.map(x => x.s.n).join(', ')} — which would you pick for me?`)}">Ask us on WhatsApp</a></p>
   </div>`;
-  $('all3').onclick = () => addTrio(top.map(s => s.i));
+  $('all3').onclick = () => addTrio(top.map(x => x.s.i));
   $('redo').onclick = () => { step = 0; Object.keys(A).forEach(k => delete A[k]); ask(); };
-  $('stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (innerWidth <= 900) $('stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
 ask();
 reveal();
