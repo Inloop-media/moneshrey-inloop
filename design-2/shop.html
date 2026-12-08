@@ -25,10 +25,9 @@
       <p id="lede">Eight soft-matte liquid lipsticks, built around Indian undertones. Up to 16-hour wear, waterproof and comfortable all day.</p>
     </section>
 
-    <section class="wall-wrap" aria-label="Shade wall">
-      <div class="pgrid" id="wall" role="list"></div>
-      <p class="wall-note">Every shade ₹520 (was ₹650) · or any 3 for ₹999</p>
-    </section>
+    <nav class="lb-idx" aria-label="Jump to a shade"><div class="lb-idx-in" id="idx"></div></nav>
+    <section class="lb" aria-label="The lookbook" id="lb"></section>
+    <p class="lb-note ui">Every shade ₹520 <s>₹650</s> · or any 3 for ₹999</p>
 
     <section class="cta-band cta-fan">
       <div>
@@ -51,8 +50,25 @@
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { S, $, card, reveal } = window.MB;
-$('wall').innerHTML = S.map(card).join('');
+const { S, $, lip, pk, url, fmt, reveal } = window.MB;
+const nm = s => { const w = s.n.split(' '); return `${w.slice(0, -1).join(' ')} <em>${w.at(-1)}</em>`; };
+$('idx').innerHTML = S.map((s, i) => `<a href="#${s.slug}"><i style="background:${s.c}"></i>${s.n}</a>`).join('');
+$('lb').innerHTML = S.map((s, i) => `
+<article class="lb-row rv" id="${s.slug}">
+  <a class="lb-ph" href="${url.shade(s)}" aria-label="${s.n} — view shade">
+    <img src="${lip(s, 1600)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w, ${lip(s, 2400)} 2400w" sizes="(max-width:900px) 100vw, 58vw" alt="${s.n} worn on lips" loading="${i < 2 ? 'eager' : 'lazy'}">
+    <span class="lb-pk"><img src="${pk(s, 400)}" srcset="${pk(s, 400)} 400w, ${pk(s, 800)} 800w" sizes="160px" alt="" loading="lazy"></span>
+  </a>
+  <div class="lb-tx">
+    <div class="lb-top ui"><span>${String(i + 1).padStart(2, '0')} <small>/ ${String(S.length).padStart(2, '0')}</small></span>${s.tag ? `<span class="lb-tag">${s.tag}</span>` : ''}</div>
+    <h2 class="disp"><a href="${url.shade(s)}">${nm(s)}</a></h2>
+    <p class="lb-t ui"><i style="background:${s.c}"></i>${s.t}</p>
+    <p class="lb-d">${s.d[0]}</p>
+    <p class="lb-pr"><b>${fmt(s.price)}</b><s>${fmt(s.mrp)}</s><span>Liquid matte · 16h wear</span></p>
+    <div class="lb-act"><button type="button" class="pill solid" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add to bag</button><a class="pill" href="${url.shade(s)}">View shade</a></div>
+    <a class="lnk lb-trio" href="${url.trioWith(s)}">Start a trio with ${s.n} →</a>
+  </div>
+</article>`).join('');
 reveal();
 })();
 </script>
