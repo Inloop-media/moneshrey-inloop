@@ -1,6 +1,6 @@
 /* Design 2 homepage: shade wall, manifesto, trio, season, reviews, reels, FAQ */
 (() => {
-const { S, CFG, $, lip, pk, pic, wa, url, note, addShade, addTrio, REV, byName, faqHTML, reveal } = window.MB;
+const { S, CFG, $, lip, pk, card, pic, wa, url, note, addShade, addTrio, REV, byName, faqHTML, reveal } = window.MB;
 
 requestAnimationFrame(() => $('hero').classList.add('on'));
 new IntersectionObserver(([en]) => $('mini').classList.toggle('on', !en.isIntersecting), { threshold: 0 }).observe($('hero'));
@@ -18,19 +18,7 @@ const li = (dup) => T.map(([d, t]) => `<li${dup ? ' class="dup" aria-hidden="tru
 $('trust').innerHTML = `<ul class="trust-t" aria-label="Why Monèshrey">${li(false)}${li(true)}</ul>`;
 
 /* shade grid: HD pack shots on white; hover shows the open lipstick */
-$('pgrid').innerHTML = S.map((s, i) => `
-<article class="pg-it rv" role="listitem" style="--d:${(i % 4) * 70}ms">
-  <a class="pg-im" href="${url.shade(s)}" aria-label="${s.n} — view shade">
-    <img src="${pk(s, 800)}" srcset="${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w" sizes="(max-width:900px) 50vw, 25vw" alt="${s.n} liquid matte lipstick" loading="lazy">
-    <img class="pg-alt" src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:900px) 50vw, 25vw" alt="${s.n} worn on lips" loading="lazy">
-    ${s.tag ? `<span class="pg-tag ui">${s.tag}</span>` : ''}
-  </a>
-  <div class="pg-meta">
-    <div><h3><a href="${url.shade(s)}">${s.n}</a></h3><p>${s.t}</p></div>
-    <span class="pg-pr">₹520<s>₹650</s></span>
-  </div>
-  <button class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add to bag</button>
-</article>`).join('');
+$('pgrid').innerHTML = S.map(card).join('');
 $('waTry').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
 
 /* manifesto + trio + season images */

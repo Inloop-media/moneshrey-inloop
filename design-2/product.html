@@ -83,13 +83,12 @@
       <p class="note">Sample reviews for this demo. Live reviews will come from Judge.me.</p>
     </section>
 
-    <section class="panel rail-wrap">
+    <section class="more2">
       <div class="rail-head">
         <div><span class="ui">Pairs well with</span><h2 class="disp">More <em>shades</em></h2></div>
         <a class="lnk" href="/design-2/shop">Shop all <span aria-hidden="true">→</span></a>
       </div>
-      <div class="rail" id="more"></div>
-      <div class="bar"><i id="moreBar"></i></div>
+      <div class="pgrid" id="more" role="list"></div>
     </section>
   </main>
 
@@ -125,7 +124,7 @@ $('gal').addEventListener('scroll', () => { const i = Math.round($('gal').scroll
 
 /* buy panel */
 $('crFam').textContent = FAM[fam]; $('crFam').href = url.fam(fam);
-$('name').textContent = s.n;
+$('name').innerHTML = `${s.n.split(' ')[0]} <em>${s.n.split(' ').slice(1).join(' ')}</em>`;
 $('tone').textContent = `${s.t} · Liquid matte · 6 ml`;
 $('pr').textContent = fmt(s.price); $('mrp').textContent = fmt(s.mrp);
 $('intro').textContent = `${s.x}. ${s.end}`;
@@ -175,10 +174,8 @@ $('acc').innerHTML = ACC.map((a, i) => `<details${i ? '' : ' open'}><summary>${a
 $('qs').innerHTML = reviewsHTML();
 
 /* more shades */
-$('more').innerHTML = S.filter(x => x !== s).map(card).join('');
-const more = $('more'), bar = $('moreBar');
-const upd = () => { const m = more.scrollWidth - more.clientWidth; const vis = Math.min(1, more.clientWidth / more.scrollWidth); bar.style.width = (vis * 100) + '%'; bar.style.transform = `translateX(${m > 0 ? (more.scrollLeft / m) * (1 / vis - 1) * 100 : 0}%)`; };
-more.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+/* four other shades: same family first */
+$('more').innerHTML = S.filter(x => x !== s).sort((x, y) => (y.fam.some(f => s.fam.includes(f)) ? 1 : 0) - (x.fam.some(f => s.fam.includes(f)) ? 1 : 0)).slice(0, 4).map(card).join('');
 
 /* sticky add-to-bag bar on phones, shown once the main button scrolls away */
 $('stN').textContent = s.n; $('stAdd').textContent = `Add — ${fmt(s.price)}`;

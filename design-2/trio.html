@@ -25,11 +25,27 @@
       <p>Pick any three shades for ₹999 — worth ₹1,950. A nude for work, a brown for dinner, a pink for the plot twist.</p>
     </section>
 
-    <section class="box-s" aria-label="Choose three shades">
-      <div class="pick" id="pick"></div>
+    <section class="tb" aria-label="Build your trio">
+      <aside class="tb-stage" aria-live="polite">
+        <span class="ui tb-eye">Your trio</span>
+        <div class="tb-fan" id="fan"></div>
+        <ol class="tb-list" id="tlist"></ol>
+        <div class="tb-sum"><b>₹999</b><s>₹1,950</s><span class="ui" id="save">You save ₹951</span></div>
+        <button class="pill solid tb-add" id="tAddD" type="button" disabled></button>
+        <p class="tb-note" id="tnote"></p>
+      </aside>
+
+      <div class="tb-main">
+        <div class="tb-presets">
+          <span class="ui tb-eye">Start with a favourite</span>
+          <div class="tb-pre" id="pre"></div>
+        </div>
+        <span class="ui tb-eye">Or pick any three</span>
+        <div class="tb-grid" id="pick"></div>
+      </div>
     </section>
 
-    <div class="trio-bar" id="tbar">
+    <div class="trio-bar tb-bar" id="tbar">
       <div class="slots" id="slots"></div>
       <span class="names" id="names"></span>
       <div class="sum"><b>₹999<s>₹1,950</s></b></div>
@@ -58,27 +74,48 @@ const pre = bySlug(new URLSearchParams(location.search).get('with') || '');
 if (pre) trio.push(pre.i);
 $('waT').href = wa('Hi Monèshrey! Can you help me pick a trio for my skin tone?');
 
+const PRESETS = [
+  { n: 'The Everyday', d: 'Soft, wearable, office to brunch', s: ['nude-eclipse', 'miss-mauve', 'pink-whisper'] },
+  { n: 'The Signature', d: 'A nude, a brown and a pink', s: ['nude-eclipse', 'brown-theory', 'shocking-pink'] },
+  { n: 'After Dark', d: 'Deep, rich and made for nights out', s: ['chocolate-obsessed', 'bronze-flame', 'dusky-petal'] },
+];
+$('pre').innerHTML = PRESETS.map((p, k) => `
+<button type="button" class="tb-p" data-p="${k}">
+  <span class="tb-dots">${p.s.map(x => `<i style="background:${bySlug(x).c}"></i>`).join('')}</span>
+  <b>${p.n}</b><small>${p.d}</small>
+</button>`).join('');
+
 $('pick').innerHTML = S.map(s => `
-<button type="button" class="pk-c" data-i="${s.i}" aria-pressed="false" aria-label="${s.n}, ${s.t}">
-  <span class="im"><img src="${lip(s, 900)}" alt="" loading="lazy"></span>
-  <span class="tx"><span><b>${s.n}</b><small>${s.t}</small></span><span class="ck"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 7.5 2.6 2.5L11 4.5"/></svg></span></span>
+<button type="button" class="tb-c" data-i="${s.i}" aria-pressed="false" aria-label="${s.n}, ${s.t}">
+  <span class="tb-im"><img src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:900px) 50vw, 22vw" alt="" loading="lazy"><em class="tb-n ui"></em></span>
+  <span class="tb-tx"><b>${s.n}</b><small>${s.t}</small></span>
 </button>`).join('');
 
 const draw = () => {
-  document.querySelectorAll('.pk-c').forEach(c => c.setAttribute('aria-pressed', trio.includes(+c.dataset.i)));
+  document.querySelectorAll('.tb-c').forEach(c => { const k = trio.indexOf(+c.dataset.i); c.setAttribute('aria-pressed', k > -1); c.querySelector('.tb-n').textContent = k > -1 ? k + 1 : ''; });
+  document.querySelectorAll('.tb-p').forEach((b, k) => b.classList.toggle('on', PRESETS[k].s.every(x => trio.includes(bySlug(x).i)) && trio.length === 3));
+  $('fan').innerHTML = [0, 1, 2].map(k => { const s = trio[k] != null ? S[trio[k]] : null;
+    return s ? `<button type="button" class="tb-f full" data-k="${k}" aria-label="Remove ${s.n}"><img src="${pk(s, 800)}" alt="${s.n}"></button>` : `<span class="tb-f"><i>${k + 1}</i></span>`; }).join('');
+  $('tlist').innerHTML = [0, 1, 2].map(k => { const s = trio[k] != null ? S[trio[k]] : null;
+    return `<li class="${s ? 'full' : ''}"><i style="${s ? `background:${s.c}` : ''}"></i><span>${s ? s.n : 'Choose a shade'}</span>${s ? `<button type="button" data-k="${k}" aria-label="Remove ${s.n}">Remove</button>` : ''}</li>`; }).join('');
+  const left = 3 - trio.length, label = left ? `Pick ${left} more` : 'Add trio to bag — ₹999';
+  [$('tAdd'), $('tAddD')].forEach(b => { b.disabled = left > 0; b.textContent = label; });
+  $('tnote').textContent = left ? 'Tap any shade to add it. Tap again to remove.' : 'Cash on delivery available · free exchange on shade';
   $('slots').innerHTML = [0, 1, 2].map(k => { const s = trio[k] != null ? S[trio[k]] : null; return s ? `<button class="slot full" style="background:${s.c}" data-k="${k}" aria-label="Remove ${s.n}"></button>` : `<div class="slot">${k + 1}</div>`; }).join('');
   $('names').textContent = trio.length ? trio.map(i => S[i].n).join(' · ') : 'Pick any 3 shades';
-  const b = $('tAdd'); b.disabled = trio.length < 3; b.textContent = trio.length < 3 ? `Pick ${3 - trio.length} more` : 'Add trio to bag';
 };
 $('pick').addEventListener('click', e => {
-  const c = e.target.closest('.pk-c'); if (!c) return; const i = +c.dataset.i;
+  const c = e.target.closest('.tb-c'); if (!c) return; const i = +c.dataset.i;
   if (trio.includes(i)) trio = trio.filter(x => x !== i);
   else if (trio.length >= 3) { note('Your trio is full', 'Tap a selected shade to swap it', pk(S[trio[0]], 400)); return; }
   else trio.push(i);
   draw();
 });
-$('slots').addEventListener('click', e => { const b = e.target.closest('.slot.full'); if (b) { trio.splice(+b.dataset.k, 1); draw(); } });
-$('tAdd').addEventListener('click', () => { if (trio.length < 3) return; addTrio(trio); trio = []; draw(); });
+$('pre').addEventListener('click', e => { const b = e.target.closest('.tb-p'); if (!b) return; trio = PRESETS[+b.dataset.p].s.map(x => bySlug(x).i); draw(); });
+const rm = e => { const b = e.target.closest('[data-k]'); if (b) { trio.splice(+b.dataset.k, 1); draw(); } };
+$('slots').addEventListener('click', rm); $('fan').addEventListener('click', rm); $('tlist').addEventListener('click', rm);
+const add = () => { if (trio.length < 3) return; addTrio(trio); trio = []; draw(); };
+$('tAdd').addEventListener('click', add); $('tAddD').addEventListener('click', add);
 draw();
 reveal();
 })();

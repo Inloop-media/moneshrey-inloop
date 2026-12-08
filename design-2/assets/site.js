@@ -19,38 +19,38 @@ const CFG = {
 };
 
 /* ---- the 8 shades. Copy (d, x, end) is the store's own product description.
-   c = swatch colour sampled from the on-lip photo. fam = shade families for the Shop filters. ---- */
+   c = swatch colour sampled from the on-lip photo (lower lip, images-hd/lips). fam = shade families for the Shop filters. ---- */
 const LOVE = ['Rich, highly pigmented colour in a single swipe', 'Lightweight, comfortable matte finish', 'Long-lasting and transfer-resistant wear', 'Smooth application that doesn’t feel cakey'];
 const S = [
-  { n: 'Nude Eclipse', slug: 'nude-eclipse', c: '#A64B49', t: 'Balanced warm nude', fam: ['nudes'], tag: 'Bestseller',
+  { n: 'Nude Eclipse', slug: 'nude-eclipse', c: '#B66763', t: 'Balanced warm nude', fam: ['nudes'], tag: 'Bestseller',
     d: ['A beautifully balanced nude that redefines effortless elegance. Designed to enhance your natural beauty, this timeless shade delivers the perfect blend of warmth and sophistication — for the office, brunch with friends, or an evening out.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A universally flattering nude perfect for every occasion', end: 'The perfect nude for every mood and moment.' },
-  { n: 'Pink Whisper', slug: 'pink-whisper', c: '#A73B27', t: 'Soft rosy pink', fam: ['pinks'],
+  { n: 'Pink Whisper', slug: 'pink-whisper', c: '#B25854', t: 'Soft rosy pink', fam: ['pinks'],
     d: ['A delicate pink that captures the essence of effortless femininity. Fresh, charming and undeniably elegant, it adds a subtle flush of colour for a naturally radiant look — perfect for everyday wear and brunch dates.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A soft, feminine pink perfect for everyday elegance', end: 'True beauty lies in the little details.' },
-  { n: 'Bronze Flame', slug: 'bronze-flame', c: '#903527', t: 'Warm fiery bronze', fam: ['browns', 'bolds'],
+  { n: 'Bronze Flame', slug: 'bronze-flame', c: '#984945', t: 'Warm fiery bronze', fam: ['browns', 'bolds'],
     d: ['A captivating bronze-toned shade with warm, fiery undertones that exude confidence and sophistication. Bold yet effortlessly wearable — made for festive celebrations, evening events, or whenever you’re ready to command attention.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A warm bronze shade perfect for elevating any look', end: 'A bold expression of elegance that leaves a lasting impression.' },
-  { n: 'Brown Theory', slug: 'brown-theory', c: '#9F4532', t: 'Rich earthy brown', fam: ['browns'],
+  { n: 'Brown Theory', slug: 'brown-theory', c: '#A24D48', t: 'Rich earthy brown', fam: ['browns'],
     d: ['A rich, sophisticated brown that proves timeless elegance never goes out of style. Bold yet effortlessly wearable, it brings warmth and depth to your look — from power meetings to evening outings — with flattering, earthy undertones.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A versatile brown that transitions seamlessly from day to night', end: 'Because confidence is always in style.' },
-  { n: 'Miss Mauve', slug: 'miss-mauve', c: '#A15243', t: 'Dusty mauve nude', fam: ['nudes'],
+  { n: 'Miss Mauve', slug: 'miss-mauve', c: '#9B5351', t: 'Dusty mauve nude', fam: ['nudes'],
     d: ['A sophisticated dusty mauve that strikes the perfect balance between elegance and everyday wear. This universally flattering shade adds a soft touch of glamour — ideal for everything from office meetings to evening plans.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'Perfect for everyday elegance and special occasions', end: 'Timeless beauty never goes out of style.' },
-  { n: 'Dusky Petal', slug: 'dusky-petal', c: '#BC4438', t: 'Rosy petal red', fam: ['pinks', 'bolds'],
+  { n: 'Dusky Petal', slug: 'dusky-petal', c: '#B75753', t: 'Rosy petal red', fam: ['pinks', 'bolds'],
     d: ['Inspired by the soft beauty of blooming petals at dusk. Elegant and effortlessly chic, this shade strikes the perfect balance between subtle and striking — an ideal choice for everyday wear as well as special occasions.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A soft rosy shade that complements a variety of skin tones', end: 'A graceful shade that blooms beautifully from day to night.' },
-  { n: 'Chocolate Obsessed', slug: 'chocolate-obsessed', c: '#95372D', t: 'Deep chocolate brown', fam: ['browns', 'bolds'],
+  { n: 'Chocolate Obsessed', slug: 'chocolate-obsessed', c: '#7E3234', t: 'Deep chocolate brown', fam: ['browns', 'bolds'],
     d: ['A decadent chocolate brown crafted for those who love rich, indulgent hues. Deep, luxurious and irresistibly chic, this statement colour adds warmth and sophistication to every look.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A luxurious chocolate brown that makes a bold yet sophisticated statement', end: 'Some cravings are simply too beautiful to resist.' },
-  { n: 'Shocking Pink', slug: 'shocking-pink', c: '#B13C4D', t: 'Vibrant statement pink', fam: ['pinks', 'bolds'],
+  { n: 'Shocking Pink', slug: 'shocking-pink', c: '#A54456', t: 'Vibrant statement pink', fam: ['pinks', 'bolds'],
     d: ['A vibrant, electrifying pink made to turn heads. Bold, playful and unapologetically confident — for girls’ nights out, festive celebrations, or any day you want your lips to do the talking.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A bold, vibrant pink that instantly brightens any look', end: 'Confidence looks best when worn boldly.' },
@@ -90,14 +90,19 @@ const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const cur = href => (href === path ? ' aria-current="page"' : '');
 const LOGO = '/images-hd/brand/logo-600.webp';
 
-/* ---- product card (used on Home, Shop and product pages) ---- */
-const card = s => `
-<article class="pc" data-fam="${s.fam.join(' ')}">
-  <a class="ov" href="${url.shade(s)}" aria-label="${s.n} — view shade"></a>
-  <div class="top"><h3 class="disp nm">${s.n}</h3>${s.tag ? `<span class="tag">${s.tag}</span>` : ''}</div>
-  <div class="stage"><img src="${pk(s, 800)}" srcset="${pk(s, 400)} 400w, ${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w" sizes="(max-width:600px) 50vw, (max-width:900px) 45vw, 24vw" alt="${s.n} liquid matte lipstick" draggable="false" loading="lazy"><img class="lip" src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:900px) 70vw, 30vw" alt="" draggable="false" loading="lazy"></div>
-  <div class="bot"><div><b>${s.t}</b></div><div class="pr">${fmt(s.price)}<s>${fmt(s.mrp)}</s></div></div>
-  <button class="qa" data-add="${s.i}">Add to bag — ${fmt(s.price)}</button>
+/* ---- product card (used on Home, Shop and product pages): HD pack shot on white, lip photo on hover ---- */
+const card = (s, i = 0) => `
+<article class="pg-it rv" role="listitem" data-fam="${s.fam.join(' ')}" style="--d:${(i % 4) * 70}ms">
+  <a class="pg-im" href="${url.shade(s)}" aria-label="${s.n} — view shade">
+    <img src="${pk(s, 800)}" srcset="${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w" sizes="(max-width:900px) 50vw, 25vw" alt="${s.n} liquid matte lipstick" loading="lazy">
+    <img class="pg-alt" src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:900px) 50vw, 25vw" alt="${s.n} worn on lips" loading="lazy">
+    ${s.tag ? `<span class="pg-tag ui">${s.tag}</span>` : ''}
+  </a>
+  <div class="pg-meta">
+    <div><h3><a href="${url.shade(s)}">${s.n}</a></h3><p>${s.t}</p></div>
+    <span class="pg-pr">${fmt(s.price)}<s>${fmt(s.mrp)}</s></span>
+  </div>
+  <button class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add to bag</button>
 </article>`;
 
 /* ---- header (hero overlay on Home, sticky bar elsewhere) ---- */

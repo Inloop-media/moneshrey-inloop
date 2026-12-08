@@ -23,21 +23,26 @@
       <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/">Home</a><span>/</span><span id="crumbNow">Shop</span></nav>
       <h1 class="disp" id="title">All <em>shades</em></h1>
       <p id="lede">Eight soft-matte liquid lipsticks, built around Indian undertones. Up to 16-hour wear, waterproof and comfortable all day.</p>
-      <div class="filters" id="filters" role="group" aria-label="Filter by shade family"></div>
+      <a class="lnk" id="allLnk" href="/design-2/shop" hidden>View all 8 shades <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="wall-wrap" aria-label="Shade wall">
-      <div class="wall" id="wall"></div>
+      <div class="pgrid" id="wall" role="list"></div>
       <p class="wall-note">Every shade ₹520 (was ₹650) · or any 3 for ₹999</p>
     </section>
 
-    <section class="cta-band">
+    <section class="cta-band cta-fan">
       <div>
         <span class="ui eyebrow">Winter offer · The Trio</span>
         <h2 class="disp">Any 3 shades, <em>₹999</em></h2>
         <p>A nude for work, a brown for dinner, a pink for the plot twist. Worth ₹1,950.</p>
+        <div class="act"><a class="pill solid" href="/design-2/trio">Build your trio</a><a class="pill" href="/design-2/find-your-shade">Find your shade</a></div>
       </div>
-      <div class="act"><a class="pill solid" href="/design-2/trio">Build your trio</a><a class="pill" href="/design-2/find-your-shade">Find your shade</a></div>
+      <a class="fan3" href="/design-2/trio" aria-label="Build your trio">
+        <img src="/images-hd/products/nude-eclipse-800.webp" alt="" loading="lazy">
+        <img src="/images-hd/products/brown-theory-800.webp" alt="" loading="lazy">
+        <img src="/images-hd/products/shocking-pink-800.webp" alt="" loading="lazy">
+      </a>
     </section>
   </main>
 
@@ -56,23 +61,13 @@ const LEDE = {
   bolds: 'Statement shades for festive nights, weddings and anything with a dress code.',
 };
 $('wall').innerHTML = S.map(card).join('');
-const cards = [...document.querySelectorAll('.wall .pc')];
-const draw = f => {
-  $('filters').innerHTML = [['all', 'All', S.length], ...Object.entries(FAM).map(([k, v]) => [k, v, S.filter(s => s.fam.includes(k)).length])]
-    .map(([k, v, n]) => `<button type="button" data-f="${k}" aria-pressed="${k === f}">${v}<span>${n}</span></button>`).join('');
-  cards.forEach((c, i) => { c.hidden = f !== 'all' && !S[i].fam.includes(f); });
-  $('title').innerHTML = f === 'all' ? 'All <em>shades</em>' : `<em>${FAM[f]}</em>`;
-  $('crumbNow').textContent = f === 'all' ? 'Shop' : FAM[f];
-  $('lede').textContent = LEDE[f];
-  document.title = (f === 'all' ? 'Shop all shades' : FAM[f]) + ' – Monèshrey';
-};
-const start = new URLSearchParams(location.search).get('family');
-draw(FAM[start] ? start : 'all');
-$('filters').addEventListener('click', e => {
-  const b = e.target.closest('[data-f]'); if (!b) return; const f = b.dataset.f;
-  history.replaceState(null, '', f === 'all' ? location.pathname : `${location.pathname}?family=${f}`);
-  draw(f);
-});
+/* menu links like /shop?family=nudes still open a filtered view; the page itself has no filter chips */
+const f = FAM[new URLSearchParams(location.search).get('family')] ? new URLSearchParams(location.search).get('family') : 'all';
+[...document.querySelectorAll('#wall .pg-it')].forEach((c, i) => { c.hidden = f !== 'all' && !S[i].fam.includes(f); });
+if (f !== 'all') {
+  $('title').innerHTML = `<em>${FAM[f]}</em>`; $('crumbNow').textContent = FAM[f]; $('lede').textContent = LEDE[f];
+  document.title = FAM[f] + ' – Monèshrey'; $('allLnk').hidden = false;
+}
 reveal();
 })();
 </script>
