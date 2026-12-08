@@ -102,8 +102,10 @@
 (() => {
 const { S, FAM, CFG, $, fmt, lip, pk, img, wa, url, bySlug, eta, card, addShade, reviewsHTML, reveal } = window.MB;
 /* the shade comes from /shades/<slug> (Vercel rewrite) or ?shade=<slug> */
-const slug = new URLSearchParams(location.search).get('shade') || location.pathname.split('/').filter(Boolean).pop();
-const s = bySlug(slug) || S[0];
+const slugOf = () => new URLSearchParams(location.search).get('shade') || location.pathname.split('/').filter(Boolean).pop();
+let s = bySlug(slugOf()) || S[0];
+const ld = document.createElement('script'); ld.type = 'application/ld+json'; document.head.appendChild(ld);
+const render = () => {
 const fam = s.fam[0];
 
 document.title = `${s.n} – Liquid Matte Lipstick – Monèshrey`;
@@ -120,32 +122,36 @@ const G = [
 ];
 $('gal').innerHTML = G.map((g, i) => `<figure class="${g.cls}"><img src="${g.src}" srcset="${g.set}" sizes="(max-width:900px) 100vw, 56vw" alt="${g.alt}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>${g.cap ? `<figcaption class="ui">${g.cap}</figcaption>` : ''}</figure>`).join('');
 $('dots').innerHTML = G.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('');
-$('gal').addEventListener('scroll', () => { const i = Math.round($('gal').scrollLeft / $('gal').clientWidth); [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
 
 /* buy panel */
-$('crFam').textContent = FAM[fam]; $('crFam').href = url.fam(fam);
+$('crFam').textContent = s.n; $('crFam').href = url.shade(s);
 $('name').innerHTML = `${s.n.split(' ')[0]} <em>${s.n.split(' ').slice(1).join(' ')}</em>`;
 $('tone').textContent = `${s.t} · Liquid matte · 6 ml`;
 $('pr').textContent = fmt(s.price); $('mrp').textContent = fmt(s.mrp);
 $('intro').textContent = `${s.x}. ${s.end}`;
 $('swName').textContent = s.n;
 $('sw').innerHTML = S.map(x => `<a href="${url.shade(x)}" style="background:${x.c}" aria-label="${x.n}" title="${x.n}" data-n="${x.n}"${x === s ? ' aria-current="true"' : ''}></a>`).join('');
-$('sw').addEventListener('mouseover', e => { const a = e.target.closest('[data-n]'); if (a) $('swName').textContent = a.dataset.n; });
-$('sw').addEventListener('mouseleave', () => { $('swName').textContent = s.n; });
+drawQ();
+$('ups').href = url.trioWith(s);
+$('stN').textContent = s.n; $('stAdd').textContent = `Add — ${fmt(s.price)}`;
+ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: `${s.n} Liquid Matte Lipstick`, brand: { '@type': 'Brand', name: 'Monèshrey' }, image: location.origin + pk(s, 1400), description: s.d[0], offers: { '@type': 'Offer', priceCurrency: 'INR', price: s.price, availability: 'https://schema.org/InStock' } });
+reveal();
+};
+/* one-time wiring (reads the current shade through s) */
 let q = 1;
 const drawQ = () => { $('qn').textContent = q; $('add').textContent = `Add to bag — ${fmt(s.price * q)}`; };
 $('qm').onclick = () => { q = Math.max(1, q - 1); drawQ(); };
 $('qp').onclick = () => { q = Math.min(9, q + 1); drawQ(); };
-drawQ();
 $('add').onclick = () => addShade(s.i, q);
-$('ups').href = url.trioWith(s);
+$('gal').addEventListener('scroll', () => { const i = Math.round($('gal').scrollLeft / $('gal').clientWidth); [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
+$('sw').addEventListener('mouseover', e => { const a = e.target.closest('[data-n]'); if (a) $('swName').textContent = a.dataset.n; });
+$('sw').addEventListener('mouseleave', () => { $('swName').textContent = s.n; });
 $('assure').innerHTML = [
   CFG.COD && ['M3 7h18v10H3zM3 11h18M7 15h3', 'Cash on delivery available'],
   ['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1', `Usually delivered in ${CFG.DELIVERY_DAYS} days`],
   ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z M9 12l2 2 4-4', 'Damaged or wrong item? We’ll replace it'],
 ].filter(Boolean).map(([d, t]) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
 $('deliv').textContent = `${CFG.COD ? 'COD available · ' : ''}Delivery by ${eta}`;
-$('waP').href = wa(`Hi Monèshrey! Is ${s.n} right for my skin tone?`);
 if (!CFG.WA_NUMBER) $('waP').firstChild.textContent = 'Ask us ';
 
 /* pincode check — DEMO: no courier lookup yet, it only validates the format and shows the usual delivery date */
@@ -154,6 +160,8 @@ $('pinF').addEventListener('submit', e => {
   $('pinR').textContent = /^[1-9]\d{5}$/.test(v) ? `Delivery to ${v} by ${eta}${CFG.COD ? ' · Cash on delivery available' : ''}` : 'Please enter a valid 6-digit pincode';
 });
 
+const render2 = () => {
+$('waP').href = wa(`Hi Monèshrey! Is ${s.n} right for my skin tone?`);
 /* on lips */
 $('olImg').src = lip(s, 1600); $('olImg').srcset = `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w, ${lip(s, 2400)} 2400w`; $('olImg').sizes = '(max-width:900px) 100vw, 50vw'; $('olImg').alt = `${s.n} worn on lips`;
 $('olH').innerHTML = `${s.n.split(' ')[0]} <em>${s.n.split(' ').slice(1).join(' ')}</em>`;
@@ -177,16 +185,27 @@ $('qs').innerHTML = reviewsHTML();
 /* four other shades: same family first */
 $('more').innerHTML = S.filter(x => x !== s).sort((x, y) => (y.fam.some(f => s.fam.includes(f)) ? 1 : 0) - (x.fam.some(f => s.fam.includes(f)) ? 1 : 0)).slice(0, 4).map(card).join('');
 
+};
+/* switch shade in place: no page reload, no flash */
+const go = async (x, push) => {
+  if (!x || x === s) return;
+  const pre = [pk(x, 1400), lip(x, 1600)].map(u => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); });
+  [...$('sw').children].forEach(a => a.toggleAttribute('aria-current', a.dataset.n === x.n)); $('swName').textContent = x.n;
+  await Promise.race([Promise.all(pre), new Promise(r => setTimeout(r, 900))]);
+  s = x; q = 1;
+  if (push) history.pushState({}, '', url.shade(x));
+  const g = $('gal'); g.style.opacity = 0; setTimeout(() => { g.style.opacity = ''; }, 30);
+  render(); render2();
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('#sw a, #olRow a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); go(bySlug(a.getAttribute('href').split('/').pop()), true);
+});
+addEventListener('popstate', () => go(bySlug(slugOf()), false));
+render(); render2();
 /* sticky add-to-bag bar on phones, shown once the main button scrolls away */
-$('stN').textContent = s.n; $('stAdd').textContent = `Add — ${fmt(s.price)}`;
 $('stAdd').onclick = () => addShade(s.i);
 new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top < 0; $('stick').classList.toggle('on', on); $('stick').setAttribute('aria-hidden', !on); $('stAdd').tabIndex = on ? 0 : -1; }).observe($('add'));
-
-/* structured data for Google (one Product, one H1) */
-const ld = document.createElement('script'); ld.type = 'application/ld+json';
-ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: `${s.n} Liquid Matte Lipstick`, brand: { '@type': 'Brand', name: 'Monèshrey' }, image: location.origin + pk(s, 1400), description: s.d[0], offers: { '@type': 'Offer', priceCurrency: 'INR', price: s.price, availability: 'https://schema.org/InStock' } });
-document.head.appendChild(ld);
-reveal();
 })();
 </script>
 <script>

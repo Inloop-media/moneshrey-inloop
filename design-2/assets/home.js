@@ -58,6 +58,7 @@ drawRev(); rt = setInterval(() => goRev(1), 7000);
 
 /* faq */
 $('faq').innerHTML = faqHTML();
+pic($('faqImg'), 'noughts-crosses', '(max-width:900px) 100vw, 40vw', [800, 1600, 2400]);
 $('waFaq').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
 
 /* drag-to-scroll + progress bar */

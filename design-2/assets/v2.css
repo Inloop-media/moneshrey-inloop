@@ -212,8 +212,9 @@ main [id], .trust{scroll-margin-top:96px}
   /* photos scroll past while the details hold still; once the photos end, both move on together */
   .pdp { align-items:start; }
   .pdp .buy { position:sticky; top:100px; gap:clamp(12px,1.1vw,16px); padding:clamp(24px,2.4vw,36px); }
-  .pdp .gal { grid-template-columns:1fr; }
-  .pdp .gal figure, .pdp .gal figure:first-child { aspect-ratio:1; }
+  .pdp .gal { grid-template-columns:repeat(2,minmax(0,1fr)); transition:opacity .35s; }
+  .pdp .gal figure { aspect-ratio:1; }
+  .pdp .gal figure:first-child { grid-column:1/-1; aspect-ratio:1.15; }
 }
 
 /* product page: title spacing, on-brown-skin section */
@@ -527,3 +528,56 @@ main [id], .trust{scroll-margin-top:96px}
   .lb-pr span { margin-left:0; width:100%; }
   .lb-act .pill { flex:1; justify-content:center; text-align:center; }
 }
+/* quiz v2: intro, live shade rail, previewable results */
+.qz-prog[hidden] { display:none; }
+.qz-rail { position:absolute; top:clamp(16px,2.2vw,32px); right:clamp(16px,2.2vw,32px); width:210px; height:calc(8 * 30px + 20px); margin:0; padding:10px 14px; list-style:none; background:rgba(255,250,247,.82); backdrop-filter:blur(10px); border-radius:12px; }
+.qz-rail li { position:absolute; left:14px; right:14px; top:calc(10px + var(--k,0) * 30px); height:30px; display:grid; grid-template-columns:10px 1fr 44px; align-items:center; gap:10px; font:500 10px/1 var(--ui); letter-spacing:.12em; text-transform:uppercase; color:var(--ink); transition:top .6s var(--ease), opacity .5s; }
+.qz-rail li i { width:10px; height:10px; border-radius:50%; }
+.qz-rail li span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.qz-rail li b { height:2px; background:var(--line); border-radius:2px; overflow:hidden; }
+.qz-rail li u { display:block; height:100%; width:var(--w,0%); background:var(--ox); transition:width .6s var(--ease); }
+.qz-rail li.lead { color:var(--ox); font-weight:600; }
+.qz-rail li.dim { opacity:.38; }
+.qz-intro h1 { font-size:clamp(40px,4.4vw,76px); }
+.qz-intro .eyebrow { color:var(--ox); }
+.qz-eight { display:flex; margin:clamp(10px,2vw,28px) 0 clamp(6px,1vw,12px); }
+.qz-eight span { flex:1; aspect-ratio:3/4; max-height:180px; overflow:hidden; border-radius:999px; border:3px solid #fff; margin-left:-3%; box-shadow:0 10px 24px -16px rgba(42,18,21,.5); animation:qzPop .7s var(--ease) both; animation-delay:calc(var(--i) * 60ms); }
+.qz-eight span:first-child { margin-left:0; }
+.qz-eight img { width:100%; height:100%; object-fit:cover; transform:scale(1.9); }
+@keyframes qzPop { from { opacity:0; transform:translateY(18px); } }
+.qz-nav { display:flex; justify-content:space-between; align-items:center; }
+.qz-keys { color:var(--mute); font-size:10px; opacity:.7; }
+.qz-top li { transition:background .3s; border-radius:10px; }
+.qz-top li.on { background:var(--cream); }
+.qz-top .qz-ti { padding:0; cursor:zoom-in; outline-offset:2px; }
+.qz-top li.on .qz-ti { box-shadow:0 0 0 2px var(--ox); }
+.qz-ti img { width:100%; height:100%; object-fit:cover; mix-blend-mode:normal; transform:scale(1.5); }
+@media (hover:none), (max-width:900px) { .qz-keys { display:none; } }
+@media (max-width:900px) {
+  .qz-rail { top:auto; bottom:14px; right:14px; left:auto; width:auto; height:auto; display:flex; gap:6px; padding:8px 10px; }
+  .qz-rail li { position:static; display:block; height:auto; transition:opacity .5s, transform .5s var(--ease); }
+  .qz-rail li span, .qz-rail li b { display:none; }
+  .qz-rail li i { display:block; width:14px; height:14px; }
+  .qz-rail li.lead { transform:scale(1.35); }
+  .qz-cap { right:auto; max-width:calc(100% - 150px); }
+}
+@media (max-width:560px) {
+  .qz-rail { bottom:auto; top:12px; }
+  .qz-cap { max-width:none; right:14px; left:14px; bottom:14px; }
+  .qz-eight span { border-width:2px; }
+}
+.qz-rail { opacity:0; transform:translateY(-8px); transition:opacity .5s, transform .5s var(--ease); pointer-events:none; }
+.qz-rail.on { opacity:1; transform:none; }
+.qz-help.ui { font-size:10.5px; color:var(--mute); }
+/* homepage: shorter reviews band */
+.rev2 { padding-block:clamp(48px,6vw,96px); }
+.r2-stage { min-height:clamp(170px,15vw,230px); margin-top:14px; }
+.r2-q blockquote { margin:16px 0 20px; font-size:clamp(28px,3vw,48px); }
+.r2-nav { margin-top:16px; }
+.r2-ctas { margin-top:22px; }
+/* homepage: campaign photo in the FAQ column */
+.f2-l { position:static; }
+.f2-img { margin:clamp(8px,1.4vw,20px) 0 0; width:100%; border-radius:var(--r); overflow:hidden; aspect-ratio:3/2; background:#F4F2F2; }
+.f2-img img { width:100%; height:100%; object-fit:cover; object-position:60% 50%; transition:transform 1.4s var(--ease); }
+.f2-img:hover img { transform:scale(1.03); }
+@media (max-width:900px) { .f2-img { aspect-ratio:4/3.4; } }

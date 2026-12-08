@@ -22,6 +22,7 @@
     <section class="qz" aria-label="Shade quiz">
       <figure class="qz-vis" aria-hidden="true">
         <img id="qzA" alt=""><img id="qzB" alt="" class="off">
+        <ol class="qz-rail" id="qzRail"></ol>
         <figcaption class="qz-cap"><span class="ui" id="qzLean">Your shade, in three questions</span><b class="disp" id="qzName">Find your <em>shade</em></b></figcaption>
       </figure>
       <div class="qz-main">
@@ -62,7 +63,7 @@ const W = {
   'Shocking Pink':      { fair: 2, medium: 2, wheatish: 2, deep: 2, warm: 1, cool: 3, neutral: 2, everyday: 0, glam: 1, bold: 3 },
 };
 const WT = { tone: 1.2, under: 1, vibe: 1.4 };
-const A = {}; let step = 0;
+const A = {}; let step = -1; const KEY = 'mb-quiz';
 const score = s => Object.entries(A).reduce((t, [k, v]) => t + W[s.n][v] * WT[k], 0);
 const rank = () => S.map(s => ({ s, sc: score(s) })).sort((a, b) => b.sc - a.sc);
 
@@ -74,7 +75,18 @@ const show = (s, lean) => {
   const a = $('qzA'), b = $('qzB'), on = a.classList.contains('off') ? a : b, off = on === a ? b : a;
   on.src = lip(s, 1600); on.onload = () => { on.classList.remove('off'); off.classList.add('off'); };
 };
+const rail = () => {
+  const R = rank(), max = R[0].sc || 1, on = Object.keys(A).length > 0;
+  if (!$('qzRail').children.length) $('qzRail').innerHTML = S.map(s => `<li data-s="${s.slug}"><i style="background:${s.c}"></i><span>${s.n}</span><b><u></u></b></li>`).join('');
+  $('qzRail').classList.toggle('on', on);
+  R.forEach(({ s, sc }, k) => {
+    const li = $('qzRail').querySelector(`[data-s="${s.slug}"]`);
+    li.style.setProperty('--k', on ? k : S.indexOf(s)); li.style.setProperty('--w', on ? Math.round(sc / max * 100) + '%' : '0%');
+    li.className = !on ? '' : k === 0 ? 'lead' : k < 3 ? 'near' : 'dim';
+  });
+};
 const prog = () => {
+  $('qzNum').parentElement.hidden = step < 0;
   const n = Math.min(step + 1, QS.length);
   $('qzNum').textContent = step >= QS.length ? '✓' : String(n).padStart(2, '0');
   $('qzBar').style.width = (Math.min(step, QS.length) / QS.length * 100) + '%';
@@ -86,20 +98,40 @@ const optHTML = (q, [v, b, sm, x]) => {
     : `<span class="qz-lp"><img src="${lip(S.find(s => s.slug === x), 900)}" alt="" loading="lazy"></span>`;
   return `<button type="button" class="qz-o qz-${q.kind}" data-v="${v}" aria-pressed="${A[q.k] === v}">${vis}<b>${b}</b><small>${sm}</small></button>`;
 };
+const intro = () => {
+  step = -1; prog(); rail(); shown = ''; show(bySlug('nude-eclipse'), 'Your shade, in three questions'); $('qzName').innerHTML = 'Find your <em>shade</em>';
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const back = saved && saved.top && bySlug(saved.top[0]);
+  $('stage').innerHTML = `<div class="qz-q qz-intro">
+    <span class="ui eyebrow">The shade finder</span>
+    <h1 class="disp">Your perfect shade, in <em>thirty seconds</em></h1>
+    <p>Three quick questions about your skin, your undertone and your plans. We’ll match you from all eight shades — each one swatched on real brown lips.</p>
+    <div class="qz-eight" aria-hidden="true">${S.map((s, i) => `<span style="--i:${i}"><img src="${lip(s, 900)}" alt="" loading="lazy"></span>`).join('')}</div>
+    <div class="qz-act"><button type="button" class="pill solid" id="go">Start the quiz</button>${back ? `<button type="button" class="pill" id="again">See my last match</button>` : ''}</div>
+    ${back ? `<p class="qz-help">Welcome back — last time you matched <a class="lnk" href="${url.shade(back)}">${back.n}</a>.</p>` : '<p class="qz-help ui">3 questions · no sign-up</p>'}
+  </div>`;
+  $('go').onclick = () => { step = 0; ask(); };
+  if (back) $('again').onclick = () => { Object.assign(A, saved.A); result(); };
+};
 const ask = () => {
   prog(); const q = QS[step];
   $('stage').innerHTML = `<div class="qz-q">
     <h1 class="disp">${q.h}</h1><p>${q.sub}</p>
     <div class="qz-opts qz-n${q.o.length}">${q.o.map(o => optHTML(q, o)).join('')}</div>
-    <div class="qz-nav">${step ? '<button type="button" class="lnk" id="back">← Back</button>' : '<span></span>'}</div>
+    <div class="qz-nav">${step ? '<button type="button" class="lnk" id="back">← Back</button>' : '<span></span>'}<span class="qz-keys ui">Tip: press 1–${q.o.length}</span></div>
   </div>`;
-  const back = $('back'); if (back) back.onclick = () => { step--; delete A[QS[step].k]; ask(); };
-  if (!Object.keys(A).length) { shown = ''; show(bySlug('nude-eclipse'), 'Your shade, in three questions'); $('qzName').innerHTML = 'Find your <em>shade</em>'; }
+  const back = $('back'); if (back) back.onclick = () => { step--; delete A[QS[step].k]; rail(); ask(); };
+  if (!Object.keys(A).length) { shown = ''; show(bySlug('nude-eclipse'), 'Eight shades, one is yours'); }
+  rail();
 };
+addEventListener('keydown', e => {
+  if (step < 0 || step >= QS.length || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const b = document.querySelectorAll('.qz-o')[+e.key - 1]; if (b) b.click();
+});
 $('stage').addEventListener('click', e => {
   const b = e.target.closest('.qz-o'); if (!b) return;
   A[QS[step].k] = b.dataset.v; b.setAttribute('aria-pressed', 'true');
-  show(rank()[0].s, 'Leaning towards');
+  show(rank()[0].s, 'Leaning towards'); rail();
   setTimeout(() => { if (step < QS.length - 1) { step++; ask(); } else result(); }, 420);
 });
 const WHY = {
@@ -110,24 +142,27 @@ const WHY = {
 const result = () => {
   step = QS.length; prog();
   const R = rank(), max = R[0].sc, top = R.slice(0, 3);
-  show(top[0].s, 'Your best match');
+  show(top[0].s, 'Your best match'); rail();
+  try { localStorage.setItem(KEY, JSON.stringify({ A: { ...A }, top: top.map(x => x.s.slug) })); } catch (e) {}
   const label = QS.map(q => q.o.find(o => o[0] === A[q.k])[1]).join(' · ');
   $('stage').innerHTML = `<div class="qz-q qz-res">
     <span class="ui qz-tag">${label}</span>
     <h1 class="disp">Your shade is <em>${top[0].s.n}</em></h1>
     <p>${top[0].s.t} — ${WHY.tone[A.tone]}, ${WHY.under[A.under]}, and ${WHY.vibe[A.vibe]}.</p>
-    <ol class="qz-top">${top.map(({ s, sc }, i) => `<li>
-      <a class="qz-ti" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt=""></a>
+    <ol class="qz-top">${top.map(({ s, sc }, i) => `<li data-s="${s.slug}"${i ? '' : ' class="on"'}>
+      <button type="button" class="qz-ti" aria-label="Preview ${s.n} on lips"><img src="${lip(s, 900)}" alt=""></button>
       <div class="qz-tm"><a href="${url.shade(s)}"><b>${s.n}</b></a><span class="qz-m"><i style="width:${Math.round(sc / max * 100)}%;background:${s.c}"></i></span><small>${Math.round(70 + 28 * sc / max)}% match${i ? '' : ' · best'}</small></div>
       <button type="button" class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add</button></li>`).join('')}</ol>
     <div class="qz-act"><button type="button" class="pill solid" id="all3">Add all 3 as a trio — ₹999</button><button type="button" class="pill" id="redo">Retake</button></div>
     <p class="qz-help">Still unsure? <a class="lnk" href="${wa(`Hi Monèshrey! My quiz matches were ${top.map(x => x.s.n).join(', ')} — which would you pick for me?`)}">Ask us on WhatsApp</a></p>
   </div>`;
   $('all3').onclick = () => addTrio(top.map(x => x.s.i));
-  $('redo').onclick = () => { step = 0; Object.keys(A).forEach(k => delete A[k]); ask(); };
+  const pv = li => { if (!li) return; document.querySelectorAll('.qz-top li').forEach(x => x.classList.toggle('on', x === li)); const t = bySlug(li.dataset.s); show(t, t === top[0].s ? 'Your best match' : 'Also lovely on you'); };
+  document.querySelectorAll('.qz-top li').forEach(li => { li.addEventListener('mouseenter', () => pv(li)); li.querySelector('.qz-ti').onclick = () => { pv(li); if (innerWidth <= 900) document.querySelector('.qz-vis').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+  $('redo').onclick = () => { Object.keys(A).forEach(k => delete A[k]); step = 0; ask(); };
   if (innerWidth <= 900) $('stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
-ask();
+intro();
 reveal();
 })();
 </script>
