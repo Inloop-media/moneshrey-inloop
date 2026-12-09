@@ -106,7 +106,7 @@ const intro = () => {
     <span class="ui eyebrow">The shade finder</span>
     <h1 class="disp">Your perfect shade, in <em>thirty seconds</em></h1>
     <p>Three quick questions about your skin, your undertone and your plans. We’ll match you from all eight shades — each one swatched on real brown lips.</p>
-    <div class="qz-eight" aria-hidden="true">${S.map((s, i) => `<span style="--i:${i}"><img src="${lip(s, 900)}" alt="" loading="lazy"></span>`).join('')}</div>
+    <div class="qz-eight" aria-hidden="true">${S.map((s, i) => `<span style="--i:${i};--c:${s.c}" title="${s.n}"><img src="${lip(s, 900)}" alt="" loading="lazy"></span>`).join('')}</div>
     <div class="qz-act"><button type="button" class="pill solid" id="go">Start the quiz</button>${back ? `<button type="button" class="pill" id="again">See my last match</button>` : ''}</div>
     ${back ? `<p class="qz-help">Welcome back — last time you matched <a class="lnk" href="${url.shade(back)}">${back.n}</a>.</p>` : '<p class="qz-help ui">3 questions · no sign-up</p>'}
   </div>`;
