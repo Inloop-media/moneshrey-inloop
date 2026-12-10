@@ -87,15 +87,16 @@ const R = [
 const vsrc = r => SH + r.v; const fsrc = r => r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r); const psrc = r => `/images-hd/reels/reel-${r.p}.webp`;
 $('reelRail').innerHTML = R.map((r, i) => { const s = byName(r.s); return `
   <article class="reel" data-i="${i}">
-    <img class="po" src="${psrc(r)}" alt="Creator reel wearing ${s.n}" draggable="false" loading="lazy">
-    <video muted loop playsinline preload="none" data-src="${vsrc(r)}"></video>
-    <span class="by">${r.by}</span>
-    <span class="pl"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg></span>
-    <div class="prod"><img src="${pk(s, 400)}" alt="" loading="lazy"><div><b>${s.n}</b><small>Shop the look · ₹520</small></div><button class="radd" aria-label="Shop the look: add ${s.n} to bag">+</button></div>
+    <div class="rv">
+      <img class="po" src="${psrc(r)}" alt="Creator reel wearing ${s.n}" draggable="false" loading="lazy">
+      <video muted loop playsinline preload="none" data-src="${vsrc(r)}"></video>
+      <span class="off">${Math.round((1 - s.price / s.mrp) * 100)}% OFF</span>
+    </div>
+    <a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>
   </article>`; }).join('');
 const rio = new IntersectionObserver(es => es.forEach(en => { const c = en.target, v = c.querySelector('video'); if (en.intersectionRatio > .6) { if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); } else { v.pause(); c.classList.remove('playing'); } }), { threshold: [0, .6, 1] });
 document.querySelectorAll('.reel').forEach(c => rio.observe(c));
-$('reelRail').addEventListener('click', e => { const c = e.target.closest('.reel'); if (!c) return; const r = R[+c.dataset.i]; if (e.target.closest('.radd')) { addShade(byName(r.s).i); return; } openV(+c.dataset.i); });
+$('reelRail').addEventListener('click', e => { const c = e.target.closest('.reel'); if (!c) return; const r = R[+c.dataset.i]; if (e.target.closest('.rp')) return; openV(+c.dataset.i); });
 dragify($('reelRail'), $('reelBar'));
 const step = d => { const el = $('reelRail'); const f = el.querySelector('.reel'); if (!f) return; el.scrollBy({ left: d * (f.offsetWidth + 16) * 2, behavior: 'smooth' }); };
 $('uL').onclick = () => step(-1); $('uR').onclick = () => step(1);

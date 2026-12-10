@@ -114,7 +114,7 @@ main { gap:0; }
 .season2 { position:relative; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); align-items:center; min-height:min(92vh, 900px); background:var(--ox); color:var(--cream); overflow:hidden; }
 .season2[hidden] { display:none; }
 .s2-img { grid-column:6 / -1; grid-row:1; position:relative; align-self:stretch; min-height:560px; }
-.s2-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+.s2-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
 .s2-img::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, var(--ox) 0%, rgba(42,18,21,0) 32%); }
 .s2-txt { grid-column:2 / 8; grid-row:1; position:relative; z-index:2; padding:var(--band) 0; display:flex; flex-direction:column; align-items:flex-start; gap:22px; }
 .s2-txt .eyebrow { color:var(--blush); }
@@ -140,14 +140,27 @@ main { gap:0; }
 .rev2 .note { margin:22px 0 0; font-size:12px; color:var(--mute); }
 
 /* ---- 7 · reels: dark film strip ---- */
-.reels2 { padding-inline:0; background:var(--ox); color:var(--cream); }
+.reels2 { padding:clamp(40px,4.4vw,72px) 0; background:#fff; color:var(--ink); }
+.rl-h { margin:0 0 clamp(18px,2vw,28px); padding:0 var(--side); text-align:center; font:500 clamp(22px,1.8vw,28px)/1.2 var(--ui); letter-spacing:0; color:#0f0f0f; }
+.reels2 .reel { aspect-ratio:auto; border-radius:0; overflow:visible; background:none; }
+.reels2 .reel::after { display:none; }
+.reels2 .rv { position:relative; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:#1E0E10; }
+.reels2 .off { position:absolute; z-index:2; top:10px; left:10px; background:#b30000; color:#fff; font:600 12px/1 var(--ui); padding:5px 12px 5px 8px; clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%); }
+.reels2 .rp { display:flex; align-items:center; gap:10px; margin-top:12px; color:#0f0f0f; }
+.reels2 .rp img { width:46px; height:46px; border-radius:50%; object-fit:contain; background:#f4f1ef; flex:none; }
+.reels2 .rp > span { display:grid; gap:3px; min-width:0; }
+.reels2 .rp b { font:400 15px/1.2 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.reels2 .pr { font:400 14px/1.2 var(--ui); white-space:nowrap; }
+.reels2 .pr ins { text-decoration:none; color:#b30000; }
+.reels2 .pr del { color:#8a8a8a; margin-left:4px; }
 .sec-row { display:flex; justify-content:space-between; align-items:flex-end; gap:24px 48px; flex-wrap:wrap; max-width:none; margin:0 0 var(--head); padding:0 var(--side); text-align:left; }
 .sec-row h2 { margin:14px 0 0; color:var(--cream); }
 .sec-row .eyebrow { color:var(--blush); }
 .sec-row-r { display:flex; flex-direction:column; align-items:flex-start; gap:18px; max-width:420px; }
 .reels2 .sec-lede { margin:0; color:rgba(255,250,247,.7); }
 .reels2 .pill:hover { background:var(--cream); border-color:var(--cream); color:var(--ox); }
-.reels2 .rail { grid-auto-columns:clamp(220px, 19vw, 300px); gap:16px; padding:0 var(--side); scroll-padding:0 var(--side); }
+.reels2 .rail { grid-auto-columns:clamp(200px, 18.3vw, 300px); gap:16px; padding:0 var(--side); scroll-padding:0 var(--side); }
+.reels2 .ft[hidden] { display:none; }
 .reels2 .ft { display:flex; align-items:center; gap:12px; margin-top:28px; padding:0 var(--side); }
 .reels2 .bar { flex:1; margin:0; background:rgba(243,220,220,.2); }
 .reels2 .bar i { background:var(--blush); }
@@ -430,7 +443,7 @@ main [id], .trust{scroll-margin-top:96px}
 .ab2-stats dt small { font-size:.45em; font-style:italic; }
 .ab2-stats dd { margin:8px 0 0; color:var(--mute); font-size:10.5px; line-height:1.5; }
 .ab2-hp { position:relative; overflow:hidden; background:var(--sand); }
-.ab2-hp img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:55% 28%; }
+.ab2-hp img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
 
 .ab2-story { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(28px,5vw,100px); padding:clamp(48px,7vw,130px) clamp(20px,4.4vw,84px) clamp(28px,3vw,52px); background:var(--cream); align-items:start; }
 .ab2-sp { margin:0; position:sticky; top:110px; }
