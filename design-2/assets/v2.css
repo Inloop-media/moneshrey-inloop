@@ -638,3 +638,6 @@ main [id], .trust{scroll-margin-top:96px}
 
 /* lining (even-height) numerals everywhere: Cormorant defaults to old-style */
 body, .disp { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+/* never let anything push the page sideways, on any screen */
+html, body { overflow-x: clip; }
