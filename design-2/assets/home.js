@@ -5,12 +5,12 @@ const { S, CFG, $, lip, pk, card, pic, wa, url, note, addShade, addTrio, REV, by
 requestAnimationFrame(() => $('hero').classList.add('on'));
 new IntersectionObserver(([en]) => $('mini').classList.toggle('on', !en.isIntersecting), { threshold: 0 }).observe($('hero'));
 
-/* trust strip (brief): cruelty free · paraben free · fragrance free · COD */
+/* trust strip: only claims the store itself makes (banners, product copy, Shipping Policy) */
 const T = [
   ['M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2', 'Made for Indian skin'],
   ['M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2Zm0 2.3V8l2.6 1.6', 'Up to 16-hour wear'],
   ['M8 1.5S3.5 6.6 3.5 9.7a4.5 4.5 0 0 0 9 0C12.5 6.6 8 1.5 8 1.5Z', 'Waterproof'],
-  ['M2.5 13.5c0-6 4-10 11-11-1 7-5 11-11 11Zm0 0 6-6', 'Paraben & fragrance free'],
+  ['M2.5 13.5c0-6 4-10 11-11-1 7-5 11-11 11Zm0 0 6-6', 'Free shipping across India'],
   ['M8 13.6S2 10 2 5.9A3.2 3.2 0 0 1 8 4.3a3.2 3.2 0 0 1 6 1.6C14 10 8 13.6 8 13.6Z', 'Cruelty free'],
   ...(CFG.COD ? [['M1.5 4h13v8.5h-13zM8 6.4a1.8 1.8 0 1 0 0 3.7 1.8 1.8 0 0 0 0-3.7Z', 'Cash on delivery']] : []),
 ];

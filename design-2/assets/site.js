@@ -1,18 +1,18 @@
-/* Monèshrey demo — shared data and site chrome for every page:
+/* Monèshrey — shared data and site chrome for every page:
    header, menu drawer, bag drawer (kept across pages), footer, WhatsApp button, scroll reveals.
    Each page adds its own script after this one and uses window.MB. */
 (() => {
 /* ---- store settings: confirm these with the client (open questions in the brief) ---- */
 const CFG = {
-  WA_NUMBER: '',                 // WhatsApp number with country code, e.g. '919800000000'. Empty = links go to the Contact page.
-  FREE_SHIP: 999,                // free-shipping threshold in ₹ (0 hides the bar)
-  COD: true,                     // is cash on delivery offered?
-  DELIVERY_DAYS: 5,              // typical delivery time, used for "Delivery by" dates
+  WA_NUMBER: '918826330573',     // the store's number from its Contact Us and policy pages (+91 8826330573)
+  FREE_SHIP: 0,                  // the store ships free on every order (Shipping Policy), so no threshold bar
+  COD: false,                    // not stated in the store's policies, so the site does not promise it
+  DELIVERY_DAYS: 7,              // Shipping Policy: metro 3–5, elsewhere 5–7 business days
   EMAIL: 'moneshrey@gmail.com',  // from the live Contact page; the brief recommends a brand address
-  PHONE: '',                     // customer-care number; empty hides it
-  RESPONSE: 'within 24 hours',   // promised reply time
+  PHONE: '+91 88263 30573',      // customer-care number, as on the store's Contact Us page
+  RESPONSE: 'quickly',           // no reply time is stated in the store's policies
   POPUP_DELAY: 18,               // seconds before the sign-up pop-up (0 turns it off)
-  POPUP_OFFER: 'Get 10% off your first order',  // the brief's suggestion: confirm the offer before launch
+  POPUP_OFFER: 'Any 3 shades for ₹999',  // the store's live offer
   INSTAGRAM: 'https://www.instagram.com/moneshreyy/',
   CHECKOUT: 'https://moneshrey.in/cart',
   ADDRESS: '84A/B-1, Sector-5, Akash Plaza, Rajendra Nagar, Sahibabad, Ghaziabad, Uttar Pradesh 201005, India',
@@ -22,7 +22,7 @@ const CFG = {
    c = swatch colour sampled from the on-lip photo (lower lip, images-hd/lips). fam = shade families for the Shop filters. ---- */
 const LOVE = ['Rich, highly pigmented colour in a single swipe', 'Lightweight, comfortable matte finish', 'Long-lasting and transfer-resistant wear', 'Smooth application that doesn’t feel cakey'];
 const S = [
-  { n: 'Nude Eclipse', slug: 'nude-eclipse', c: '#B66763', t: 'Balanced warm nude', fam: ['nudes'], tag: 'Bestseller',
+  { n: 'Nude Eclipse', slug: 'nude-eclipse', c: '#B66763', t: 'Balanced warm nude', fam: ['nudes'],
     d: ['A beautifully balanced nude that redefines effortless elegance. Designed to enhance your natural beauty, this timeless shade delivers the perfect blend of warmth and sophistication — for the office, brunch with friends, or an evening out.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A universally flattering nude perfect for every occasion', end: 'The perfect nude for every mood and moment.' },
@@ -58,7 +58,7 @@ const S = [
 S.forEach((s, i) => { s.i = i; s.love = [...LOVE, s.x]; s.price = 520; s.mrp = 650; });
 const FAM = { nudes: 'Nudes', pinks: 'Pinks', browns: 'Browns', bolds: 'Bolds' };
 
-/* DEMO: sample quotes; replace with Judge.me reviews (already installed on the store) */
+/* preview-site quotes only: the Shopify build leaves the reviews panel out until real Judge.me reviews exist */
 const REV = [
   { q: 'Finally a nude that doesn’t make me look washed out. Wore it through a full shaadi day.', s: 'Nude Eclipse' },
   { q: 'Survived chai, lunch and a forty-minute metro ride. Barely needed a touch-up.', s: 'Bronze Flame' },
@@ -143,11 +143,9 @@ ${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Ope
     <div class="items" id="bagItems"></div>
     <a class="upsell" id="upsell" href="/design-2/trio" hidden><span>Any 3 shades for <b>₹999</b> — build your trio</span><span aria-hidden="true">→</span></a>
     <div class="bag-ft" id="bagFt">
-      <label class="gift"><input type="checkbox" id="gift"><span><b>Gift wrap this order</b><small>Complimentary — wrapped in our signature pink, with your note inside.</small></span></label>
-      <textarea id="giftNote" maxlength="200" placeholder="Your gift note (optional)" aria-label="Gift note" hidden></textarea>
       <div class="tot"><span class="ui">Subtotal</span><b id="bagTot">₹0</b></div>
       <a class="pill solid" href="${CFG.CHECKOUT}">Checkout</a>
-      <ul class="assure ui">${CFG.COD ? '<li>Cash on delivery</li>' : ''}<li>Delivery by ${eta}</li><li>Secure checkout</li></ul>
+      <ul class="assure ui"><li>Free shipping across India</li><li>Delivered in 3–7 business days</li><li>Secure checkout</li></ul>
     </div>
   </div>
 </div>
@@ -178,7 +176,7 @@ if (foot) foot.outerHTML = `
     <div><h4>Help</h4><ul><li><a href="/design-2/contact">Contact us</a></li><li><a href="/design-2/help#track">Track order</a></li><li><a href="/design-2/help#shipping">Shipping</a></li><li><a href="/design-2/help#returns">Returns &amp; exchange</a></li><li><a href="/design-2/help#cancellation">Cancellation</a></li></ul></div>
     <div><h4>Official</h4><ul><li><a href="/design-2/help#privacy">Privacy policy</a></li><li><a href="/design-2/help#terms">Terms &amp; conditions</a></li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 Monèshrey Beauty</span><span>Made for Indian skin · Paraben free · Cruelty free</span></div>
+  <div class="legal"><span>© 2026 Monèshrey Beauty</span><span>Made for Indian skin · Waterproof · Cruelty free</span></div>
 </footer>`;
 const news = $('news');
 if (news) news.addEventListener('submit', () => { $('ok').textContent = 'You’re in — your 3 for ₹999 code is on its way.'; setTimeout(() => { $('email').value = ''; }, 0); });
@@ -244,7 +242,6 @@ if (!popSeen && CFG.POPUP_DELAY) {
 let bag = [];
 try { bag = JSON.parse(localStorage.getItem('mb_bag') || '[]'); } catch (e) { bag = []; }
 const saveBag = () => { try { localStorage.setItem('mb_bag', JSON.stringify(bag)); } catch (e) { /* private mode */ } };
-$('gift').addEventListener('change', e => { $('giftNote').hidden = !e.target.checked; });
 const drawBag = () => {
   const n = bag.reduce((a, b) => a + b.qty, 0), tot = bag.reduce((a, b) => a + b.price * b.qty, 0);
   document.querySelectorAll('.bc').forEach(e => { e.textContent = n; });

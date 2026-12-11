@@ -100,7 +100,7 @@ const draw = () => {
     return `<li class="${s ? 'full' : ''}"><i style="${s ? `background:${s.c}` : ''}"></i><span>${s ? s.n : 'Choose a shade'}</span>${s ? `<button type="button" data-k="${k}" aria-label="Remove ${s.n}">Remove</button>` : ''}</li>`; }).join('');
   const left = 3 - trio.length, label = left ? `Pick ${left} more` : 'Add trio to bag — ₹999';
   [$('tAdd'), $('tAddD')].forEach(b => { b.disabled = left > 0; b.textContent = label; });
-  $('tnote').textContent = left ? 'Tap any shade to add it. Tap again to remove.' : 'Cash on delivery available · free exchange on shade';
+  $('tnote').textContent = left ? 'Tap any shade to add it. Tap again to remove.' : 'Free shipping across India · Secure checkout';
   $('slots').innerHTML = [0, 1, 2].map(k => { const s = trio[k] != null ? S[trio[k]] : null; return s ? `<button class="slot full" style="background:${s.c}" data-k="${k}" aria-label="Remove ${s.n}"></button>` : `<div class="slot">${k + 1}</div>`; }).join('');
   $('names').textContent = trio.length ? trio.map(i => S[i].n).join(' · ') : 'Pick any 3 shades';
 };

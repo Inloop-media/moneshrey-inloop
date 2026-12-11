@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liquid matte lipstick – Monèshrey</title>
-<meta name="description" content="Monèshrey liquid matte lipstick, made for Indian skin tones. Up to 16-hour wear, waterproof, paraben and fragrance free.">
+<meta name="description" content="Monèshrey liquid matte lipstick, made for Indian skin tones. Up to 16-hour wear, waterproof and cruelty free.">
 <meta name="theme-color" content="#FFFAF7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1215'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F3DCDC'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,11 +47,6 @@
       </aside>
     </section>
     <section class="pdp-x" aria-label="Delivery and help">
-      <div class="pin">
-        <span class="ui">Check delivery</span>
-        <form id="pinF" novalidate><input id="pinI" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Enter your pincode" aria-label="Pincode"><button type="submit">Check</button></form>
-        <p id="pinR" role="status"></p>
-      </div>
       <ul class="assure-l" id="assure"></ul>
       <div class="help-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 10h8 M8 13h5"/></svg><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-2/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
     </section>
@@ -102,7 +97,7 @@
 (() => {
 const { S, FAM, CFG, $, fmt, lip, pk, img, wa, url, bySlug, eta, card, addShade, reviewsHTML, reveal } = window.MB;
 /* the shade comes from /shades/<slug> (Vercel rewrite) or ?shade=<slug> */
-/* shade from the address: the demo uses the shade slug, Shopify uses the store product handle */
+/* shade from the address: the shade slug on the preview site, the store product handle on Shopify */
 const slugOf = () => { const h = location.pathname.split('/').filter(Boolean).pop(); const p = (window.MB_SHOP || {}).p || {}; return Object.keys(p).find(k => p[k].h === h) || new URLSearchParams(location.search).get('shade') || window.MB_SLUG || h; };
 let s = bySlug(slugOf()) || S[0];
 const ld = document.createElement('script'); ld.type = 'application/ld+json'; document.head.appendChild(ld);
@@ -110,7 +105,7 @@ const render = () => {
 const fam = s.fam[0];
 
 document.title = `${s.n} – Liquid Matte Lipstick – Monèshrey`;
-document.querySelector('meta[name=description]').content = `${s.n}: ${s.t.toLowerCase()} liquid matte lipstick made for Indian skin tones. Up to 16-hour wear, waterproof, paraben and fragrance free. ₹520.`;
+document.querySelector('meta[name=description]').content = `${s.n}: ${s.t.toLowerCase()} liquid matte lipstick made for Indian skin tones. Up to 16-hour wear, waterproof and cruelty free. ₹520.`;
 
 /* gallery */
 const camp = img('velvet', [800, 1400]);
@@ -150,18 +145,14 @@ $('gal').addEventListener('scroll', () => { const i = Math.round($('gal').scroll
 $('sw').addEventListener('mouseover', e => { const a = e.target.closest('[data-n]'); if (a) $('swName').textContent = a.dataset.n; });
 $('sw').addEventListener('mouseleave', () => { $('swName').textContent = s.n; });
 $('assure').innerHTML = [
-  CFG.COD && ['M3 7h18v10H3zM3 11h18M7 15h3', 'Cash on delivery available'],
-  ['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1', `Usually delivered in ${CFG.DELIVERY_DAYS} days`],
-  ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z M9 12l2 2 4-4', 'Damaged or wrong item? We’ll replace it'],
+  ['M3 7h18v10H3zM3 11h18M7 15h3', 'Free shipping across India'],
+  ['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1', 'Delivered in 3–7 business days'],
+  ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z M9 12l2 2 4-4', 'Damaged or wrong item? Tell us within 48 hours'],
 ].filter(Boolean).map(([d, t]) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
-$('deliv').textContent = `${CFG.COD ? 'COD available · ' : ''}Delivery by ${eta}`;
+$('deliv').textContent = 'Free shipping · Delivered in 3–7 business days';
 if (!CFG.WA_NUMBER) $('waP').firstChild.textContent = 'Ask us ';
 
-/* pincode check — DEMO: no courier lookup yet, it only validates the format and shows the usual delivery date */
-$('pinF').addEventListener('submit', e => {
-  e.preventDefault(); const v = $('pinI').value.trim();
-  $('pinR').textContent = /^[1-9]\d{5}$/.test(v) ? `Delivery to ${v} by ${eta}${CFG.COD ? ' · Cash on delivery available' : ''}` : 'Please enter a valid 6-digit pincode';
-});
+
 
 const render2 = () => {
 $('waP').href = wa(`Hi Monèshrey! Is ${s.n} right for my skin tone?`);
@@ -178,8 +169,7 @@ const ACC = [
   ['Why you’ll love it', `<ul>${s.love.map(l => `<li>${l}</li>`).join('')}</ul>`],
   ['Finish & wear', '<ul><li>Creamy soft matte finish</li><li>Up to 16-hour wear</li><li>Waterproof and smudge-resistant</li><li>Transfer-resistant (oily food can test it)</li><li>Net volume 6 ml</li></ul>'],
   ['How to apply', '<ol><li>Start with clean, dry lips. On very dry days, a little balm — blotted off — helps.</li><li>Outline the cupid’s bow and outer corners with the tip of the applicator.</li><li>Fill in from the centre outwards in one thin, even layer.</li><li>Let it set for a minute. Add a second layer for deeper colour.</li></ol>'],
-  ['Ingredients', '<p>Paraben free · Fragrance free · Cruelty free · Tested for safety.</p><p><span class="todo">Full ingredient list to be added from the pack</span></p>'],
-  ['Delivery & returns', `<p>${CFG.COD ? 'Cash on delivery available. ' : ''}Usually delivered in ${CFG.DELIVERY_DAYS} days.</p><p>For hygiene reasons, opened beauty products can’t be returned. If your order arrives damaged or incorrect, we’ll fix it as soon as possible. <a class="lnk" href="/design-2/help#returns">Returns policy</a></p>`],
+  ['Delivery & returns', `<p>Free shipping on every order across India. Orders ship within 1–2 business days and arrive in 3–5 business days in metro cities, 5–7 elsewhere.</p><p>For hygiene reasons, opened products can’t be returned. If your order arrives damaged, defective or wrong, tell us within 48 hours with your order number and photos. <a class="lnk" href="/design-2/help#returns">Returns policy</a></p>`],
 ];
 $('acc').innerHTML = ACC.map((a, i) => `<details${i ? '' : ' open'}><summary>${a[0]}<span>+</span></summary><div>${a[1]}</div></details>`).join('');
 $('qs').innerHTML = reviewsHTML();
