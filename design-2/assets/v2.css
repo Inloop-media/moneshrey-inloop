@@ -3,7 +3,7 @@
    Loaded after site.css on every design-2 page. No floating trays, no
    50/50 splits: full-bleed photography, big type, bands of colour.
    ===================================================================== */
-:root { --side: clamp(20px, 6vw, 110px); --band: clamp(72px, 11vw, 168px); }
+:root { --side: clamp(20px, 6vw, 110px); --band: clamp(56px, 7vw, 112px); }
 
 /* ---- global: flat, full-width bands ---- */
 .page { padding:0; gap:0; max-width:none; }
