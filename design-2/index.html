@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" fetchpriority="high"
-  imagesrcset="/images-hd/campaign/velvet-800.webp 800w, /images-hd/campaign/velvet-1400.webp 1400w, /images-hd/campaign/velvet-2000.webp 2000w, /images-hd/campaign/velvet-2800.webp 2800w"
-  imagesizes="100vw">
+  imagesrcset="/images-hd/campaign/pinkmodel-800.webp 800w, /images-hd/campaign/pinkmodel-1620.webp 1620w, /images-hd/campaign/pinkmodel-2400.webp 2400w"
+  imagesizes="(max-width:900px) 100vw, 60vw">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/design-2/assets/site.css">
 <link rel="stylesheet" href="/design-2/assets/v2.css">
@@ -28,18 +28,19 @@
 
   <a class="ann ui" href="/design-2/trio"><b>Winter offer</b> — any 3 shades for ₹999 <u>Build your trio →</u></a>
 
-  <!-- 1 · HERO: one photograph, edge to edge, live text -->
-  <header class="h2-hero" id="hero">
+  <!-- 1 · HERO: wedding season campaign (model on pink), live text -->
+  <header class="h2-hero sea-hero" id="hero">
     <nav class="nav ui" data-nav></nav>
-    <img class="h2-bg" fetchpriority="high" alt="Monèshrey liquid matte lipstick on pink velvet"
-      src="/images-hd/campaign/velvet-2000.webp"
-      srcset="/images-hd/campaign/velvet-800.webp 800w, /images-hd/campaign/velvet-1400.webp 1400w, /images-hd/campaign/velvet-2000.webp 2000w, /images-hd/campaign/velvet-2800.webp 2800w"
-      sizes="100vw">
-    <div class="h2-txt">
-      <p class="ui h2-k">Liquid matte lipstick · 8 shades</p>
-      <h1>Matte that survives chai, chaos <em>&amp; bad decisions.</em></h1>
-      <p class="h2-sub">Made for Indian skin · Up to 16-hour wear · From ₹520</p>
-      <div class="ctas"><a class="pill light solid" href="/design-2/find-your-shade">Find your shade</a><a class="pill light" href="/design-2/shop">Shop all shades</a></div>
+    <div class="s2-img"><img id="seasonImg" fetchpriority="high" alt="Model holding a Monèshrey liquid lipstick against a pink backdrop"
+      src="/images-hd/campaign/pinkmodel-1620.webp"
+      srcset="/images-hd/campaign/pinkmodel-800.webp 800w, /images-hd/campaign/pinkmodel-1620.webp 1620w, /images-hd/campaign/pinkmodel-2400.webp 2400w"
+      sizes="(max-width:900px) 100vw, 60vw"></div>
+    <div class="s2-txt">
+      <p class="ui eyebrow">Wedding season · until February</p>
+      <h1 class="disp">Shaadi-proof <em>shades</em></h1>
+      <p>From the haldi to the last dance: up to 16-hour, waterproof, transfer-resistant matte that stays put through every function.</p>
+      <div class="sea-sh" id="seaSh"></div>
+      <a class="pill solid" href="/design-2/shop?family=bolds">Shop wedding shades</a>
     </div>
     <a class="h2-scroll ui" href="#shades" aria-label="Scroll to the shades">Scroll</a>
   </header>
@@ -99,15 +100,17 @@
       </div>
     </section>
 
-    <!-- 5 · SEASONAL: wedding season, hides itself after its end date (brief) -->
-    <section class="season2" id="season" data-until="2027-02-28" hidden>
-      <div class="s2-img reveal"><img id="seasonImg" alt="Model holding a Monèshrey liquid lipstick against a pink backdrop" loading="lazy"></div>
-      <div class="s2-txt">
-        <p class="ui eyebrow">Wedding season · until February</p>
-        <h2 class="disp">Shaadi-proof <em>shades</em></h2>
-        <p>From the haldi to the last dance: up to 16-hour, waterproof, transfer-resistant matte that stays put through every function.</p>
-        <div class="sea-sh" id="seaSh"></div>
-        <a class="pill solid" href="/design-2/shop?family=bolds">Shop wedding shades</a>
+    <!-- 5 · BRAND BANNER: lipstick on pink velvet, edge to edge -->
+    <section class="v2b" id="velvet">
+      <img class="v2b-bg reveal" alt="Monèshrey liquid matte lipstick on pink velvet" loading="lazy"
+        src="/images-hd/campaign/velvet-2000.webp"
+        srcset="/images-hd/campaign/velvet-800.webp 800w, /images-hd/campaign/velvet-1400.webp 1400w, /images-hd/campaign/velvet-2000.webp 2000w, /images-hd/campaign/velvet-2800.webp 2800w"
+        sizes="100vw">
+      <div class="v2b-txt rv">
+        <p class="ui h2-k">Liquid matte lipstick · 8 shades</p>
+        <h2>Matte that survives chai, chaos <em>&amp; bad decisions.</em></h2>
+        <p class="h2-sub">Made for Indian skin · Up to 16-hour wear · From ₹520</p>
+        <div class="ctas"><a class="pill light solid" href="/design-2/find-your-shade">Find your shade</a><a class="pill light" href="/design-2/shop">Shop all shades</a></div>
       </div>
     </section>
 

@@ -37,13 +37,8 @@ $('slots').addEventListener('click', e => { const b = e.target.closest('.slot.fu
 $('trioAdd').addEventListener('click', () => { if (trio.length < 3) return; addTrio(trio); trio = []; drawTrio(); });
 drawTrio();
 
-/* seasonal banner: shown until its end date, then it hides itself */
-const sea = $('season');
-if (sea && new Date() <= new Date(sea.dataset.until + 'T23:59:59')) {
-  sea.hidden = false;
-  pic($('seasonImg'), 'pinkmodel', '(max-width:900px) 100vw, 60vw', [800, 1620]);
-  $('seaSh').innerHTML = ['Bronze Flame', 'Chocolate Obsessed', 'Dusky Petal'].map(n => { const s = byName(n); return `<a href="${url.shade(s)}"><i style="background:${s.c}"></i>${s.n}</a>`; }).join('');
-}
+/* wedding-season hero: the three shade chips */
+if ($('seaSh')) $('seaSh').innerHTML = ['Bronze Flame', 'Chocolate Obsessed', 'Dusky Petal'].map(n => { const s = byName(n); return `<a href="${url.shade(s)}"><i style="background:${s.c}"></i>${s.n}</a>`; }).join('');
 
 /* reviews: one at a time */
 let ri = 0, rt;

@@ -124,6 +124,23 @@ main { gap:0; }
 .s2-txt .pill.solid { background:var(--cream); border-color:var(--cream); color:var(--ox); }
 .s2-txt .pill.solid:hover { background:var(--blush); border-color:var(--blush); }
 
+/* ---- 1 · hero = wedding-season campaign (season2 layout inside the hero) ---- */
+.sea-hero { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); align-items:center; background:var(--ox); color:var(--cream); }
+.sea-hero::after { background:linear-gradient(180deg, rgba(30,12,14,.45), rgba(30,12,14,0) 20%); }
+.sea-hero .s2-img { min-height:0; }
+.sea-hero .s2-txt { padding:110px 0 var(--band); }
+.sea-hero .s2-txt h1 { margin:0; color:var(--cream); font-size:clamp(60px, 7.6vw, 136px); line-height:.95; font-weight:400; }
+.sea-hero .s2-txt h1 em { font-style:italic; }
+
+/* ---- 5 · velvet brand banner (the old hero, now further down) ---- */
+.v2b { position:relative; height:min(92vh, 900px); min-height:560px; overflow:hidden; background:var(--ox-d); color:#fff; }
+.v2b-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:32% 50%; }
+.v2b::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(30,12,14,0) 34%, rgba(30,12,14,.62) 78%), linear-gradient(0deg, rgba(30,12,14,.45), rgba(30,12,14,0) 38%); }
+.v2b-txt { position:absolute; z-index:2; right:var(--side); bottom:clamp(56px, 11vh, 130px); width:min(600px, 44vw); }
+.v2b-txt h2 { margin:0 0 20px; color:#fff; font:500 clamp(46px, 5.2vw, 92px)/1 var(--disp); font-size-adjust:ex-height .44; letter-spacing:-.02em; }
+.v2b-txt h2 em { font-style:italic; font-weight:400; }
+.v2b-txt .ctas { display:flex; gap:10px; flex-wrap:wrap; }
+
 /* ---- 6 · reviews ---- */
 .rev2 { text-align:center; background:var(--blush); }
 .r2-stage { max-width:1040px; min-height:clamp(240px, 24vw, 320px); margin:22px auto 0; display:grid; place-items:center; }
@@ -202,6 +219,12 @@ main { gap:0; }
   .t2-txt { width:auto; padding:48px var(--side) 0; }
   .t2-banner img { aspect-ratio:1600/700; }
   .season2 { grid-template-columns:1fr; min-height:0; }
+  .sea-hero .s2-txt { padding:8px var(--side) 56px; }
+  .sea-hero .s2-img { width:100%; }
+  .v2b { height:auto; min-height:0; display:flex; flex-direction:column; }
+  .v2b-bg { position:relative; height:62vh; height:62svh; }
+  .v2b::after { height:62svh; background:linear-gradient(0deg, rgba(30,12,14,.35), rgba(30,12,14,0) 30%); }
+  .v2b-txt { position:relative; right:auto; bottom:auto; width:auto; padding:34px var(--side) 42px; background:var(--ox); }
   .s2-img { grid-column:1; grid-row:1; aspect-ratio:1/1.02; min-height:0; }
   .s2-img::before { background:linear-gradient(0deg, var(--ox) 0%, rgba(42,18,21,0) 30%); }
   .s2-txt { grid-column:1; grid-row:2; padding:8px var(--side) 56px; }
