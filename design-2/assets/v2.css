@@ -655,7 +655,7 @@ html, body { overflow-x: clip; }
 .pp-overlay.react-responsive-modal-overlay { background:rgba(42,18,21,.55) !important; backdrop-filter:blur(4px); }
 .react-responsive-modal-modal.pp-modal { background:none !important; box-shadow:none !important; padding:0 !important; max-width:none !important; }
 .ecomsend__Modal__Content { display:grid !important; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); width:min(780px,92vw) !important; max-width:none !important; padding:0 !important; background:var(--cream) !important; border-radius:18px !important; overflow:hidden; box-shadow:0 30px 80px -30px rgba(42,18,21,.6); }
-.ecomsend__Modal__Content::before { content:""; background:url(/images-hd/campaign/trio-800.webp) 50% 50% / cover no-repeat; min-height:100%; }
+.ecomsend__Modal__Content::before { content:""; background:#f3c9cf url(/images-hd/campaign/podium-800.webp) 50% 55% / cover no-repeat; min-height:100%; }
 .ecomsend__Modal__CustomDialogWrapper, .ecomsend__Modal__CustomDialog { width:auto !important; max-width:none !important; }
 .ecomsend__Modal__CustomDialog { padding:clamp(34px,4vw,48px) clamp(24px,3.4vw,40px) 28px !important; text-align:left !important; display:flex; flex-direction:column; gap:12px; }
 .ecomsend__Modal__Content .ecomsend__Modal__CustomDialog header.ecomsend__Modal__TitleText { font-family:var(--disp) !important; font-weight:500 !important; font-size:clamp(30px,3.2vw,42px) !important; line-height:1.02 !important; color:var(--ox) !important; text-align:left !important; margin:0 !important; letter-spacing:-.01em; }
@@ -672,7 +672,7 @@ html, body { overflow-x: clip; }
 .ecomsend__Modal__CloseButton { top:14px !important; right:14px !important; width:34px; height:34px; border-radius:50%; background:rgba(255,250,247,.9) !important; display:grid; place-items:center; }
 @media (max-width:640px) {
   .ecomsend__Modal__Content { grid-template-columns:1fr; width:min(420px,92vw) !important; }
-  .ecomsend__Modal__Content::before { min-height:150px; background-position:50% 40%; }
+  .ecomsend__Modal__Content::before { min-height:150px; background-image:url(/images-hd/campaign/trio-800.webp); background-position:50% 50%; }
   .ecomsend__Modal__CustomDialog { padding:26px 22px 20px !important; }
 }
 
