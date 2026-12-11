@@ -36,7 +36,7 @@
 
     <!-- DEMO COPY: replace with the founder's own story, name and photo before launch -->
     <section class="ab2-story">
-      <figure class="ab2-sp reveal"><img id="d2" alt="Monèshrey lipstick with a lip drip" loading="lazy"><figcaption class="ui">Swatched on real lips — no filters</figcaption></figure>
+      <figure class="ab2-sp reveal"><img id="d2" alt="Monèshrey liquid lipsticks on a pink podium" loading="lazy"><figcaption class="ui">Eight shades · one soft-matte formula</figcaption></figure>
       <div class="ab2-st">
         <span class="ui eyebrow">Why Monèshrey exists</span>
         <blockquote class="disp rv">“Shade charts were made for someone else’s skin. So we started with <em>ours</em>.”</blockquote>
@@ -86,7 +86,7 @@
 const { S, $, pic, lip, url, reveal } = window.MB;
 pic($('hImg'), 'irlmodel', '(max-width:900px) 100vw, 50vw', [628, 1256]);
 pic($('d1'), 'hearts', '(max-width:600px) 100vw, 50vw', [800, 1600]);
-pic($('d2'), 'lip-drip', '(max-width:900px) 100vw, 45vw', [800, 1400, 2000]);
+pic($('d2'), 'podium', '(max-width:900px) 100vw, 45vw', [800, 1600, 2400]);
 $('eight').innerHTML = S.map((s, i) => `<a class="ab2-sh" href="${url.shade(s)}" style="--c:${s.c}"><span class="ab2-si"><img src="${lip(s, 900)}" alt="" loading="lazy"></span><span class="ab2-sn"><em class="disp">0${i + 1}</em><b class="disp">${s.n}</b></span><small class="ui">${s.t}</small></a>`).join('');
 reveal();
 })();
