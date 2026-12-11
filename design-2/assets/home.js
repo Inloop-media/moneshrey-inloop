@@ -86,8 +86,9 @@ const R = [
   { own: 'hey-monikamishra', s: 'Bronze Flame', by: 'hey.monikamishra',
     cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_s2kfwux5qw1796981788243_short.mp4',
     cf: 'https://cdn.shopify.com/videos/c/o/v/40772c6300084a28bb871d3dfa324bf3.mp4' },
-  { own: 'bhoomiikaa19', s: '', by: 'bhoomiikaa19', short: true,
-    cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_47u4619ofi51796981752185_short.mp4' },
+  { own: 'bhoomiikaa19', s: '', by: 'bhoomiikaa19',
+    cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_47u4619ofi51796981752185_short.mp4',
+    cf: 'https://cdn.shopify.com/videos/c/o/v/2c09a15309f74d9bb8839bb44a3573db.mp4' },
 ];
 /* influencer collabs posted on Instagram (with @moneshreyy): shown with Instagram's official embed.
    id = the code in the reel link, by = creator handle, s = shade featured (empty = all shades) */
