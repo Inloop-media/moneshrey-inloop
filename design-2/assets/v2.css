@@ -146,6 +146,10 @@ main { gap:0; }
 .reels2 .reel::after { display:none; }
 .reels2 .rv { position:relative; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:#1E0E10; }
 .reels2 .off { position:absolute; z-index:2; top:10px; left:10px; background:#b30000; color:#fff; font:600 12px/1 var(--ui); padding:5px 12px 5px 8px; clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%); }
+.reels2 .reel.ig .rv { background:#fff; }
+.reels2 .igw { --k:.75; position:absolute; inset:0; overflow:hidden; }
+.reels2 .igw iframe { position:absolute; left:calc(-71.3px * var(--k)); top:calc(-54px * var(--k)); width:326px; height:740px; border:0; transform:scale(var(--k)); transform-origin:0 0; }
+.reels2 .igby { position:absolute; z-index:2; left:10px; bottom:10px; background:rgba(24,10,12,.55); color:#fff; font:500 11.5px/1 var(--ui); padding:6px 10px; border-radius:20px; pointer-events:none; }
 .reels2 .rp { display:flex; align-items:center; gap:10px; margin-top:12px; color:#0f0f0f; }
 .reels2 .rp img { width:46px; height:46px; border-radius:50%; object-fit:contain; background:#f4f1ef; flex:none; }
 .reels2 .rp > span { display:grid; gap:3px; min-width:0; }

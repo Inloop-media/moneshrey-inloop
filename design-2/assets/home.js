@@ -84,6 +84,15 @@ const R = [
   { v: 'reelUp_qjf6wzo6zfr1779668269196_short.mp4', p: '1ba620cfd3bf4937acce9eb7a19b967b', hd: '84852290', s: 'Brown Theory', by: '' },
   { v: 'reelUp_3rvaxth03491779668269193_short.mp4', p: 'd4666e3edd494f6c9dca4b5b2b234d00', hd: '84852291', s: 'Dusky Petal', by: '' },
 ];
+/* influencer collabs posted on Instagram (with @moneshreyy): shown with Instagram's official embed.
+   id = the code in the reel link, by = creator handle, s = shade featured (empty = all shades) */
+const IG = [
+  { id: 'DeRwVdQMgNI', by: 'bhoomiikaa19', s: '' },
+  { id: 'DeY5nkLTyew', by: 'hey.monikamishra', s: 'Bronze Flame' },
+  { id: 'DeMZE-vPcm-', by: 'namm.rataaaaa', s: 'Chocolate Obsessed' },
+  { id: 'DeRaTZjTo4H', by: 'ft.poojaok', s: '' },
+  { id: 'DeMSIvWifx-', by: 'smritisbeautyjournal', s: '' },
+];
 const vsrc = r => SH + r.v; const fsrc = r => r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r); const psrc = r => `/images-hd/reels/reel-${r.p}.webp`;
 $('reelRail').innerHTML = R.map((r, i) => { const s = byName(r.s); return `
   <article class="reel" data-i="${i}">
@@ -93,10 +102,18 @@ $('reelRail').innerHTML = R.map((r, i) => { const s = byName(r.s); return `
       <span class="off">${Math.round((1 - s.price / s.mrp) * 100)}% OFF</span>
     </div>
     <a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>
+  </article>`; }).join('') + IG.map(r => { const s = r.s ? byName(r.s) : null; return `
+  <article class="reel ig">
+    <div class="rv"><div class="igw"><iframe src="https://www.instagram.com/reel/${r.id}/embed" title="Instagram reel by @${r.by}" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture"></iframe></div><span class="igby">@${r.by}</span></div>
+    ${s ? `<a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>`
+        : `<a class="rp" href="${url.shop}"><img src="${pk(S[0], 400)}" alt="" loading="lazy"><span><b>All 8 shades</b><span class="pr"><ins>From Rs. ${S[0].price}.00</ins></span></span></a>`}
   </article>`; }).join('');
+/* Instagram embeds are drawn at Instagram's own width and scaled to fit the card */
+const igFit = () => document.querySelectorAll('.reel.ig .igw').forEach(w => { w.style.setProperty('--k', w.offsetWidth / 183.4); });
+addEventListener('resize', igFit); igFit();
 const rio = new IntersectionObserver(es => es.forEach(en => { const c = en.target, v = c.querySelector('video'); if (en.intersectionRatio > .6) { if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); } else { v.pause(); c.classList.remove('playing'); } }), { threshold: [0, .6, 1] });
-document.querySelectorAll('.reel').forEach(c => rio.observe(c));
-$('reelRail').addEventListener('click', e => { const c = e.target.closest('.reel'); if (!c) return; const r = R[+c.dataset.i]; if (e.target.closest('.rp')) return; openV(+c.dataset.i); });
+document.querySelectorAll('.reel:not(.ig)').forEach(c => rio.observe(c));
+$('reelRail').addEventListener('click', e => { const c = e.target.closest('.reel'); if (!c || c.classList.contains('ig')) return; const r = R[+c.dataset.i]; if (e.target.closest('.rp')) return; openV(+c.dataset.i); });
 dragify($('reelRail'), $('reelBar'));
 const step = d => { const el = $('reelRail'); const f = el.querySelector('.reel'); if (!f) return; el.scrollBy({ left: d * (f.offsetWidth + 16) * 2, behavior: 'smooth' }); };
 $('uL').onclick = () => step(-1); $('uR').onclick = () => step(1);
