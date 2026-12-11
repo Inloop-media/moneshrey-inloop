@@ -89,12 +89,16 @@ const R = [
   { own: 'bhoomiikaa19', s: '', by: 'bhoomiikaa19',
     cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_47u4619ofi51796981752185_short.mp4',
     cf: 'https://cdn.shopify.com/videos/c/o/v/2c09a15309f74d9bb8839bb44a3573db.mp4' },
+  { own: 'ft-poojaok', s: '', by: 'ft.poojaok',
+    cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_z4pwanoh3n1796983118202_short.mp4',
+    cf: 'https://cdn.shopify.com/videos/c/o/v/8ee835d2c46b4b78a5583e79e9b935d7.mp4' },
+  { own: 'smritisbeautyjournal', s: '', by: 'smritisbeautyjournal',
+    cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_jlhgye2anip1796983149934_short.mp4',
+    cf: 'https://cdn.shopify.com/videos/c/o/v/474f049925054a06b57f68979a5d07c6.mp4' },
 ];
 /* influencer collabs posted on Instagram (with @moneshreyy): shown with Instagram's official embed.
    id = the code in the reel link, by = creator handle, s = shade featured (empty = all shades) */
 const IG = [
-  { id: 'DeRaTZjTo4H', by: 'ft.poojaok', s: '' },
-  { id: 'DeMSIvWifx-', by: 'smritisbeautyjournal', s: '' },
 ];
 const onShop = !!window.MB_SHOP;
 const vsrc = r => r.own ? (onShop ? r.cs : `/videos/reels/${r.own}-short.mp4`) : SH + r.v;
