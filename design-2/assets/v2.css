@@ -675,3 +675,10 @@ html, body { overflow-x: clip; }
   .ecomsend__Modal__Content::before { min-height:150px; background-position:50% 40%; }
   .ecomsend__Modal__CustomDialog { padding:26px 22px 20px !important; }
 }
+
+/* footer social icons (Shopify footer) */
+.foot .soc { display:flex; flex-wrap:wrap; gap:10px; }
+.foot .soc a { width:40px; height:40px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; color:var(--ox); transition:background .3s, color .3s; }
+.foot .soc a:hover { background:var(--ox); color:var(--cream); }
+.foot .soc svg { width:17px; height:17px; }
+.foot .legal a { text-decoration:underline; text-underline-offset:3px; }
