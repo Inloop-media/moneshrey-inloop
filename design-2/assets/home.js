@@ -78,23 +78,30 @@ const R = [
   { v: 'reelUp_an1k12t48y1779668269192_short.mp4', p: '378d853df0fc442b87bfa28858651d37', hd: '84852287', s: 'Miss Mauve', by: '' },
   { v: 'reelUp_qjf6wzo6zfr1779668269196_short.mp4', p: '1ba620cfd3bf4937acce9eb7a19b967b', hd: '84852290', s: 'Brown Theory', by: '' },
   { v: 'reelUp_3rvaxth03491779668269193_short.mp4', p: 'd4666e3edd494f6c9dca4b5b2b234d00', hd: '84852291', s: 'Dusky Petal', by: '' },
+  /* new creator collabs. own = our saved copy in /videos/reels (<own>-short.mp4 preview, <own>.mp4 full) and
+     images-hd/reels/reel-ig-<own>.webp poster; cs / cf = the same files in the store's Shopify Files (used on Shopify) */
+  { own: 'namm-rataaaaa', s: 'Chocolate Obsessed', by: 'namm.rataaaaa',
+    cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_qjrfhcl3v0a1796981825328_short.mp4?v=1796981839',
+    cf: 'https://cdn.shopify.com/videos/c/o/v/5b395d83f6d44f9f883f0b3deee17f2d.mp4' },
 ];
 /* influencer collabs posted on Instagram (with @moneshreyy): shown with Instagram's official embed.
    id = the code in the reel link, by = creator handle, s = shade featured (empty = all shades) */
 const IG = [
   { id: 'DeRwVdQMgNI', by: 'bhoomiikaa19', s: '' },
   { id: 'DeY5nkLTyew', by: 'hey.monikamishra', s: 'Bronze Flame' },
-  { id: 'DeMZE-vPcm-', by: 'namm.rataaaaa', s: 'Chocolate Obsessed' },
   { id: 'DeRaTZjTo4H', by: 'ft.poojaok', s: '' },
   { id: 'DeMSIvWifx-', by: 'smritisbeautyjournal', s: '' },
 ];
-const vsrc = r => SH + r.v; const fsrc = r => r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r); const psrc = r => `/images-hd/reels/reel-${r.p}.webp`;
+const onShop = !!window.MB_SHOP;
+const vsrc = r => r.own ? (onShop ? r.cs : `/videos/reels/${r.own}-short.mp4`) : SH + r.v;
+const fsrc = r => r.own ? (onShop ? r.cf : `/videos/reels/${r.own}.mp4`) : r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r);
+const psrc = r => `/images-hd/reels/reel-${r.own ? 'ig-' + r.own : r.p}.webp`;
 $('reelRail').innerHTML = R.map((r, i) => { const s = byName(r.s); return `
   <article class="reel" data-i="${i}">
     <div class="rv">
       <img class="po" src="${psrc(r)}" alt="Creator reel wearing ${s.n}" draggable="false" loading="lazy">
       <video muted loop playsinline preload="none" data-src="${vsrc(r)}"></video>
-      <span class="off">${Math.round((1 - s.price / s.mrp) * 100)}% OFF</span>
+      <span class="off">${Math.round((1 - s.price / s.mrp) * 100)}% OFF</span>${r.by ? `<span class="igby">@${r.by}</span>` : ''}
     </div>
     <a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>
   </article>`; }).join('') + IG.map(r => { const s = r.s ? byName(r.s) : null; return `
