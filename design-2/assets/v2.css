@@ -698,3 +698,9 @@ body::after { content:none !important; display:none !important; }
   .pg-pr s { display:inline; margin-left:6px; }
 }
 .cta-band .eyebrow { display:block; margin-bottom:12px; }
+/* image reveal: fade + gentle zoom (GPU-friendly) instead of animating clip-path, which repainted
+   the whole photo every frame while scrolling */
+.reveal, .reveal.in { clip-path:none !important; transition:none !important; }
+.reveal img { opacity:0; transform:scale(1.05); transition:opacity .9s var(--ease), transform 1.4s var(--ease) !important; }
+.reveal.in img { opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce) { .reveal img { opacity:1 !important; transform:none !important; } }

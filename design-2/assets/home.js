@@ -122,7 +122,16 @@ $('reelRail').innerHTML = R.map((r, i) => { const s = r.s ? byName(r.s) : null, 
 /* Instagram embeds are drawn at Instagram's own width and scaled to fit the card */
 const igFit = () => document.querySelectorAll('.reel.ig .igw').forEach(w => { w.style.setProperty('--k', w.offsetWidth / 183.4); });
 addEventListener('resize', igFit); igFit();
-const rio = new IntersectionObserver(es => es.forEach(en => { const c = en.target, v = c.querySelector('video'); if (en.intersectionRatio > .6) { if (!v.src) v.src = v.dataset.src; v.play().then(() => c.classList.add('playing')).catch(() => {}); } else { v.pause(); c.classList.remove('playing'); } }), { threshold: [0, .6, 1] });
+/* only the one reel most in view plays, so the page never decodes several videos at once */
+const ratio = new Map(); let playingCard = null;
+const pickReel = () => {
+  let best = null, br = .6; ratio.forEach((r, c) => { if (r > br) { br = r; best = c; } });
+  if (best === playingCard) return;
+  if (playingCard) { playingCard.querySelector('video').pause(); playingCard.classList.remove('playing'); }
+  playingCard = best;
+  if (best) { const v = best.querySelector('video'); if (!v.src) v.src = v.dataset.src; v.play().then(() => best.classList.add('playing')).catch(() => {}); }
+};
+const rio = new IntersectionObserver(es => { es.forEach(en => ratio.set(en.target, en.intersectionRatio)); pickReel(); }, { threshold: [0, .3, .6, .8, 1] });
 document.querySelectorAll('.reel:not(.ig)').forEach(c => rio.observe(c));
 $('reelRail').addEventListener('click', e => { const c = e.target.closest('.reel'); if (!c || c.classList.contains('ig')) return; const r = R[+c.dataset.i]; if (e.target.closest('.rp')) return; openV(+c.dataset.i); });
 dragify($('reelRail'), $('reelBar'));
