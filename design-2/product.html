@@ -115,9 +115,11 @@ document.querySelector('meta[name=description]').content = `${s.n}: ${s.t.toLowe
 const camp = img('velvet', [800, 1400]);
 const G = [
   { cls: 'pk', src: pk(s, 1400), set: `${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w`, alt: `${s.n} liquid matte lipstick with swatch` },
-  { cls: 'lipf', src: lip(s, 1600), set: `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w`, alt: `${s.n} worn on lips`, cap: 'On lips' },
   { cls: 'pk', src: pk(s, 1400, '-open'), set: `${pk(s, 800, '-open')} 800w, ${pk(s, 1400, '-open')} 1400w`, alt: `${s.n} tube with applicator` },
+  { cls: '', src: img('feat', [800, 1350]).src, set: img('feat', [800, 1350]).srcset, alt: 'Nourishing formula, matte finish, rich pigmentation, cruelty free, 16-hour stay, waterproof and smudge proof' },
+  { cls: '', src: img('indian', [800, 1350]).src, set: img('indian', [800, 1350]).srcset, alt: 'Designed specifically for Indian skin tones' },
   { cls: 'pk', src: '/images-hd/products/box-1400.webp', set: '/images-hd/products/box-800.webp 800w, /images-hd/products/box-1400.webp 1400w', alt: 'Monèshrey liquid lipstick box', cap: 'Net vol. 6 ml' },
+  { cls: '', src: img('nodry', [800, 1350]).src, set: img('nodry', [800, 1350]).srcset, alt: 'Does not feel dry or crack on lips' },
   { cls: '', src: camp.src, set: camp.srcset, alt: 'Monèshrey lipstick on pink velvet' },
 ];
 $('gal').innerHTML = G.map((g, i) => `<figure class="${g.cls}"><img src="${g.src}" srcset="${g.set}" sizes="(max-width:900px) 100vw, 56vw" alt="${g.alt}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}>${g.cap ? `<figcaption class="ui">${g.cap}</figcaption>` : ''}</figure>`).join('');
