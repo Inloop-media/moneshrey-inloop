@@ -263,8 +263,9 @@ main [id], .trust{scroll-margin-top:96px}
 .buy h1 { line-height:1.02; }
 .buy .tone { margin-top:12px; }
 .onlip2 { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:clamp(36px, 6vw, 110px); align-items:center; max-width:1400px; margin:0 auto; padding:var(--sec) var(--side); }
-.ol-im { margin:0; position:relative; aspect-ratio:1; overflow:hidden; background:#c99a84; }
-.ol-im img { position:absolute; left:-30.6%; top:-28.2%; width:160%; height:160%; max-width:none; object-fit:cover; }
+.ol-im { margin:0; position:relative; aspect-ratio:4/3; overflow:hidden; background:#c99a84; border-radius:6px; }
+.ol-im img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 48%; }
+.ol-im.reveal img, .ol-im.reveal.in img { transform:scale(1.18) !important; transform-origin:51% 55%; }
 .ol-tx { display:flex; flex-direction:column; align-items:flex-start; }
 .ol-tx h2 { margin:16px 0 14px; font-size:clamp(44px, 4.6vw, 76px); }
 .ol-tx > p { margin:0; max-width:440px; font-size:16px; }
@@ -715,3 +716,8 @@ body::after { content:none !important; display:none !important; }
   .sea-hero .s2-txt p { font-size:15px; }
   .sec-top h2 { font-size:min(clamp(46px, 5.6vw, 96px), 12vh); }
 }
+/* "Confused about your shade?" sits like the three assurance items next to it: icon, text, link */
+.help-l svg { width:18px; height:18px; flex:none; color:var(--ox); }
+.pdp-x .help-l { gap:8px; }
+.pdp-x .help-l > span { font-size:13.5px; line-height:1.4; }
+.pdp-x .help-l .lnk { font-size:11px; }

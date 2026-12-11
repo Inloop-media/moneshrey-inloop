@@ -53,7 +53,7 @@
         <p id="pinR" role="status"></p>
       </div>
       <ul class="assure-l" id="assure"></ul>
-      <div class="help-l"><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-2/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
+      <div class="help-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 10h8 M8 13h5"/></svg><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-2/contact">Ask us on WhatsApp <span aria-hidden="true">→</span></a></div>
     </section>
 
     <section class="onlip2" id="onlip">
@@ -102,7 +102,8 @@
 (() => {
 const { S, FAM, CFG, $, fmt, lip, pk, img, wa, url, bySlug, eta, card, addShade, reviewsHTML, reveal } = window.MB;
 /* the shade comes from /shades/<slug> (Vercel rewrite) or ?shade=<slug> */
-const slugOf = () => new URLSearchParams(location.search).get('shade') || location.pathname.split('/').filter(Boolean).pop();
+/* shade from the address: the demo uses the shade slug, Shopify uses the store product handle */
+const slugOf = () => { const h = location.pathname.split('/').filter(Boolean).pop(); const p = (window.MB_SHOP || {}).p || {}; return Object.keys(p).find(k => p[k].h === h) || new URLSearchParams(location.search).get('shade') || window.MB_SLUG || h; };
 let s = bySlug(slugOf()) || S[0];
 const ld = document.createElement('script'); ld.type = 'application/ld+json'; document.head.appendChild(ld);
 const render = () => {
@@ -132,7 +133,7 @@ $('tone').textContent = `${s.t} · Liquid matte · 6 ml`;
 $('pr').textContent = fmt(s.price); $('mrp').textContent = fmt(s.mrp);
 $('intro').textContent = `${s.x}. ${s.end}`;
 $('swName').textContent = s.n;
-$('sw').innerHTML = S.map(x => `<a href="${url.shade(x)}" style="background:${x.c}" aria-label="${x.n}" title="${x.n}" data-n="${x.n}"${x === s ? ' aria-current="true"' : ''}></a>`).join('');
+$('sw').innerHTML = S.map(x => `<a href="${url.shade(x)}" data-s="${x.slug}" style="background:${x.c}" aria-label="${x.n}" title="${x.n}" data-n="${x.n}"${x === s ? ' aria-current="true"' : ''}></a>`).join('');
 drawQ();
 $('ups').href = url.trioWith(s);
 $('stN').textContent = s.n; $('stAdd').textContent = `Add — ${fmt(s.price)}`;
@@ -168,7 +169,7 @@ $('waP').href = wa(`Hi Monèshrey! Is ${s.n} right for my skin tone?`);
 $('olImg').src = lip(s, 1600); $('olImg').srcset = `${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w, ${lip(s, 2400)} 2400w`; $('olImg').sizes = '(max-width:900px) 100vw, 50vw'; $('olImg').alt = `${s.n} worn on lips`;
 $('olH').innerHTML = `${s.n.split(' ')[0]} <em>${s.n.split(' ').slice(1).join(' ')}</em>`;
 $('olP').textContent = `${s.t} — swatched on brown skin. ${s.end}`;
-$('olRow').innerHTML = S.map(x => `<a href="${url.shade(x)}" title="${x.n}" aria-label="${x.n}"${x === s ? ' aria-current="true"' : ''}><i><img src="${lip(x, 900)}" alt="" loading="lazy"></i><span>${x.n}</span></a>`).join('');
+$('olRow').innerHTML = S.map(x => `<a href="${url.shade(x)}" data-s="${x.slug}" title="${x.n}" aria-label="${x.n}"${x === s ? ' aria-current="true"' : ''}><i><img src="${lip(x, 900)}" alt="" loading="lazy"></i><span>${x.n}</span></a>`).join('');
 
 /* details */
 $('detH').innerHTML = `Everything about <em>${s.n}</em>`;
@@ -201,7 +202,7 @@ const go = async (x, push) => {
 };
 document.addEventListener('click', e => {
   const a = e.target.closest('#sw a, #olRow a'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault(); go(bySlug(a.getAttribute('href').split('/').pop()), true);
+  e.preventDefault(); go(bySlug(a.dataset.s), true);
 });
 addEventListener('popstate', () => go(bySlug(slugOf()), false));
 render(); render2();
