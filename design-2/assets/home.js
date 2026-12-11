@@ -83,27 +83,30 @@ const R = [
   { own: 'namm-rataaaaa', s: 'Chocolate Obsessed', by: 'namm.rataaaaa',
     cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_qjrfhcl3v0a1796981825328_short.mp4?v=1796981839',
     cf: 'https://cdn.shopify.com/videos/c/o/v/5b395d83f6d44f9f883f0b3deee17f2d.mp4' },
+  { own: 'hey-monikamishra', s: 'Bronze Flame', by: 'hey.monikamishra', short: true,
+    cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_s2kfwux5qw1796981788243_short.mp4' },
+  { own: 'bhoomiikaa19', s: '', by: 'bhoomiikaa19', short: true,
+    cs: 'https://cdn.shopify.com/s/files/1/0807/4677/4776/files/reelUp_47u4619ofi51796981752185_short.mp4' },
 ];
 /* influencer collabs posted on Instagram (with @moneshreyy): shown with Instagram's official embed.
    id = the code in the reel link, by = creator handle, s = shade featured (empty = all shades) */
 const IG = [
-  { id: 'DeRwVdQMgNI', by: 'bhoomiikaa19', s: '' },
-  { id: 'DeY5nkLTyew', by: 'hey.monikamishra', s: 'Bronze Flame' },
   { id: 'DeRaTZjTo4H', by: 'ft.poojaok', s: '' },
   { id: 'DeMSIvWifx-', by: 'smritisbeautyjournal', s: '' },
 ];
 const onShop = !!window.MB_SHOP;
 const vsrc = r => r.own ? (onShop ? r.cs : `/videos/reels/${r.own}-short.mp4`) : SH + r.v;
-const fsrc = r => r.own ? (onShop ? r.cf : `/videos/reels/${r.own}.mp4`) : r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r);
+const fsrc = r => r.own ? (r.short ? vsrc(r) : onShop ? r.cf : `/videos/reels/${r.own}.mp4`) : r.hd ? `https://cdn.shopify.com/videos/c/vp/${r.p}/${r.p}.HD-720p-1.6Mbps-${r.hd}.mp4` : vsrc(r);
 const psrc = r => `/images-hd/reels/reel-${r.own ? 'ig-' + r.own : r.p}.webp`;
-$('reelRail').innerHTML = R.map((r, i) => { const s = byName(r.s); return `
+$('reelRail').innerHTML = R.map((r, i) => { const s = r.s ? byName(r.s) : null, s0 = s || S[0]; return `
   <article class="reel" data-i="${i}">
     <div class="rv">
-      <img class="po" src="${psrc(r)}" alt="Creator reel wearing ${s.n}" draggable="false" loading="lazy">
+      <img class="po" src="${psrc(r)}" alt="Creator reel${s ? ' wearing ' + s.n : ''}" draggable="false" loading="lazy">
       <video muted loop playsinline preload="none" data-src="${vsrc(r)}"></video>
-      <span class="off">${Math.round((1 - s.price / s.mrp) * 100)}% OFF</span>${r.by ? `<span class="igby">@${r.by}</span>` : ''}
+      <span class="off">${Math.round((1 - s0.price / s0.mrp) * 100)}% OFF</span>${r.by ? `<span class="igby">@${r.by}</span>` : ''}
     </div>
-    <a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>
+    ${s ? `<a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>`
+        : `<a class="rp" href="${url.shop}"><img src="${pk(S[0], 400)}" alt="" loading="lazy"><span><b>All 8 shades</b><span class="pr"><ins>From Rs. ${S[0].price}.00</ins></span></span></a>`}
   </article>`; }).join('') + IG.map(r => { const s = r.s ? byName(r.s) : null; return `
   <article class="reel ig">
     <div class="rv"><div class="igw"><iframe src="https://www.instagram.com/reel/${r.id}/embed" title="Instagram reel by @${r.by}" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture"></iframe></div><span class="igby">@${r.by}</span></div>
@@ -127,7 +130,8 @@ const closeV = () => { $('vw').classList.remove('on'); document.body.style.overf
 const loadV = () => { const r = R[vi], s = byName(r.s);
   $('vBars').innerHTML = R.map((_, j) => `<i class="${j < vi ? 'done' : ''}"><b></b></i>`).join('');
   vv.src = fsrc(r); vv.poster = psrc(r); vv.muted = muted; vv.play().catch(() => {});
-  $('vBy').textContent = r.by; $('vImg').src = pk(s, 400); $('vName').textContent = s.n; $('vTone').textContent = s.t + ' · ₹520';
+  $('vBy').textContent = r.by ? '@' + r.by : ''; $('vImg').src = pk(s, 400);
+  $('vName').textContent = r.s ? s.n : 'All 8 shades'; $('vTone').textContent = r.s ? s.t + ' · ₹520' : 'Find your shade · from ₹520';
 };
 const go = d => { const n = vi + d; if (n < 0) return; if (n >= R.length) { closeV(); return; } vi = n; loadV(); };
 vv.addEventListener('timeupdate', () => { const b = $('vBars').children[vi]?.firstChild; if (b && vv.duration) b.style.width = (vv.currentTime / vv.duration * 100) + '%'; });
@@ -136,7 +140,7 @@ $('vPrev').onclick = $('vTapL').onclick = () => go(-1); $('vNext').onclick = $('
 $('vClose').onclick = closeV;
 $('vw').addEventListener('click', e => { if (e.target.id === 'vw') closeV(); });
 $('vMute').onclick = () => { muted = !muted; vv.muted = muted; $('vMuteX').style.display = muted ? '' : 'none'; $('vMute').setAttribute('aria-label', muted ? 'Unmute' : 'Mute'); };
-$('vAdd').onclick = () => { const s = byName(R[vi].s); closeV(); addShade(s.i); };
+$('vAdd').onclick = () => { const r = R[vi]; if (!r.s) { location.href = url.shop; return; } closeV(); addShade(byName(r.s).i); };
 addEventListener('keydown', e => { if (!$('vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 let ty = 0; $('vw').addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
 $('vw').addEventListener('touchend', e => { const d = e.changedTouches[0].clientY - ty; if (d > 90) closeV(); else if (d < -60) go(1); });
