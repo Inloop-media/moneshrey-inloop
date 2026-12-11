@@ -71,8 +71,9 @@ main { gap:0; }
 .pg-it:hover .pg-alt { opacity:1; transform:scale(1.02); }
 .pg-tag { position:absolute; top:10px; left:10px; padding:6px 11px; border-radius:20px; background:var(--blush); color:var(--ox); font-size:9.5px; }
 .pg-meta { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
+.pg-it { container-type:inline-size; }
 .pg-meta > div { min-width:0; }
-.pg-meta h3 { margin:0; white-space:nowrap; font:400 clamp(22px, 1.8vw, 28px)/1.1 var(--disp); font-size-adjust:ex-height .44; color:var(--ox); }
+.pg-meta h3 { margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font:400 min(clamp(22px, 1.8vw, 28px), 10.5cqi)/1.15 var(--disp); font-size-adjust:ex-height .44; color:var(--ox); }
 .pg-meta p { margin:6px 0 0; font-size:13px; color:var(--mute); }
 .pg-pr { flex:none; font:400 21px/1.1 var(--disp); font-size-adjust:ex-height .44; color:var(--ox); }
 .pg-pr s { display:block; text-align:right; font:300 11.5px var(--ui); font-size-adjust:none; color:var(--mute); }
@@ -682,3 +683,18 @@ html, body { overflow-x: clip; }
 .foot .soc a:hover { background:var(--ox); color:var(--cream); }
 .foot .soc svg { width:17px; height:17px; }
 .foot .legal a { text-decoration:underline; text-underline-offset:3px; }
+
+/* ===== performance: nothing heavy repaints while scrolling ===== */
+/* the full-screen grain overlay (SVG noise + blend mode) forced a full repaint on every scroll frame */
+body::after { content:none !important; display:none !important; }
+/* sticky / fixed bars: solid background instead of a live blur behind them */
+.mini, .sh, .lb-idx, .stickbar, .trio-bar { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+.mini, .sh, .lb-idx { background:rgba(255,250,247,.98) !important; }
+.stickbar, .trio-bar { background:rgba(255,250,247,.99) !important; }
+
+/* product cards: when the card is narrow, the price moves under the name so the full name always fits */
+@container (max-width: 330px) {
+  .pg-meta { flex-direction:column; gap:6px; }
+  .pg-pr s { display:inline; margin-left:6px; }
+}
+.cta-band .eyebrow { display:block; margin-bottom:12px; }
