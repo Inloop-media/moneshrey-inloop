@@ -48,8 +48,8 @@ const drawRev = () => {
   $('r2d').innerHTML = REV.map((_, j) => `<i${j === ri ? ' class="on"' : ''}></i>`).join('');
 };
 const goRev = d => { ri = (ri + d + REV.length) % REV.length; drawRev(); clearInterval(rt); rt = setInterval(() => goRev(1), 7000); };
-$('r2p').onclick = () => goRev(-1); $('r2n').onclick = () => goRev(1);
-drawRev(); rt = setInterval(() => goRev(1), 7000);
+if ($('r2')) { $('r2p').onclick = () => goRev(-1); $('r2n').onclick = () => goRev(1);
+drawRev(); rt = setInterval(() => goRev(1), 7000); }
 
 /* faq */
 $('faq').innerHTML = faqHTML();
