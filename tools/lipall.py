@@ -3,9 +3,10 @@ Judged on the whole lip incl. the lit lower part, with a small warm shift becaus
 import cv2, numpy as np, sys
 sys.path.insert(0,'D:/moneshrey-inloop-main/project/scripts'); from swatch import smear, lab, hx, R, S as ALL
 cv2.setNumThreads(1); OUT=sys.argv[1]; E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k))
-WARM={'nude-eclipse':(-1,4,5),'pink-whisper':(-1,4,5),'bronze-flame':(-1,4,6),'brown-theory':(-2,2,7),'miss-mauve':(-1,6,7),'dusky-petal':(-1,4,4),'chocolate-obsessed':(-1,2,4),'shocking-pink':(-1,4,2)}  # exact swatch values look purple-grey on warm skin
+WARM={'nude-eclipse':(-1,6,8),'pink-whisper':(-1,4,5),'bronze-flame':(-1,4,6),'brown-theory':(-2,2,7),'miss-mauve':(-2,10,9),'dusky-petal':(-1,4,4),'chocolate-obsessed':(-1,2,4),'shocking-pink':(-1,4,2)}  # exact swatch values look purple-grey on warm skin
+if len(sys.argv)>3: WARM[sys.argv[2]]=tuple(float(x) for x in sys.argv[3].split(','))
 for s,wm in WARM.items():
-    if len(sys.argv)>2 and s not in sys.argv[2:]: continue
+    if len(sys.argv)>2 and s!=sys.argv[2]: continue
     b=cv2.imread('D:/moneshrey-inloop-main/project/gen/base/'+f'{s}-900.webp'); L=lab(b); h,w=b.shape[:2]
     r=cv2.GaussianBlur(L[...,1]-.55*L[...,2],(0,0),2); y0,y1,x0,x1=int(.24*h),int(.68*h),int(.12*w),int(.88*w)
     rn=cv2.normalize(r[y0:y1,x0:x1],None,0,255,cv2.NORM_MINMAX).astype(np.uint8); th,_=cv2.threshold(rn,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)
@@ -19,7 +20,7 @@ for s,wm in WARM.items():
     def make(W):
         im=cv2.imread('D:/moneshrey-inloop-main/project/gen/base/'+f'{s}-{W}.webp'); A=cv2.resize(a,(W,W))
         for y in range(0,W,100):
-            q=lab(im[y:y+100]); k=A[y:y+100][...,None]; z=q.copy(); z[...,0]=t[0]+(q[...,0]-src[0])*(t[0]/src[0])*.85; z[...,1:]=q[...,1:]+(t-src)[1:]
+            q=lab(im[y:y+100]); k=A[y:y+100][...,None]; z=q.copy(); z[...,0]=t[0]+(q[...,0]-src[0])*(t[0]/src[0])*.85; z[...,1:]=q[...,1:]*(t/src)[1:] if s in ('miss-mauve','nude-eclipse') else q[...,1:]+(t-src)[1:]
             im[y:y+100]=np.clip(cv2.cvtColor(q*(1-k)+z*k,cv2.COLOR_LAB2BGR)*255+.5,0,255)
         return im
     for _ in range(7):
