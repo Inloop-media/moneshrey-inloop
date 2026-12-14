@@ -724,3 +724,12 @@ body::after { content:none !important; display:none !important; }
 
 /* store page text sometimes carries an editor icon that points at a missing Shopify sprite: hide it */
 .rte svg:has(use[href*="sprites-core"]) { display:none; }
+
+/* honest label for the computer-made lip photos */
+.pv-note { margin:16px auto 22px; text-wrap:balance; padding:0 var(--g); max-width:60ch; text-align:center; font:400 13px/1.55 var(--ui); color:var(--mute); }
+.ol-tx .pv-note { margin:12px 0 0; padding:0; text-align:left; }
+/* phones: the floating Home bar sizes to its content, so the bag count is never cut off */
+@media (max-width:900px) {
+  .mini { width:max-content; max-width:calc(100vw - 24px); }
+  .mini > * { flex:none; }
+}
