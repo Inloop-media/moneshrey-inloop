@@ -20,7 +20,7 @@ const CFG = {
 
 /* ---- the 8 shades. Copy (d, x, end) is the store's own product description.
    c = swatch colour sampled from the on-lip photo (lower lip, images-hd/lips). fam = shade families for the Shop filters. ---- */
-const LOVE = ['Rich, highly pigmented colour in a single swipe', 'Lightweight, comfortable matte finish', 'Long-lasting and transfer-resistant wear', 'Smooth application that doesn’t feel cakey'];
+const LOVE = ['Rich, highly pigmented colour in a single swipe', 'Lightweight, comfortable matte finish', 'Suitable for everyday makeup', 'Long-lasting and transfer-resistant wear', 'Smooth application that doesn’t feel cakey'];
 const S = [
   { n: 'Nude Eclipse', slug: 'nude-eclipse', c: '#B66763', t: 'Balanced warm nude', fam: ['nudes'],
     d: ['A beautifully balanced nude that redefines effortless elegance. Designed to enhance your natural beauty, this timeless shade delivers the perfect blend of warmth and sophistication — for the office, brunch with friends, or an evening out.',
