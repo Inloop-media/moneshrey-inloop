@@ -721,3 +721,6 @@ body::after { content:none !important; display:none !important; }
 .pdp-x .help-l { gap:8px; }
 .pdp-x .help-l > span { font-size:13.5px; line-height:1.4; }
 .pdp-x .help-l .lnk { font-size:11px; }
+
+/* store page text sometimes carries an editor icon that points at a missing Shopify sprite: hide it */
+.rte svg:has(use[href*="sprites-core"]) { display:none; }
