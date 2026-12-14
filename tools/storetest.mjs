@@ -1,0 +1,31 @@
+// usage: THEME=<id or empty for live> node storetest.mjs  -- no order is ever placed, no form is submitted
+const TH = process.env.THEME ? 'preview_theme_id=' + process.env.THEME : '';
+const B = 'https://moneshrey.in', U = p => B + p + (TH ? (p.includes('?') ? '&' : '?') + TH : '');
+const t = await (await fetch('http://127.0.0.1:9333/json/new?about:blank', { method: 'PUT' })).json();
+const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
+let id = 0; const P = new Map(); let errs = []; const hosts = new Set();
+ws.onmessage = e => { const m = JSON.parse(e.data); if (P.has(m.id)) { P.get(m.id)(m); P.delete(m.id); } if (m.method === 'Runtime.exceptionThrown') errs.push((m.params.exceptionDetails.exception?.description || '').slice(0, 120)); if (m.method === 'Network.requestWillBeSent') { try { const u = new URL(m.params.request.url); if (/^http/.test(u.protocol)) hosts.add(u.host + (/jsdelivr|cdnjs|unpkg|github/.test(u.host) ? u.pathname : '')); } catch {} } };
+const send = (a, b = {}) => new Promise(r => { const i = ++id; P.set(i, r); ws.send(JSON.stringify({ id: i, method: a, params: b })); });
+const sl = ms => new Promise(r => setTimeout(r, ms));
+const ev = async x => { const r = await Promise.race([send('Runtime.evaluate', { expression: `(async()=>{${x}})()`, returnByValue: true, awaitPromise: true }), sl(15000).then(() => null)]); return r?.result?.result?.value ?? ('FAIL ' + (r?.result?.exceptionDetails?.exception?.description || 'timeout').slice(0, 120)); };
+const go = async (p, ms = 5500) => { await Promise.race([send('Page.navigate', { url: U(p) }), sl(15000)]); await sl(ms); await ev("document.querySelectorAll('.react-responsive-modal-root').forEach(e=>e.remove())"); };
+const W = 'const w=ms=>new Promise(r=>setTimeout(r,ms)), C=()=>fetch("/cart.js").then(r=>r.json());';
+await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable'); await send('Network.clearBrowserCookies'); await send('Network.clearBrowserCache'); await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+await go('/products/dusky-petal');
+console.log('theme:', await ev("return Shopify.theme.name")); await ev("await fetch('/cart/clear.js',{method:'POST'})");
+console.log('double click adds:', await ev(W + "const b=document.getElementById('add'); b.click(); b.click(); await w(3500); return (await C()).item_count"));
+console.log('+ / - / remove:', await ev(W + "const q=s=>document.querySelector('#bagItems '+s); const o=[]; q('[aria-label^=Increase]').click(); await w(1800); o.push((await C()).item_count); q('[aria-label^=Decrease]').click(); await w(1800); o.push((await C()).item_count); q('.rm').click(); await w(1800); o.push((await C()).item_count); return o.join(',')"));
+await go('/pages/offers-page');
+console.log('trio:', await ev(W + "document.querySelectorAll('.tb-p')[1].click(); document.getElementById('tAdd').click(); await w(4000); const c=await C(); return JSON.stringify({lines:c.items.map(i=>i.sku+' x'+i.quantity),total:c.total_price/100,props:c.items.map(i=>i.properties)})"));
+for (const p of ['/', '/pages/contact-us', '/pages/help', '/collections/all']) await go(p, 4000);
+console.log('our script errors:', errs.filter(e => !/facebook|ecomsend/i.test(e)).length ? errs : 'none');
+console.log('outside hosts:', [...hosts].join('  '));
+await go('/pages/contact-us?contact_posted=true'); console.log('contact confirmation:', await ev("return document.getElementById('cok').textContent+' | form: '+document.getElementById('cf').getAttribute('action')+' '+[...document.getElementById('cf').elements].map(e=>e.name).filter(Boolean).join(',')"));
+await go('/?customer_posted=true'); console.log('newsletter confirmation:', await ev("return document.getElementById('ok').textContent+' | form: '+document.getElementById('news').getAttribute('action')+' '+[...document.getElementById('news').elements].map(e=>e.name).filter(Boolean).join(',')"));
+// pretend one shade is sold out (only inside this test browser)
+await send('Page.addScriptToEvaluateOnNewDocument', { source: "let v;Object.defineProperty(window,'MB_SHOP',{configurable:true,get:()=>v,set:x=>{x.p['dusky-petal'].av=false;v=x}})" });
+await ev("await fetch('/cart/clear.js',{method:'POST'})"); await go('/products/dusky-petal');
+console.log('sold out, product page:', await ev(W + "const b=document.getElementById('add'); b.click(); await w(1500); return b.textContent+' disabled='+b.disabled+' cart='+(await C()).item_count"));
+await go('/pages/offers-page'); console.log('sold out, trio:', await ev("const s=[...document.querySelectorAll('.tb-c')].filter(b=>b.disabled).map(b=>b.innerText.replace(/\\n/g,' ')); document.querySelectorAll('.tb-p')[2].click(); return s.join()+' | preset picks '+document.querySelectorAll('#tlist li.full').length"));
+await go('/collections/all'); console.log('sold out, shop:', await ev("return [...document.querySelectorAll('[data-add]:disabled')].map(b=>b.textContent).join()||'none'"));
+process.exit(0);
