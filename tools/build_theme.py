@@ -71,6 +71,12 @@ for f in (REPO / 'images-hd').rglob('*.webp'):
 for f in (REPO / 'videos' / 'reels').glob('*.mp4'):
     shutil.copy(f, OUT / 'assets' / f'reel--{f.name}')
 
+import hashlib
+_h = hashlib.sha256()
+for f in sorted((REPO / 'images-hd').rglob('*.webp')):
+    _h.update(f.name.encode()); _h.update(f.read_bytes())
+IMG_VER = _h.hexdigest()[:10]
+
 # ---- css
 for n in ['site.css', 'v2.css']:
     t = (D2 / 'assets' / n).read_text(encoding='utf-8')
@@ -85,11 +91,11 @@ s = s.replace('action="https://moneshrey.in/contact#contact_form" accept-charset
 s = s.replace("CHECKOUT: 'https://moneshrey.in/cart',", "CHECKOUT: '/checkout',")
 s = re.sub(r"POPUP_DELAY: \d+,", "POPUP_DELAY: 0,", s)  # the store's EcomSend app shows the real sign-up popup
 s = s.replace("const lip = (s, w) => `/images-hd/lips/${s.slug}-${w}.webp`;",
-              "const A = (window.MB_SHOP || {}).a || '/images-hd/';\nconst lip = (s, w) => `${A}lips--${s.slug}-${w}.webp`;")
+              "const A = (window.MB_SHOP || {}).a || '/images-hd/';\nconst IV = '?v=__IV__'; /* changes whenever any image changes, so nobody is served an old cached photo */\nconst lip = (s, w) => `${A}lips--${s.slug}-${w}.webp${IV}`;")
 s = s.replace("const pk = (s, w, v = '') => `/images-hd/products/${s.slug}${v}-${w}.webp`;",
-              "const pk = (s, w, v = '') => `${A}products--${s.slug}${v}-${w}.webp`;")
+              "const pk = (s, w, v = '') => `${A}products--${s.slug}${v}-${w}.webp${IV}`;")
 s = s.replace("src: `/images-hd/campaign/${n}-${ws[1] || ws[0]}.webp`, srcset: ws.map(w => `/images-hd/campaign/${n}-${w}.webp ${w}w`)",
-              "src: `${A}campaign--${n}-${ws[1] || ws[0]}.webp`, srcset: ws.map(w => `${A}campaign--${n}-${w}.webp ${w}w`)")
+              "src: `${A}campaign--${n}-${ws[1] || ws[0]}.webp${IV}`, srcset: ws.map(w => `${A}campaign--${n}-${w}.webp${IV} ${w}w`)")
 s = s.replace("const LOGO = '/images-hd/brand/logo-600.webp';", "const LOGO = A + 'brand--logo-600.webp';")
 s = s.replace('<img src="/images-hd/campaign/trio-800.webp" alt="">', '<img src="${A}campaign--trio-800.webp" alt="">')
 s = s.replace("shade: s => '/design-2/shades/' + s.slug,", "shade: s => '/products/' + ((window.MB_SHOP || {}).p || {})[s.slug]?.h,")
@@ -177,7 +183,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-add]
 s = s[:a] + CART + s[b:]
 # trio link with a preselected shade: route already has ?view=
 s = s.replace("trioWith: s => '/design-2/trio?with=' + s.slug,", "trioWith: s => '" + ROUTES['trio'] + ("&" if "?" in ROUTES['trio'] else "?") + "with=' + s.slug,")
-(OUT / 'assets' / 'mb-site.js').write_text(s, encoding='utf-8')
+(OUT / 'assets' / 'mb-site.js').write_text(s.replace('__IV__', IMG_VER), encoding='utf-8')
 
 # ---- home.js
 h = (D2 / 'assets' / 'home.js').read_text(encoding='utf-8')
