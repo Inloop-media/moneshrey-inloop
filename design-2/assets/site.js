@@ -102,7 +102,7 @@ const card = (s, i = 0) => `
     <div><h3><a href="${url.shade(s)}">${s.n}</a></h3><p>${s.t}</p></div>
     <span class="pg-pr">${fmt(s.price)}<s>${fmt(s.mrp)}</s></span>
   </div>
-  <button class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add to bag</button>
+  <button class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag"${s.av === false ? ' disabled' : ''}>${s.av === false ? 'Sold out' : 'Add to bag'}</button>
 </article>`;
 
 /* ---- header (hero overlay on Home, sticky bar elsewhere) ---- */

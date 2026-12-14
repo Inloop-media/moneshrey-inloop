@@ -733,3 +733,7 @@ body::after { content:none !important; display:none !important; }
   .mini { width:max-content; max-width:calc(100vw - 24px); }
   .mini > * { flex:none; }
 }
+
+/* sold-out shades can't be added */
+button:disabled { cursor:not-allowed; }
+.pg-add:disabled, .tb-c:disabled, [data-add]:disabled, #add:disabled, #stAdd:disabled { opacity:.45; pointer-events:none; }

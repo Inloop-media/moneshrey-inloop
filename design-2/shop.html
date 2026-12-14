@@ -66,7 +66,7 @@ $('lb').innerHTML = S.map((s, i) => `
     <p class="lb-t ui"><i style="background:${s.c}"></i>${s.t}</p>
     <p class="lb-d">${s.d[0]}</p>
     <p class="lb-pr"><b>${fmt(s.price)}</b><s>${fmt(s.mrp)}</s><span>Liquid matte · 16h wear</span></p>
-    <div class="lb-act"><button type="button" class="pill solid" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add to bag</button><a class="pill" href="${url.shade(s)}">View shade</a></div>
+    <div class="lb-act"><button type="button" class="pill solid" data-add="${s.i}" aria-label="Add ${s.n} to bag"${s.av === false ? ' disabled' : ''}>${s.av === false ? 'Sold out' : 'Add to bag'}</button><a class="pill" href="${url.shade(s)}">View shade</a></div>
     <a class="lnk lb-trio" href="${url.trioWith(s)}">Start a trio with ${s.n} →</a>
   </div>
 </article>`).join('');

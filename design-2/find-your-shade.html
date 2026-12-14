@@ -153,7 +153,7 @@ const result = () => {
     <ol class="qz-top">${top.map(({ s, sc }, i) => `<li data-s="${s.slug}"${i ? '' : ' class="on"'}>
       <button type="button" class="qz-ti" aria-label="Preview ${s.n} on lips"><img src="${lip(s, 900)}" alt=""></button>
       <div class="qz-tm"><a href="${url.shade(s)}"><b>${s.n}</b></a><span class="qz-m"><i style="width:${Math.round(sc / max * 100)}%;background:${s.c}"></i></span><small>${Math.round(70 + 28 * sc / max)}% match${i ? '' : ' · best'}</small></div>
-      <button type="button" class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag">Add</button></li>`).join('')}</ol>
+      <button type="button" class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag"${s.av === false ? ' disabled' : ''}>${s.av === false ? 'Sold out' : 'Add'}</button></li>`).join('')}</ol>
     <div class="qz-act"><button type="button" class="pill solid" id="all3">Add all 3 as a trio — ₹999</button><button type="button" class="pill" id="redo">Retake</button></div>
     <p class="qz-help">Still unsure? <a class="lnk" href="${wa(`Hi Monèshrey! My quiz matches were ${top.map(x => x.s.n).join(', ')} — which would you pick for me?`)}">Ask us on WhatsApp</a></p>
   </div>`;

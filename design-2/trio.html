@@ -73,7 +73,7 @@
 const { S, $, lip, url, wa, note, pk, addTrio, bySlug, reveal } = window.MB;
 let trio = [];
 const pre = bySlug(new URLSearchParams(location.search).get('with') || '');
-if (pre) trio.push(pre.i);
+if (pre && pre.av !== false) trio.push(pre.i);
 $('waT').href = wa('Hi Monèshrey! Can you help me pick a trio for my skin tone?');
 
 const PRESETS = [
@@ -88,9 +88,9 @@ $('pre').innerHTML = PRESETS.map((p, k) => `
 </button>`).join('');
 
 $('pick').innerHTML = S.map(s => `
-<button type="button" class="tb-c" data-i="${s.i}" aria-pressed="false" aria-label="${s.n}, ${s.t}">
+<button type="button" class="tb-c" data-i="${s.i}" aria-pressed="false" aria-label="${s.n}, ${s.t}${s.av === false ? ', sold out' : ''}"${s.av === false ? ' disabled' : ''}>
   <span class="tb-im"><img src="${lip(s, 900)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w" sizes="(max-width:900px) 50vw, 22vw" alt="" loading="lazy"><em class="tb-n ui"></em></span>
-  <span class="tb-tx"><b>${s.n}</b><small>${s.t}</small></span>
+  <span class="tb-tx"><b>${s.n}</b><small>${s.av === false ? 'Sold out' : s.t}</small></span>
 </button>`).join('');
 
 const draw = () => {
@@ -113,7 +113,7 @@ $('pick').addEventListener('click', e => {
   else trio.push(i);
   draw();
 });
-$('pre').addEventListener('click', e => { const b = e.target.closest('.tb-p'); if (!b) return; trio = PRESETS[+b.dataset.p].s.map(x => bySlug(x).i); draw(); });
+$('pre').addEventListener('click', e => { const b = e.target.closest('.tb-p'); if (!b) return; trio = PRESETS[+b.dataset.p].s.map(bySlug).filter(x => x.av !== false).map(x => x.i); draw(); });
 const rm = e => { const b = e.target.closest('[data-k]'); if (b) { trio.splice(+b.dataset.k, 1); draw(); } };
 $('slots').addEventListener('click', rm); $('fan').addEventListener('click', rm); $('tlist').addEventListener('click', rm);
 const add = () => { if (trio.length < 3) return; addTrio(trio); trio = []; draw(); };

@@ -132,13 +132,13 @@ $('swName').textContent = s.n;
 $('sw').innerHTML = S.map(x => `<a href="${url.shade(x)}" data-s="${x.slug}" style="background:${x.c}" aria-label="${x.n}" title="${x.n}" data-n="${x.n}"${x === s ? ' aria-current="true"' : ''}></a>`).join('');
 drawQ();
 $('ups').href = url.trioWith(s);
-$('stN').textContent = s.n; $('stAdd').textContent = `Add — ${fmt(s.price)}`;
-ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: `${s.n} Liquid Matte Lipstick`, brand: { '@type': 'Brand', name: 'Monèshrey' }, image: location.origin + pk(s, 1400), description: s.d[0], offers: { '@type': 'Offer', priceCurrency: 'INR', price: s.price, availability: 'https://schema.org/InStock' } });
+$('stN').textContent = s.n; $('stAdd').textContent = s.av === false ? 'Sold out' : `Add — ${fmt(s.price)}`; $('stAdd').disabled = $('add').disabled = s.av === false;
+ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: `${s.n} Liquid Matte Lipstick`, brand: { '@type': 'Brand', name: 'Monèshrey' }, image: location.origin + pk(s, 1400), description: s.d[0], offers: { '@type': 'Offer', priceCurrency: 'INR', price: s.price, availability: 'https://schema.org/' + (s.av === false ? 'OutOfStock' : 'InStock') } });
 reveal();
 };
 /* one-time wiring (reads the current shade through s) */
 let q = 1;
-const drawQ = () => { $('qn').textContent = q; $('add').textContent = `Add to bag — ${fmt(s.price * q)}`; };
+const drawQ = () => { $('qn').textContent = q; $('add').textContent = s.av === false ? 'Sold out' : `Add to bag — ${fmt(s.price * q)}`; };
 $('qm').onclick = () => { q = Math.max(1, q - 1); drawQ(); };
 $('qp').onclick = () => { q = Math.min(9, q + 1); drawQ(); };
 $('add').onclick = () => addShade(s.i, q);
