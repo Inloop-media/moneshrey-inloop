@@ -738,10 +738,6 @@ body::after { content:none !important; display:none !important; }
 button:disabled { cursor:not-allowed; }
 .pg-add:disabled, .tb-c:disabled, [data-add]:disabled, #add:disabled, #stAdd:disabled { opacity:.45; pointer-events:none; }
 
-/* the store's own lip photos are framed closer than the others: zoom them less so all 8 match */
-:is([src*="lips/brown-theory"],[src*="lips/bronze-flame"],[src*="lips/dusky-petal"],[src*="lips/chocolate-obsessed"],[src*="lips--brown-theory"],[src*="lips--bronze-flame"],[src*="lips--dusky-petal"],[src*="lips--chocolate-obsessed"]):is(.ab2-si img) { transform:scale(1.16); object-position:50% 46%; }
-.ab2-sh:hover .ab2-si :is([src*="brown-theory"],[src*="bronze-flame"],[src*="dusky-petal"],[src*="chocolate-obsessed"]) { transform:scale(1.24); }
-.ol-im.reveal.in :is([src*="brown-theory"],[src*="bronze-flame"],[src*="dusky-petal"],[src*="chocolate-obsessed"]) { transform:scale(1.04) !important; }
 .gal figure.lipg img { transform:scale(1.12); transform-origin:50% 46%; }
 
 /* ===== Lip N Cheek Tint ===== */
