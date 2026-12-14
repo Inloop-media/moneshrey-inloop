@@ -35,6 +35,7 @@ PAGES = {  # design-2 file -> (template file, data-page key)
     'help.html': ('page.help.liquid', 'help'),
     'find-your-shade.html': ('page.finder.liquid', 'finder'),
     '404.html': ('404.liquid', '404'),
+    'tint.html': ('product.tint.liquid', 'tint'),
 }
 
 def links(t):
@@ -119,7 +120,7 @@ foot.outerHTML = `
   <div class="cols">
     <div><h4>Policies and More</h4><ul>${M.footer.map(li).join('')}</ul></div>
     <div><h4>Monèshrey</h4><ul>${M.main.map(li).join('')}</ul></div>
-    <div><h4>Discover</h4><ul><li><a href="${url.finder}">Find your shade</a></li><li><a href="${url.trio}">The Trio — any 3 for ₹999</a></li><li><a href="${url.help}">Help centre</a></li><li><a href="${url.help}#track">Track your order</a></li></ul></div>
+    <div><h4>Discover</h4><ul>${TINT ? `<li><a href="${TINT.u}">Lip N Cheek Tint</a></li>` : ''}<li><a href="${url.finder}">Find your shade</a></li><li><a href="${url.trio}">The Trio — any 3 for ₹999</a></li><li><a href="${url.help}">Help centre</a></li><li><a href="${url.help}#track">Track your order</a></li></ul></div>
     <div><h4>Follow us</h4><div class="soc">${soc}</div></div>
   </div>
   <div class="legal"><span>© ${new Date().getFullYear()} Monèshrey, ${M.powered || 'Powered by Shopify'}</span><span>${M.privacy ? `<a href="${M.privacy}">Privacy policy</a> · ` : ''}Made for Indian skin · Waterproof · Cruelty free</span></div>
@@ -145,7 +146,7 @@ const drawBag = () => {
   $('bagN').textContent = n ? `${n} item${n > 1 ? 's' : ''}` : '';
   $('bagTot').innerHTML = fmt(tot) + (off ? `<small class="ui" style="display:block;font-size:11px;color:var(--mute)">Offer applied − ${fmt(off)}</small>` : '');
   $('bagFt').hidden = !n;
-  $('upsell').hidden = !n || n >= 3;
+  const lips = cart.items.reduce((a, b) => a + (bySlug(slugOfHandle(b.handle)) ? b.quantity : 0), 0); $('upsell').hidden = !lips || lips >= 3; /* the 3 for 999 offer is for lipsticks */
   const ship = $('shipT').parentElement; ship.hidden = !CFG.FREE_SHIP || !n;
   if (CFG.FREE_SHIP) { $('shipT').textContent = tot >= CFG.FREE_SHIP ? 'You’ve unlocked free shipping' : `You’re ${fmt(CFG.FREE_SHIP - tot)} away from free shipping`; $('shipBar').style.width = Math.min(100, tot / CFG.FREE_SHIP * 100) + '%'; }
   $('bagItems').innerHTML = n ? cart.items.map(b => { const s = bySlug(slugOfHandle(b.handle)); const im = s ? pk(s, 400) : (b.image || ''); const mrp = s ? s.mrp * b.quantity : b.original_line_price / 100; return `
@@ -257,6 +258,17 @@ bodies = {tpl: (OUT / 'templates' / tpl).read_text(encoding='utf-8') for tpl in 
 for name, (title, content) in generic.items():
     (OUT / 'templates' / name).write_text(GENERIC.replace('__TITLE__', title).replace('__BODY__', content), encoding='utf-8')
 
+# product pages: the 8 lipstick shades, the tint, and a plain page for anything else the store adds later
+lipstick = (OUT / 'templates' / 'product.liquid').read_text(encoding='utf-8')
+tint = (OUT / 'templates' / 'product.tint.liquid').read_text(encoding='utf-8')
+SHADES = ['pink-whisper', 'nude-eclipse', 'bronze-flame', 'miss-mauve', 'dusky-petal', 'brown-theory', 'shocking-pink', 'chocolate-obsessed']
+plain = GENERIC.replace('__TITLE__', '{{ product.title }}').replace('__BODY__', '''{% if product.featured_image %}<img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.title }}" style="width:100%;border-radius:12px">{% endif %}
+<p><b>{{ product.price | money_without_trailing_zeros }}</b></p>{% form 'product', product %}{% if product.has_only_default_variant %}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">{% else %}<select name="id" aria-label="Option">{% for v in product.variants %}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}</option>{% endfor %}</select>{% endif %}
+<button class="pill solid" type="submit"{% unless product.available %} disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>{% endform %}{{ product.description }}''')
+(OUT / 'templates' / 'product.liquid').write_text(
+    "{%- assign mb_slug = product.title | handleize -%}\n{%- if product.handle == 'lip-n-cheek-tint' -%}\n" + tint +
+    "\n{%- elsif '" + '|'.join(SHADES) + "' contains mb_slug -%}\n" + lipstick + "\n{%- else -%}\n" + plain + "\n{%- endif -%}\n", encoding='utf-8')
+
 gen_page = (OUT / 'templates' / 'page.liquid').read_text(encoding='utf-8')
 disp = "{%- case page.handle -%}\n"
 for h, tpl in HANDLES.items():
@@ -321,6 +333,8 @@ LAYOUT = """<!doctype html>
 {{ 'mb-site.css' | asset_url | stylesheet_tag }}
 {{ 'mb-v2.css' | asset_url | stylesheet_tag }}
 <script>window.MB_SHOP = { a: {{ 'mb-site.js' | asset_url | split: 'mb-site.js' | first | json }}, p: { __PRODUCTS__ } };</script>
+{%- assign mb_t = all_products['lip-n-cheek-tint'] -%}
+{%- if mb_t.handle == 'lip-n-cheek-tint' -%}<script>window.MB_TINT = { u: {{ mb_t.url | json }}, t: {{ mb_t.title | json }}, pr: {{ mb_t.price | divided_by: 100.0 }}, mrp: {{ mb_t.compare_at_price | default: 0 | divided_by: 100.0 }}, av: {{ mb_t.available }}, im: [{%- for i in mb_t.images limit: 7 -%}{{ i | image_url: width: 1600 | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}], v: [{%- for v in mb_t.variants -%}{ id: {{ v.id }}, t: {{ v.title | json }}, av: {{ v.available }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}] };</script>{%- endif -%}
 <script>window.MB_MENUS = {
   footer: [{%- for l in linklists.footer.links -%}{ "t": {{ l.title | json }}, "u": {{ l.url | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],
   main: [{%- for l in linklists['main-menu'].links -%}{ "t": {{ l.title | json }}, "u": {{ l.url | json }} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}],

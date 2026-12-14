@@ -737,3 +737,48 @@ body::after { content:none !important; display:none !important; }
 /* sold-out shades can't be added */
 button:disabled { cursor:not-allowed; }
 .pg-add:disabled, .tb-c:disabled, [data-add]:disabled, #add:disabled, #stAdd:disabled { opacity:.45; pointer-events:none; }
+
+/* the store's own lip photos are framed closer than the others: zoom them less so all 8 match */
+:is([src*="lips/brown-theory"],[src*="lips/bronze-flame"],[src*="lips/dusky-petal"],[src*="lips/chocolate-obsessed"],[src*="lips--brown-theory"],[src*="lips--bronze-flame"],[src*="lips--dusky-petal"],[src*="lips--chocolate-obsessed"]):is(.ab2-si img) { transform:scale(1.16); object-position:50% 46%; }
+.ab2-sh:hover .ab2-si :is([src*="brown-theory"],[src*="bronze-flame"],[src*="dusky-petal"],[src*="chocolate-obsessed"]) { transform:scale(1.24); }
+.ol-im.reveal.in :is([src*="brown-theory"],[src*="bronze-flame"],[src*="dusky-petal"],[src*="chocolate-obsessed"]) { transform:scale(1.04) !important; }
+.gal figure.lipg img { transform:scale(1.12); transform-origin:50% 46%; }
+
+/* ===== Lip N Cheek Tint ===== */
+.tn { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(24px,4vw,72px); align-items:start; padding:clamp(16px,2vw,32px) var(--side) clamp(40px,5vw,80px); }
+.tn-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.tn-g figure { margin:0; border-radius:12px; overflow:hidden; aspect-ratio:1; background:var(--blush); }
+.tn-g figure:first-child { grid-column:1 / -1; }
+.tn-g img { width:100%; height:100%; object-fit:cover; display:block; }
+.tn-no, .tn-im { display:grid; place-items:center; }
+.tn-ph, .tn-no span { border:1px dashed currentColor; border-radius:30px; padding:10px 18px; color:var(--ox); }
+.tn-b { display:grid; gap:16px; justify-items:start; position:sticky; top:96px; }
+.tn-b h1 { margin:0; font-size:clamp(42px,5vw,76px); line-height:1; }
+.tn-in { margin:0; max-width:46ch; color:var(--mute); line-height:1.65; }
+.tn-o { display:grid; gap:10px; width:100%; }
+.tn-o button { display:grid; grid-template-columns:1fr auto; gap:2px 14px; text-align:left; padding:14px 18px; border:1px solid var(--line); border-radius:14px; background:#fff; color:var(--ox); font:400 15px var(--ui); cursor:pointer; }
+.tn-o button[aria-checked=true] { border-color:var(--ox); box-shadow:inset 0 0 0 1px var(--ox); background:var(--cream); }
+.tn-o b { font-weight:500; } .tn-o small { grid-column:1 / -1; color:var(--mute); font-size:13px; }
+.tn-p { font-weight:500; } .tn-p s, .tn-pr s { color:var(--mute); font-weight:300; margin-left:6px; }
+#tnV { display:grid; gap:10px; width:100%; } #tnV:empty { display:none; }
+.tn-s { display:grid; gap:6px; } .tn-s select { height:46px; border:1px solid var(--line); border-radius:30px; padding:0 16px; background:#fff; color:var(--ox); font:16px var(--ui); }
+#tnA { width:100%; }
+.tn-u, .tn-h { padding:clamp(40px,5vw,80px) var(--side); }
+.tn-u { background:var(--sand); }
+.tn-u h2, .tn-h h2 { margin:0 0 clamp(20px,2.6vw,40px); font-size:clamp(34px,4vw,62px); line-height:1.04; }
+.tn-u ul, .tn-h ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.6vw,40px); }
+.tn-u li, .tn-h li { display:grid; gap:6px; align-content:start; padding-top:16px; border-top:1px solid var(--line); color:var(--mute); line-height:1.55; }
+.tn-u b, .tn-h b { font:500 clamp(21px,1.8vw,27px)/1.15 var(--disp); color:var(--ox); }
+.tn-band { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); background:var(--blush); }
+.tn-im { min-height:clamp(260px,34vw,520px); background:#f7e7e7; overflow:hidden; position:relative; }
+.tn-im img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.tn-tx { display:grid; gap:14px; align-content:center; justify-items:start; padding:clamp(32px,5vw,84px) var(--side) clamp(32px,5vw,84px) clamp(24px,4.4vw,72px); }
+.tn-tx h2 { margin:0; font-size:clamp(38px,4.6vw,72px); line-height:1; } .tn-tx p { margin:0; max-width:44ch; line-height:1.6; }
+.tn-pr b { font:500 30px/1 var(--disp); color:var(--ox); } .tn-pr span { margin-left:10px; font-size:13px; border:1px solid var(--line); border-radius:20px; padding:4px 10px; }
+@media (max-width:1180px) { .nav .tnl, .sh .tnl { display:none; } }
+@media (max-width:900px) {
+  .tn, .tn-band { grid-template-columns:minmax(0,1fr); } .tn-b { position:static; }
+  .tn-u ul { grid-template-columns:repeat(2,minmax(0,1fr)); } .tn-h ol { grid-template-columns:1fr; }
+  .tn-tx { padding:32px var(--side) 44px; }
+}
+@media (max-width:480px) { .tn-u ul { grid-template-columns:1fr; } }

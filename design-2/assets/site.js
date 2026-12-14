@@ -105,10 +105,34 @@ const card = (s, i = 0) => `
   <button class="pg-add ui" data-add="${s.i}" aria-label="Add ${s.n} to bag"${s.av === false ? ' disabled' : ''}>${s.av === false ? 'Sold out' : 'Add to bag'}</button>
 </article>`;
 
+/* ---- Lip N Cheek Tint: shown only when the store has the product (window.MB_TINT from the Shopify layout).
+   On the local preview a sample stands in so the page can be reviewed. ---- */
+const TINT = window.MB_TINT || (/^(localhost|127\.)/.test(location.hostname) ? { u: '/design-2/tint', t: 'Lip N Cheek Tint', mrp: 599, pr: 539, av: true, im: [], v: [{ id: 0, t: 'Default Title', av: true }], sample: true } : null);
+const TINT_DEAL = { 2: 829, 3: 1199 };   // bundle prices: the matching automatic discounts live in Shopify
+const TINT_USP = [
+  ['Everyday makeup', 'Made for the days you want a little colour and no fuss.'],
+  ['Lightweight, non-sticky, hydrating', 'A comfortable formula you can forget you’re wearing.'],
+  ['Long-lasting colour', 'One application that keeps going.'],
+  ['No brush, no blender', 'Simply tap and blend with your fingers.'],
+  ['Natural blush on cheeks', 'A soft flush that looks like your own.'],
+  ['Hydrated, pink-tinted lips', 'Leaves lips looking hydrated with a natural pink tint.'],
+];
+const tintSrc = (u, w) => u.replace(/width=\d+/, 'width=' + w);
+const tintPic = w => TINT.im[0] ? `<img src="${tintSrc(TINT.im[0], w)}" alt="${TINT.t}" loading="lazy">` : '<span class="tn-ph ui">Tint photo needed</span>';
+const tintBand = () => !TINT ? '' : `<section class="tn-band rv in" aria-label="${TINT.t}">
+  <a class="tn-im" href="${TINT.u}">${tintPic(900)}</a>
+  <div class="tn-tx"><span class="ui eyebrow">New · Launch offer</span><h2 class="disp">Lip N Cheek <em>Tint</em></h2>
+    <p>One tint for lips and cheeks. Lightweight, non-sticky and hydrating. Just tap and blend with your fingers.</p>
+    <p class="tn-pr"><b>${fmt(TINT.pr)}</b>${TINT.mrp > TINT.pr ? `<s>${fmt(TINT.mrp)}</s><span>${Math.round((1 - TINT.pr / TINT.mrp) * 100)}% off</span>` : ''}</p>
+    <p class="tn-mini ui">2 tints ${fmt(TINT_DEAL[2])} · 3 tints ${fmt(TINT_DEAL[3])}</p>
+    <div class="act"><a class="pill solid" href="${TINT.u}">Shop the tint</a></div></div></section>`;
+const addTint = lines => window.MB_SHOP ? addLines(lines) : note('Preview only', 'The tint isn’t in the store yet', LOGO);
+
 /* ---- header (hero overlay on Home, sticky bar elsewhere) ---- */
 const navL = `<button class="menu ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button>
   <a href="/design-2/shop"${cur('/design-2/shop')}>Shop</a>
-  <a href="/design-2/trio"${cur('/design-2/trio')}>The Trio</a>`;
+  <a href="/design-2/trio"${cur('/design-2/trio')}>The Trio</a>${TINT ? `
+  <a class="tnl" href="${TINT.u}">Lip N Cheek Tint</a>` : ''}`;
 const navR = `<a href="/design-2/about"${cur('/design-2/about')}>About</a>
   <div class="dd"><button type="button" aria-haspopup="true">Help</button><div class="dd-m ui"><a href="/design-2/contact">Contact us</a><a href="/design-2/help#track">Track order</a><a href="/design-2/help#returns">Returns</a><a href="/design-2/help">Help centre</a></div></div>
   <a class="fys" href="/design-2/find-your-shade"${cur('/design-2/find-your-shade')}>Find your shade</a>
@@ -127,6 +151,7 @@ ${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Ope
     <div class="dr-top"><img src="${LOGO}" alt="Monèshrey"><button class="ui" data-close>Close</button></div>
     <nav class="dr-nav">
       <a href="/design-2/shop">Shop all <span>8 shades</span></a>
+      ${TINT ? `<a href="${TINT.u}">Lip N Cheek Tint <span>New</span></a>` : ''}
       <a href="/design-2/find-your-shade">Find your shade <span>Quiz</span></a>
       <a href="/design-2/trio">The Trio <span>3 for ₹999</span></a>
       <a href="/design-2/about">Our story</a>
@@ -286,5 +311,6 @@ const reviewsHTML = () => REV.map(r => { const s = byName(r.s); return `<figure 
 const faqHTML = (list = FAQ, openFirst = true) => list.map((q, i) => `<details${i || !openFirst ? '' : ' open'}><summary>${q[0]}<span>+</span></summary><p>${q[1]}</p></details>`).join('');
 const pic = (el, n, sizes, ws) => { const o = img(n, ws); el.sizes = sizes; el.srcset = o.srcset; el.src = o.src; };
 
-window.MB = { CFG, S, FAM, REV, FAQ, $, fmt, lip, pk, img, pic, wa, url, bySlug, byName, eta, card, note, addItem, addShade, addTrio, openBag: () => bagD.open(), reviewsHTML, faqHTML, reveal };
+document.querySelectorAll('[data-tint]').forEach(e => { if (TINT) e.outerHTML = tintBand(); else e.remove(); });
+window.MB = { tintSrc, TINT, TINT_DEAL, TINT_USP, addTint, CFG, S, FAM, REV, FAQ, $, fmt, lip, pk, img, pic, wa, url, bySlug, byName, eta, card, note, addItem, addShade, addTrio, openBag: () => bagD.open(), reviewsHTML, faqHTML, reveal };
 })();

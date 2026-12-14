@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lip N Cheek Tint – Monèshrey</title>
+<meta name="description" content="Lip N Cheek Tint by Monèshrey: lightweight, non-sticky, hydrating colour for lips and cheeks. Tap and blend with your fingers.">
+<meta name="theme-color" content="#FFFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1215'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23F3DCDC'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/design-2/assets/site.css">
+<link rel="stylesheet" href="/design-2/assets/v2.css">
+</head>
+<body data-page="tint" class="has-stick">
+<div class="page">
+  <a class="ann ui" href="/design-2/trio"><b>Winter offer</b> — any 3 shades for ₹999 <u>Build your trio →</u></a>
+  <header class="sh ui" data-nav></header>
+
+  <main>
+    <section class="tn">
+      <div class="tn-g" id="tnG"></div>
+      <div class="tn-b">
+        <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/shop">Shop</a><span>/</span><span>Lip N Cheek Tint</span></nav>
+        <span class="ui eyebrow">New · Launch offer</span>
+        <h1 class="disp">Lip N Cheek <em>Tint</em></h1>
+        <p class="tn-in">One tint for lips and cheeks. It gives cheeks a natural blush effect and leaves lips looking hydrated with a natural pink tint.</p>
+        <div class="tn-o" id="tnO" role="radiogroup" aria-label="Choose how many"></div>
+        <div id="tnV"></div>
+        <button class="pill solid" id="tnA" type="button"></button>
+        <p class="deliv ui">Free shipping · Delivered in 3–7 business days</p>
+      </div>
+    </section>
+
+    <section class="tn-u">
+      <h2 class="disp">Colour you can <em>tap on</em></h2>
+      <ul id="tnU"></ul>
+    </section>
+
+    <section class="tn-h">
+      <h2 class="disp">How to <em>use it</em></h2>
+      <ol><li><b>Dot</b><span>Dot a little on your cheeks or lips.</span></li><li><b>Tap</b><span>Tap with your fingertips. No brush or blender needed.</span></li><li><b>Blend</b><span>Blend until it looks natural. Add more for a deeper colour.</span></li></ol>
+    </section>
+  </main>
+
+  <div id="site-foot"></div>
+</div>
+<script src="/design-2/assets/site.js"></script>
+<script>
+(() => {
+const { tintSrc, TINT: T, TINT_DEAL, TINT_USP, addTint, $, fmt } = window.MB; if (!T) return;
+let n = 1; const pick = [0, 0, 0], multi = T.v.length > 1;
+const total = k => k === 1 ? T.pr : TINT_DEAL[k];
+$('tnG').innerHTML = T.im.length ? T.im.map((u, i) => `<figure><img src="${tintSrc(u, 1000)}" srcset="${tintSrc(u, 600)} 600w, ${tintSrc(u, 1000)} 1000w, ${u} 1600w" sizes="(max-width:900px) 100vw, 50vw" alt="${T.t}"${i ? ' loading="lazy"' : ''}></figure>`).join('') : '<figure class="tn-no"><span class="ui">Tint photo needed</span></figure>';
+$('tnU').innerHTML = TINT_USP.map(u => `<li><b>${u[0]}</b><span>${u[1]}</span></li>`).join('');
+const first = T.v.findIndex(v => v.av); pick.fill(Math.max(0, first));
+const draw = () => {
+  $('tnO').innerHTML = [1, 2, 3].map(k => { const was = T.mrp * k, now = total(k); return `<button type="button" role="radio" aria-checked="${k === n}" data-n="${k}"><b>${k} tint${k > 1 ? 's' : ''}</b><span class="tn-p">${fmt(now)} ${was > now ? `<s>${fmt(was)}</s>` : ''}</span><small>${k === 1 ? `${Math.round((1 - T.pr / T.mrp) * 100)}% off launch offer` : `You save ${fmt(was - now)}`}</small></button>`; }).join('');
+  $('tnV').innerHTML = multi ? [...Array(n)].map((_, i) => `<label class="tn-s"><span class="ui">${n > 1 ? `Tint ${i + 1}` : 'Shade'}</span><select data-i="${i}">${T.v.map((v, j) => `<option value="${j}"${j === pick[i] ? ' selected' : ''}${v.av ? '' : ' disabled'}>${v.t}${v.av ? '' : ' (sold out)'}</option>`).join('')}</select></label>`).join('') : '';
+  $('tnA').disabled = !T.av; $('tnA').textContent = T.av ? `Add to bag — ${fmt(total(n))}` : 'Sold out';
+};
+$('tnO').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { n = +b.dataset.n; draw(); } });
+$('tnV').addEventListener('change', e => { pick[+e.target.dataset.i] = +e.target.value; });
+$('tnA').addEventListener('click', () => { const q = {}; for (let i = 0; i < n; i++) { const id = T.v[pick[i]].id; q[id] = (q[id] || 0) + 1; } addTint(Object.entries(q).map(([id, quantity]) => ({ id: +id, quantity }))); });
+draw();
+})();
+</script>
+</body>
+</html>
