@@ -79,7 +79,7 @@ const ic = {
 };
 $('lede').textContent = `Questions about a shade, an order or a delivery? We usually reply ${CFG.RESPONSE}.`;
 const ways = [
-  [ic.wa, 'WhatsApp', CFG.WA_NUMBER ? 'Shade advice and order help' : 'Number to be added', CFG.WA_NUMBER ? wa('Hi Monèshrey!') : null],
+  [ic.wa, 'WhatsApp', CFG.WA_NUMBER ? 'Order help' : 'Number to be added', CFG.WA_NUMBER ? wa('Hi Monèshrey!') : null],
   [ic.mail, CFG.EMAIL, `Replies ${CFG.RESPONSE}`, 'mailto:' + CFG.EMAIL],
   CFG.PHONE && [ic.phone, CFG.PHONE, 'Customer care', 'tel:' + CFG.PHONE.replace(/\s/g, '')],
   [ic.ig, '@moneshreyy', 'DMs open — tag us in your looks', CFG.INSTAGRAM],

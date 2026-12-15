@@ -120,7 +120,7 @@ foot.outerHTML = `
         <button class="pill solid" type="submit">Sign up</button>
       </form>
       <div class="ok" id="ok" role="status"></div>
-      <p class="wa-join">Prefer WhatsApp? <a id="waJoin" href="/pages/contact-us">Get new drops and offers on WhatsApp →</a></p>
+
     </div>
   </div>
   <div class="cols">

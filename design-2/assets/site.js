@@ -145,7 +145,7 @@ document.querySelectorAll('[data-nav]').forEach(el => {
 const isHome = document.body.dataset.page === 'home';
 const chrome = `
 ${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button><img src="${LOGO}" alt="Monèshrey" width="94" height="20"><a href="/design-2/shop">Shop</a><a href="/design-2/find-your-shade">Find your shade</a><a href="/design-2/trio">The Trio</a><a class="bag" href="#" data-bag aria-controls="bagD">Bag <span class="bc">0</span></a></div>` : ''}
-<a class="wa ui" id="waF" href="#" target="_blank" rel="noopener" aria-label="Ask us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Confused about your shade? Ask us</span></a>
+<a class="wa ui" id="waF" href="#" target="_blank" rel="noopener" aria-label="Ask us"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 6.5h10v-1.5H7Zm0 3.5h7v-1.5H7Z"/></svg><span>Confused about your shade? Ask us</span></a>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
   <div class="dr-in">
     <div class="dr-top"><img src="${LOGO}" alt="Monèshrey"><button class="ui" data-close>Close</button></div>
@@ -192,7 +192,7 @@ if (foot) foot.outerHTML = `
         <button class="pill solid" type="submit">Subscribe</button>
       </form>
       <div class="ok" id="ok" role="status"></div>
-      <p class="wa-join">Prefer WhatsApp? <a id="waJoin" href="/design-2/contact">Get new drops and offers on WhatsApp →</a></p>
+      
     </div>
   </div>
   <div class="cols">
@@ -294,9 +294,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-add]
 
 /* ---- WhatsApp button: appears once you scroll ---- */
 const waF = $('waF');
-waF.href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
-if ($('waJoin')) $('waJoin').href = wa('Hi Monèshrey! Please add me to your WhatsApp list for new drops and offers.');
-if (!CFG.WA_NUMBER) waF.removeAttribute('target');
+waF.href = '/design-2/contact';
+
+waF.removeAttribute('target');
 const heroEl = $('hero');
 if (heroEl) new IntersectionObserver(([en]) => waF.classList.toggle('on', !en.isIntersecting)).observe(heroEl);
 else { const t = () => waF.classList.toggle('on', scrollY > 320); addEventListener('scroll', t, { passive: true }); t(); }

@@ -19,7 +19,7 @@ $('trust').innerHTML = `<ul class="trust-t" aria-label="Why Monèshrey">${li(fal
 
 /* shade grid: HD pack shots on white; hover shows the open lipstick */
 $('pgrid').innerHTML = S.map(card).join('');
-$('waTry').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
+
 
 /* manifesto + trio + season images */
 pic($('maniImg'), 'lip-drip', '(max-width:900px) 100vw, 46vw', [800, 1400, 2000]);
@@ -54,7 +54,7 @@ drawRev(); rt = setInterval(() => goRev(1), 7000); }
 /* faq */
 $('faq').innerHTML = faqHTML();
 pic($('faqImg'), 'noughts-crosses', '(max-width:900px) 100vw, 40vw', [800, 1600, 2400]);
-$('waFaq').href = wa('Hi Monèshrey! Can you help me pick a shade for my skin tone?');
+
 
 /* drag-to-scroll + progress bar */
 const dragify = (el, bar) => {

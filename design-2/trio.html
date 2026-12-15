@@ -74,7 +74,6 @@ const { S, $, lip, url, wa, note, pk, addTrio, bySlug, reveal } = window.MB;
 let trio = [];
 const pre = bySlug(new URLSearchParams(location.search).get('with') || '');
 if (pre && pre.av !== false) trio.push(pre.i);
-$('waT').href = wa('Hi Monèshrey! Can you help me pick a trio for my skin tone?');
 
 const PRESETS = [
   { n: 'The Everyday', d: 'Soft, wearable, office to brunch', s: ['nude-eclipse', 'miss-mauve', 'pink-whisper'] },
