@@ -111,13 +111,13 @@ $('reelRail').innerHTML = R.map((r, i) => { const s = r.s ? byName(r.s) : null, 
       <video muted loop playsinline preload="none" data-src="${vsrc(r)}"></video>
       <span class="off">${Math.round((1 - s0.price / s0.mrp) * 100)}% OFF</span>${r.by ? `<span class="igby">@${r.by}</span>` : ''}
     </div>
-    ${s ? `<a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>`
-        : `<a class="rp" href="${url.shop}"><img src="${pk(S[0], 400)}" alt="" loading="lazy"><span><b>All 8 shades</b><span class="pr"><ins>From Rs. ${S[0].price}.00</ins></span></span></a>`}
+    ${s ? `<a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="${s.n} liquid matte lipstick" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>`
+        : `<a class="rp" href="${url.shop}"><img src="${pk(S[0], 400)}" alt="Monèshrey liquid matte lipsticks, all 8 shades" loading="lazy"><span><b>All 8 shades</b><span class="pr"><ins>From Rs. ${S[0].price}.00</ins></span></span></a>`}
   </article>`; }).join('') + IG.map(r => { const s = r.s ? byName(r.s) : null; return `
   <article class="reel ig">
     <div class="rv"><div class="igw"><iframe src="https://www.instagram.com/reel/${r.id}/embed" title="Instagram reel by @${r.by}" loading="lazy" scrolling="no" allowtransparency="true" allow="autoplay; encrypted-media; picture-in-picture"></iframe></div><span class="igby">@${r.by}</span></div>
-    ${s ? `<a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>`
-        : `<a class="rp" href="${url.shop}"><img src="${pk(S[0], 400)}" alt="" loading="lazy"><span><b>All 8 shades</b><span class="pr"><ins>From Rs. ${S[0].price}.00</ins></span></span></a>`}
+    ${s ? `<a class="rp" href="${url.shade(s)}"><img src="${pk(s, 400)}" alt="${s.n} liquid matte lipstick" loading="lazy"><span><b>${s.n}</b><span class="pr"><ins>Rs. ${s.price}.00</ins> <del>Rs. ${s.mrp}.00</del></span></span></a>`
+        : `<a class="rp" href="${url.shop}"><img src="${pk(S[0], 400)}" alt="Monèshrey liquid matte lipsticks, all 8 shades" loading="lazy"><span><b>All 8 shades</b><span class="pr"><ins>From Rs. ${S[0].price}.00</ins></span></span></a>`}
   </article>`; }).join('');
 /* Instagram embeds are drawn at Instagram's own width and scaled to fit the card */
 const igFit = () => document.querySelectorAll('.reel.ig .igw').forEach(w => { w.style.setProperty('--k', w.offsetWidth / 183.4); });

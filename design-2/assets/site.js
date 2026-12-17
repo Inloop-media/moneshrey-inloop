@@ -22,35 +22,35 @@ const CFG = {
    c = swatch colour sampled from the on-lip photo (lower lip, images-hd/lips). fam = shade families for the Shop filters. ---- */
 const LOVE = ['Rich, highly pigmented colour in a single swipe', 'Lightweight, comfortable matte finish', 'Suitable for everyday makeup', 'Long-lasting and transfer-resistant wear', 'Smooth application that doesn’t feel cakey'];
 const S = [
-  { n: 'Nude Eclipse', slug: 'nude-eclipse', c: '#B17473', t: 'Balanced warm nude', fam: ['nudes'],
+  { n: 'Nude Eclipse', slug: 'nude-eclipse', c: '#7A504F', t: 'Balanced warm nude', fam: ['nudes'],
     d: ['A beautifully balanced nude that redefines effortless elegance. Designed to enhance your natural beauty, this timeless shade delivers the perfect blend of warmth and sophistication — for the office, brunch with friends, or an evening out.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A universally flattering nude perfect for every occasion', end: 'The perfect nude for every mood and moment.' },
-  { n: 'Pink Whisper', slug: 'pink-whisper', c: '#A45D5C', t: 'Soft rosy pink', fam: ['pinks'],
+  { n: 'Pink Whisper', slug: 'pink-whisper', c: '#BE4A41', t: 'Soft rosy pink', fam: ['pinks'],
     d: ['A delicate pink that captures the essence of effortless femininity. Fresh, charming and undeniably elegant, it adds a subtle flush of colour for a naturally radiant look — perfect for everyday wear and brunch dates.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A soft, feminine pink perfect for everyday elegance', end: 'True beauty lies in the little details.' },
-  { n: 'Bronze Flame', slug: 'bronze-flame', c: '#8C4E4E', t: 'Warm fiery bronze', fam: ['browns', 'bolds'],
+  { n: 'Bronze Flame', slug: 'bronze-flame', c: '#874542', t: 'Warm fiery bronze', fam: ['browns', 'bolds'],
     d: ['A captivating bronze-toned shade with warm, fiery undertones that exude confidence and sophistication. Bold yet effortlessly wearable — made for festive celebrations, evening events, or whenever you’re ready to command attention.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A warm bronze shade perfect for elevating any look', end: 'A bold expression of elegance that leaves a lasting impression.' },
-  { n: 'Brown Theory', slug: 'brown-theory', c: '#955352', t: 'Rich earthy brown', fam: ['browns'],
+  { n: 'Brown Theory', slug: 'brown-theory', c: '#AC3E2A', t: 'Rich earthy brown', fam: ['browns'],
     d: ['A rich, sophisticated brown that proves timeless elegance never goes out of style. Bold yet effortlessly wearable, it brings warmth and depth to your look — from power meetings to evening outings — with flattering, earthy undertones.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A versatile brown that transitions seamlessly from day to night', end: 'Because confidence is always in style.' },
-  { n: 'Miss Mauve', slug: 'miss-mauve', c: '#916369', t: 'Dusty mauve nude', fam: ['nudes'],
+  { n: 'Miss Mauve', slug: 'miss-mauve', c: '#8C4A50', t: 'Dusty mauve nude', fam: ['nudes'],
     d: ['A sophisticated dusty mauve that strikes the perfect balance between elegance and everyday wear. This universally flattering shade adds a soft touch of glamour — ideal for everything from office meetings to evening plans.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'Perfect for everyday elegance and special occasions', end: 'Timeless beauty never goes out of style.' },
-  { n: 'Dusky Petal', slug: 'dusky-petal', c: '#A65F60', t: 'Rosy petal red', fam: ['pinks', 'bolds'],
+  { n: 'Dusky Petal', slug: 'dusky-petal', c: '#9D5D5D', t: 'Rosy petal red', fam: ['pinks', 'bolds'],
     d: ['Inspired by the soft beauty of blooming petals at dusk. Elegant and effortlessly chic, this shade strikes the perfect balance between subtle and striking — an ideal choice for everyday wear as well as special occasions.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A soft rosy shade that complements a variety of skin tones', end: 'A graceful shade that blooms beautifully from day to night.' },
-  { n: 'Chocolate Obsessed', slug: 'chocolate-obsessed', c: '#773637', t: 'Deep chocolate brown', fam: ['browns', 'bolds'],
+  { n: 'Chocolate Obsessed', slug: 'chocolate-obsessed', c: '#743433', t: 'Deep chocolate brown', fam: ['browns', 'bolds'],
     d: ['A decadent chocolate brown crafted for those who love rich, indulgent hues. Deep, luxurious and irresistibly chic, this statement colour adds warmth and sophistication to every look.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A luxurious chocolate brown that makes a bold yet sophisticated statement', end: 'Some cravings are simply too beautiful to resist.' },
-  { n: 'Shocking Pink', slug: 'shocking-pink', c: '#984C61', t: 'Vibrant statement pink', fam: ['pinks', 'bolds'],
+  { n: 'Shocking Pink', slug: 'shocking-pink', c: '#AD4F62', t: 'Vibrant statement pink', fam: ['pinks', 'bolds'],
     d: ['A vibrant, electrifying pink made to turn heads. Bold, playful and unapologetically confident — for girls’ nights out, festive celebrations, or any day you want your lips to do the talking.',
         'Its lightweight liquid formula glides on effortlessly, delivering intense colour payoff with a comfortable matte finish that stays put for hours without feeling heavy or drying.'],
     x: 'A bold, vibrant pink that instantly brightens any look', end: 'Confidence looks best when worn boldly.' },
@@ -174,7 +174,7 @@ ${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Ope
     </div>
   </div>
 </div>
-<div class="toast" id="toast" role="status"><img id="tImg" alt=""><div><b id="tT"></b><small id="tS"></small></div></div>`;
+<div class="toast" id="toast" role="status"><img id="tImg" alt="Added to your bag"><div><b id="tT"></b><small id="tS"></small></div></div>`;
 document.body.insertAdjacentHTML('beforeend', chrome);
 
 /* ---- footer ---- */
@@ -231,7 +231,7 @@ if (!popSeen && CFG.POPUP_DELAY) {
   document.body.insertAdjacentHTML('beforeend', `
 <div class="drawer pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popH" inert>
   <div class="pop-in">
-    <div class="pop-img"><img src="/images-hd/campaign/trio-800.webp" alt=""></div>
+    <div class="pop-img"><img src="/images-hd/campaign/trio-800.webp" alt="Three Monèshrey liquid lipsticks for ₹999"></div>
     <div class="pop-tx">
       <button class="pop-x" data-close aria-label="Close">×</button>
       <span class="ui eyebrow">Join the list</span>
@@ -277,7 +277,7 @@ const drawBag = () => {
   const ship = $('shipT').parentElement; ship.hidden = !CFG.FREE_SHIP || !n;
   if (CFG.FREE_SHIP) { $('shipT').textContent = tot >= CFG.FREE_SHIP ? 'You’ve unlocked free shipping' : `You’re ${fmt(CFG.FREE_SHIP - tot)} away from free shipping`; $('shipBar').style.width = Math.min(100, tot / CFG.FREE_SHIP * 100) + '%'; }
   $('bagItems').innerHTML = n ? bag.map(b => `
-  <div class="it"><img src="${b.img}" alt=""><div><b>${b.n}</b><small>${b.sub}</small>
+  <div class="it"><img src="${b.img}" alt="${b.n}"><div><b>${b.n}</b><small>${b.sub}</small>
     <div class="qty"><button data-k="${b.k}" data-d="-1" aria-label="Decrease quantity">−</button><span>${b.qty}</span><button data-k="${b.k}" data-d="1" aria-label="Increase quantity">+</button></div></div>
     <div class="pr">${fmt(b.price * b.qty)}<s>${fmt(b.mrp * b.qty)}</s><button class="rm" data-k="${b.k}">Remove</button></div></div>`).join('')
     : `<div class="empty"><span class="disp">Your bag is <em>empty</em></span><span>Eight shades, made for Indian skin.</span><a class="pill" href="/design-2/shop">Shop all shades</a></div>`;
@@ -294,9 +294,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-add]
 
 /* ---- WhatsApp button: appears once you scroll ---- */
 const waF = $('waF');
-waF.href = '/design-2/contact';
-
-waF.removeAttribute('target');
+const waMsg = () => { const s = window.MB_SLUG && S.find(x => x.slug === window.MB_SLUG); return s ? `Hi Monèshrey! I have a question about ${s.n}.` : `Hi Monèshrey! I'm confused about my shade, can you help?`; };
+waF.href = wa(waMsg());
+if (!CFG.WA_NUMBER) waF.removeAttribute('target');
 const heroEl = $('hero');
 if (heroEl) new IntersectionObserver(([en]) => waF.classList.toggle('on', !en.isIntersecting)).observe(heroEl);
 else { const t = () => waF.classList.toggle('on', scrollY > 320); addEventListener('scroll', t, { passive: true }); t(); }

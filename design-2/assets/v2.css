@@ -778,3 +778,15 @@ button:disabled { cursor:not-allowed; }
   .tn-tx { padding:32px var(--side) 44px; }
 }
 @media (max-width:480px) { .tn-u ul { grid-template-columns:1fr; } }
+
+/* ---- popup app side tab ("Buy any 3 for 999"): hidden, it covered the hero heading ---- */
+#ecomsend-widget .ecomsend__Popover__Widget { display:none !important; }
+
+/* ---- one side gutter for every section, every screen ----
+   Phones 20px → laptops up to 110px; on very wide screens (1700px+) the
+   content stays 1480px wide and centred, so every section lines up. */
+:root { --side: max(clamp(20px, 6vw, 110px), calc((100vw - 1480px) / 2)); }
+.pgrid, .df-top, .df-list, .onlip2 { max-width:none; }
+.wordmark { padding-left:var(--side); padding-right:var(--side); }
+.foot { padding-left:var(--side); padding-right:var(--side); }
+@media (max-width:360px) { :root { --side:16px; } }
