@@ -146,7 +146,7 @@ const loadV = () => { const r = R[vi], s = byName(r.s);
   $('vBars').innerHTML = R.map((_, j) => `<i class="${j < vi ? 'done' : ''}"><b></b></i>`).join('');
   vv.src = fsrc(r); vv.poster = psrc(r); vv.muted = muted; vv.play().catch(() => {});
   $('vBy').textContent = r.by ? '@' + r.by : ''; $('vImg').src = pk(s, 400);
-  $('vName').textContent = r.s ? s.n : 'All 8 shades'; $('vTone').textContent = r.s ? s.t + ' · ₹520' : 'Find your shade · from ₹520';
+  $('vName').textContent = r.s ? s.n : 'All 8 shades'; $('vTone').textContent = r.s ? '₹520 · ' + s.t : 'From ₹520 · Find your shade';
 };
 const go = d => { const n = vi + d; if (n < 0) return; if (n >= R.length) { closeV(); return; } vi = n; loadV(); };
 vv.addEventListener('timeupdate', () => { const b = $('vBars').children[vi]?.firstChild; if (b && vv.duration) b.style.width = (vv.currentTime / vv.duration * 100) + '%'; });

@@ -790,3 +790,10 @@ button:disabled { cursor:not-allowed; }
 .wordmark { padding-left:var(--side); padding-right:var(--side); }
 .foot { padding-left:var(--side); padding-right:var(--side); }
 @media (max-width:360px) { :root { --side:16px; } }
+
+/* ---- reel viewer: compact shade card ---- */
+.vw .card { padding:8px 8px 8px 10px; gap:10px; border-radius:12px; }
+.vw .card img { width:44px; height:44px; flex:none; }
+.vw .card b { font-size:16px; line-height:1.15; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.vw .card small { display:block; font-size:11.5px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vw .card .pill { flex:none; height:36px; padding:0 14px; font-size:10.5px; letter-spacing:.08em; white-space:nowrap; }
