@@ -851,3 +851,4 @@ button.upsell-b[hidden] { display:none; } button.upsell-b { width:100%; border:0
 @media (max-width:350px) { .stg-sh b { font-size:15px; } }
 @media (min-width:901px) { .stg { grid-template-rows:1fr auto auto auto; } .stg-top { display:contents; } .stg-top .eyebrow { grid-column:1; grid-row:2; position:relative; z-index:3; justify-self:start; margin-bottom:12px; }
   .stg h2 { grid-column:1; grid-row:3; position:relative; z-index:3; justify-self:start; margin-bottom:clamp(20px,2vw,32px); } .stg h2 em { display:block; } .stg-l { grid-column:1; grid-row:4; } .stg-r { grid-column:2; grid-row:1 / 5; } }
+@media (min-width:1000px) and (max-height:700px) { .stg { min-height:650px; } .stg-s a { width:clamp(300px,min(36vw,420px),600px); } }
