@@ -23,14 +23,14 @@
       <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/">Home</a><span>/</span><span id="crumbNow">Shop</span></nav>
       <h1 class="disp" id="title">All <em>shades</em></h1>
       <p id="lede">Eight soft-matte liquid lipsticks, built around Indian undertones. Up to 16-hour wear, waterproof and comfortable all day.</p>
+      <div data-shoptabs></div>
       <p class="pv-note">Lip photos are digital colour previews. The shade may look different on your lips.</p>
     </section>
 
+    <div id="lipstick">
     <nav class="lb-idx" aria-label="Jump to a shade"><div class="lb-idx-in" id="idx"></div></nav>
     <section class="lb" aria-label="The lookbook" id="lb"></section>
     <p class="lb-note ui">Every shade ₹520 <s>₹650</s> · or any 3 for ₹999</p>
-
-    <div data-tint></div>
 
     <section class="cta-band cta-fan">
       <div>
@@ -45,6 +45,10 @@
         <img src="/images-hd/products/shocking-pink-800.webp" alt="" loading="lazy">
       </a>
     </section>
+    </div>
+
+    <!-- every product after the lipstick gets its own shelf (RANGE in site.js) -->
+    <div data-shelves></div>
   </main>
 
   <div id="site-foot"></div>
@@ -53,7 +57,8 @@
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { S, $, lip, pk, url, fmt, reveal } = window.MB;
+const { S, $, lip, pk, url, fmt, reveal, MULTI } = window.MB;
+if (MULTI) { $('title').innerHTML = 'Shop <em>all</em>'; $('lede').textContent = 'Soft-matte liquid lipsticks and a tint for lips and cheeks. Pick a product to start.'; }
 const nm = s => { const w = s.n.split(' '); return `${w.slice(0, -1).join(' ')} <em>${w.at(-1)}</em>`; };
 $('idx').innerHTML = S.map((s, i) => `<a href="#${s.slug}"><i style="background:${s.c}"></i>${s.n}</a>`).join('');
 $('lb').innerHTML = S.map((s, i) => `

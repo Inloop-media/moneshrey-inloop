@@ -19,51 +19,136 @@
   <header class="sh ui" data-nav></header>
 
   <main>
-    <section class="tn">
-      <div class="tn-g" id="tnG"></div>
-      <div class="tn-b">
+    <section class="pdp pdp-t">
+      <div class="pdp-g">
+        <div class="gal" id="gal" aria-label="Product photos"></div>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+      </div>
+
+      <aside class="buy" id="buy">
         <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/shop">Shop</a><span>/</span><span>Lip N Cheek Tint</span></nav>
-        <span class="ui eyebrow">New · Launch offer</span>
-        <h1 class="disp">Lip N Cheek <em>Tint</em></h1>
-        <p class="tn-in">One tint for lips and cheeks. It gives cheeks a natural blush effect and leaves lips looking hydrated with a natural pink tint.</p>
-        <div class="tn-o" id="tnO" role="radiogroup" aria-label="Choose how many"></div>
-        <div id="tnV"></div>
-        <button class="pill solid" id="tnA" type="button"></button>
-        <p class="deliv ui">Free shipping · Delivered in 3–7 business days</p>
+        <div>
+          <h1 class="disp" id="name"></h1>
+          <p class="tone ui" id="tone"></p>
+        </div>
+        <div class="price"><b id="pr"></b><s id="mrp"></s><span class="off" id="off"></span><small>Taxes included</small></div>
+        <p class="intro" id="intro"></p>
+        <div>
+          <div class="sw-h ui"><b>Shade</b><span id="swName"></span></div>
+          <div class="sw" id="sw" role="radiogroup" aria-label="Shade" style="margin-top:12px"></div>
+        </div>
+        <div class="tmix" id="mix"></div>
+        <div class="addrow">
+          <div class="qty"><button type="button" id="qm" aria-label="Decrease quantity">−</button><span id="qn">1</span><button type="button" id="qp" aria-label="Increase quantity">+</button></div>
+          <button class="pill solid" id="add" type="button"></button>
+        </div>
+        <button class="upsell-b" id="ups" type="button"></button>
+        <p class="deliv ui" id="deliv"></p>
+      </aside>
+    </section>
+    <section class="pdp-x" aria-label="Delivery and help">
+      <ul class="assure-l" id="assure"></ul>
+      <div class="help-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 10h8 M8 13h5"/></svg><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-2/contact">Ask us <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <section class="onlip2 ol-t" id="onlip">
+      <figure class="ol-im reveal"><img id="olImg" alt="" loading="lazy"></figure>
+      <div class="ol-tx rv">
+        <span class="ui eyebrow">Up close</span>
+        <h2 class="disp" id="olH"></h2>
+        <p id="olP"></p>
+        <div class="ol-cmp">
+          <span class="ui">Compare the shades</span>
+          <div class="ol-row" id="olRow"></div>
+        </div>
       </div>
     </section>
 
-    <section class="tn-u">
-      <h2 class="disp">Colour you can <em>tap on</em></h2>
-      <ul id="tnU"></ul>
+    <section class="box-s hsec" id="details">
+      <div><span class="ui eyebrow">The details</span><h2 class="disp" id="detH"></h2></div>
+      <div class="acc" id="acc"></div>
     </section>
 
-    <section class="tn-h">
-      <h2 class="disp">How to <em>use it</em></h2>
-      <ol><li><b>Dot</b><span>Dot a little on your cheeks or lips.</span></li><li><b>Tap</b><span>Tap with your fingertips. No brush or blender needed.</span></li><li><b>Blend</b><span>Blend until it looks natural. Add more for a deeper colour.</span></li></ol>
+    <section class="more2">
+      <div class="rail-head">
+        <div><span class="ui">Pairs well with</span><h2 class="disp">The <em>lipsticks</em></h2></div>
+        <a class="lnk" href="/design-2/shop">Shop all <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pgrid" id="more" role="list"></div>
     </section>
   </main>
 
   <div id="site-foot"></div>
 </div>
+
+<div class="stickbar" id="stick" aria-hidden="true"><b id="stN"></b><button class="pill solid" id="stAdd" type="button" tabindex="-1"></button></div>
+
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { tintSrc, TINT: T, TINT_DEAL, TINT_USP, addTint, $, fmt } = window.MB; if (!T) return;
-let n = 1; const pick = [0, 0, 0], multi = T.v.length > 1;
-const total = k => k === 1 ? T.pr : TINT_DEAL[k];
-$('tnG').innerHTML = T.im.length ? T.im.map((u, i) => `<figure><img src="${tintSrc(u, 1000)}" srcset="${tintSrc(u, 600)} 600w, ${tintSrc(u, 1000)} 1000w, ${u} 1600w" sizes="(max-width:900px) 100vw, 50vw" alt="${T.t}"${i ? ' loading="lazy"' : ''}></figure>`).join('') : '<figure class="tn-no"><span class="ui">Tint photo needed</span></figure>';
-$('tnU').innerHTML = TINT_USP.map(u => `<li><b>${u[0]}</b><span>${u[1]}</span></li>`).join('');
-const first = T.v.findIndex(v => v.av); pick.fill(Math.max(0, first));
-const draw = () => {
-  $('tnO').innerHTML = [1, 2, 3].map(k => { const was = T.mrp * k, now = total(k); return `<button type="button" role="radio" aria-checked="${k === n}" data-n="${k}"><b>${k} tint${k > 1 ? 's' : ''}</b><span class="tn-p">${fmt(now)} ${was > now ? `<s>${fmt(was)}</s>` : ''}</span><small>${k === 1 ? `${Math.round((1 - T.pr / T.mrp) * 100)}% off launch offer` : `You save ${fmt(was - now)}`}</small></button>`; }).join('');
-  $('tnV').innerHTML = multi ? [...Array(n)].map((_, i) => `<label class="tn-s"><span class="ui">${n > 1 ? `Tint ${i + 1}` : 'Shade'}</span><select data-i="${i}">${T.v.map((v, j) => `<option value="${j}"${j === pick[i] ? ' selected' : ''}${v.av ? '' : ' disabled'}>${v.t}${v.av ? '' : ' (sold out)'}</option>`).join('')}</select></label>`).join('') : '';
-  $('tnA').disabled = !T.av; $('tnA').textContent = T.av ? `Add to bag — ${fmt(total(n))}` : 'Sold out';
-};
-$('tnO').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { n = +b.dataset.n; draw(); } });
-$('tnV').addEventListener('change', e => { pick[+e.target.dataset.i] = +e.target.value; });
-$('tnA').addEventListener('click', () => { const q = {}; for (let i = 0; i < n; i++) { const id = T.v[pick[i]].id; q[id] = (q[id] || 0) + 1; } addTint(Object.entries(q).map(([id, quantity]) => ({ id: +id, quantity }))); });
-draw();
+const { TINT: T, TINT_ON: ON, TINT_DEAL, TINT_USP, tp, tintSrc, addTint, S, $, fmt, card, reveal } = window.MB; if (!T) return;
+/* same layout as the lipstick page (product.html). i = shade on show, q = how many, mix = shades of tints 2 and 3 */
+const want = new URLSearchParams(location.search).get('shade'), V = T.v, vid = +new URLSearchParams(location.search).get('variant');
+let i = Math.max(0, V.findIndex(v => vid ? v.id === vid : ON && want ? v.s.s === want : v.av)), q = 1; const mix = [i, i];
+const nm = v => ON ? v.s.n : v.t, total = n => n === 1 ? T.pr : TINT_DEAL[n], multi = V.length > 1;
+const set = k => [480, 900, 1200].map(w => `${tp(V[i].s.s, k, w)} ${w}w`).join(', ');
+const pic = k => ON ? `src="${tp(V[i].s.s, k, 1200)}" srcset="${set(k)}"` : '';
+const render = () => { const v = V[i], n = nm(v);
+  const G = ON ? [[1, `${n} tint, open, with its cap`], [2, `${n} tint, closed`, 'Net wt. 10 g'], [3, `${n} tint stick`, `${n}, up close`], [4, `${n} tint with its box`], [5, `${n} tint box`]].map(g => [pic(g[0]), g[1], g[2]]) : T.im.map(u => [`src="${tintSrc(u, 1200)}"`, T.t]);
+  $('gal').innerHTML = G.map((g, k) => `<figure class="pk"><img ${g[0]} sizes="(max-width:900px) 100vw, ${k ? 28 : 56}vw" alt="${g[1]}"${k ? ' loading="lazy"' : ' fetchpriority="high"'}>${g[2] ? `<figcaption class="ui">${g[2]}</figcaption>` : ''}</figure>`).join(''); $('gal').scrollLeft = 0;
+  $('dots').innerHTML = G.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('');
+  $('name').innerHTML = ON ? `${n} <em>Tint</em>` : 'Lip N Cheek <em>Tint</em>'; document.title = `${ON ? n + ' – ' : ''}Lip N Cheek Tint – Monèshrey`;
+  $('tone').textContent = [ON && v.s.d, 'Lip N Cheek Tint', '10 g'].filter(Boolean).join(' · ');
+  $('swName').textContent = n; $('stN').textContent = ON ? `${n} Tint` : T.t;
+  $('onlip').hidden = !ON; $('detH').innerHTML = `Everything about <em>the tint</em>`;
+  if (ON) { $('onlip').style.setProperty('--t', v.s.c); $('olImg').srcset = set(3); $('olImg').sizes = '(max-width:900px) 100vw, 50vw'; $('olImg').src = tp(v.s.s, 3, 1200); $('olImg').alt = `${n} tint stick, up close`;
+    $('olH').innerHTML = `${n} <em>Tint</em>`; $('olP').textContent = `${v.s.d}. One tint for a natural blush on cheeks and a hydrated, tinted look on lips.`;
+    $('olRow').innerHTML = V.map((x, k) => `<a href="?shade=${x.s.s}" data-go="${k}" aria-label="${x.s.n}"${k === i ? ' aria-current="true"' : ''}><i><img src="${tp(x.s.s, 3, 480)}" alt="" loading="lazy"></i><span>${x.s.n}</span></a>`).join(''); }
+  buy(); };
+const dots = (on, slot) => ON ? V.map((x, k) => `<button type="button" role="radio" aria-checked="${k === on}" data-slot="${slot}" data-k="${k}" style="background:${x.s.c}" aria-label="${x.s.n}${x.av ? '' : ', sold out'}" title="${x.s.n}"${x.av ? '' : ' disabled'}></button>`).join('')
+  : `<select class="tsel" data-slot="${slot}" aria-label="Shade">${V.map((x, k) => `<option value="${k}"${k === on ? ' selected' : ''}${x.av ? '' : ' disabled'}>${x.t}</option>`).join('')}</select>`;
+const buy = () => { const now = total(q), was = T.mrp * q, ok = T.av && V[i].av;
+  $('pr').textContent = fmt(now); $('mrp').textContent = was > now ? fmt(was) : ''; $('off').textContent = `${Math.round((1 - now / was) * 100)}% off`; $('off').hidden = was <= now;
+  $('sw').innerHTML = multi ? dots(i, 0) : ''; $('sw').previousElementSibling.hidden = !multi; $('sw').previousElementSibling.firstElementChild.textContent = q > 1 ? 'Tint 1' : 'Shade';
+  $('mix').innerHTML = multi ? mix.slice(0, q - 1).map((m, k) => `<div><div class="sw-h ui"><b>Tint ${k + 2}</b><span>${nm(V[m])}</span></div><div class="sw" role="radiogroup" aria-label="Shade of tint ${k + 2}">${dots(m, k + 1)}</div></div>`).join('') : '';
+  $('qn').textContent = q; $('add').textContent = ok ? `Add to bag — ${fmt(now)}` : 'Sold out'; $('add').disabled = $('stAdd').disabled = !ok; $('stAdd').textContent = ok ? `Add — ${fmt(now)}` : 'Sold out';
+  const up = q < 3 ? q + 1 : 0; $('ups').hidden = !up;
+  if (up) $('ups').innerHTML = `<span>${up === 2 ? `Take 2 tints for <b>${fmt(TINT_DEAL[2])}</b> or 3 for <b>${fmt(TINT_DEAL[3])}</b>` : `Add 1 more: 3 tints for <b>${fmt(TINT_DEAL[3])}</b>`}${multi ? ' — mix any shades' : ''}</span><span aria-hidden="true">→</span>`; };
+const show = k => { if (k === i || !V[k]) return; if (mix[0] === i) mix[0] = k; if (mix[1] === i) mix[1] = k; i = k; if (ON) history.replaceState({}, '', `?shade=${V[k].s.s}`); const g = $('gal'); g.style.opacity = 0; setTimeout(() => { g.style.opacity = ''; }, 30); render(); };
+const pick = (slot, k) => { if (slot) { mix[slot - 1] = k; buy(); } else show(k); document.querySelector(`[data-slot="${slot}"][data-k="${k}"]`)?.focus({ preventScroll: true }); };
+$('buy').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pick(+b.dataset.slot, +b.dataset.k); });
+$('buy').addEventListener('change', e => { if (e.target.matches('select')) pick(+e.target.dataset.slot, +e.target.value); });
+$('olRow').addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); show(+a.dataset.go); } });
+$('qm').onclick = () => { q = Math.max(1, q - 1); buy(); }; $('qp').onclick = $('ups').onclick = () => { q = Math.min(3, q + 1); buy(); };
+const add = () => { const c = {}; [i, ...mix.slice(0, q - 1)].forEach(k => { const id = V[k].id; c[id] = (c[id] || 0) + 1; }); addTint(Object.entries(c).map(([id, quantity]) => ({ id: +id, quantity }))); };
+$('add').onclick = $('stAdd').onclick = add;
+$('gal').addEventListener('scroll', () => { const k = Math.round($('gal').scrollLeft / $('gal').clientWidth); [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === k)); }, { passive: true });
+$('assure').innerHTML = [
+  ['M3 7h18v10H3zM3 11h18M7 15h3', 'Free shipping across India'],
+  ['M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1', 'Delivered in 3–7 business days'],
+  ['M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z M9 12l2 2 4-4', 'Damaged or wrong item? Tell us within 48 hours'],
+].map(([d, t]) => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="${d}"/></svg>${t}</li>`).join('');
+$('deliv').textContent = 'Free shipping · Delivered in 3–7 business days';
+$('intro').textContent = 'One tint for lips and cheeks. It gives cheeks a natural blush effect and leaves lips looking hydrated with a natural pink tint.';
+$('acc').innerHTML = [
+  ['Description', '<p>One tint for lips and cheeks. It gives cheeks a natural blush effect and leaves lips looking hydrated with a natural pink tint.</p><p>Lightweight, non-sticky and hydrating, for the days you want a little colour and no fuss.</p>'],
+  ['Why you’ll love it', `<ul>${TINT_USP.map(u => `<li>${u[0]}</li>`).join('')}</ul>`],
+  ['How to use it', '<ol><li>Dot a little on your cheeks or lips.</li><li>Tap with your fingertips. No brush or blender needed.</li><li>Blend until it looks natural. Add more for a deeper colour.</li></ol>'],
+  ['Delivery & returns', `<p>Free shipping on every order across India. Orders ship within 1–2 business days and arrive in 3–5 business days in metro cities, 5–7 elsewhere.</p><p>For hygiene reasons, opened products can’t be returned. If your order arrives damaged, defective or wrong, tell us within 48 hours with your order number and photos. <a class="lnk" href="/design-2/help#returns">Returns policy</a></p>`],
+].map((a, k) => `<details${k ? '' : ' open'}><summary>${a[0]}<span>+</span></summary><div>${a[1]}</div></details>`).join('');
+$('more').innerHTML = S.slice(0, 4).map(card).join('');
+render(); reveal();
+new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top < 0; $('stick').classList.toggle('on', on); $('stick').setAttribute('aria-hidden', !on); $('stAdd').tabIndex = on ? 0 : -1; }).observe($('add'));
+})();
+</script>
+<script>
+/* details panel holds still while the photos scroll; if it is taller than the
+   screen it first scrolls to its bottom, then holds */
+(() => {
+  const buy = document.getElementById('buy');
+  const set = () => { buy.style.top = innerWidth > 900 ? Math.min(100, innerHeight - buy.offsetHeight - 24) + 'px' : ''; };
+  addEventListener('resize', set); addEventListener('load', set);
+  new ResizeObserver(set).observe(buy);
 })();
 </script>
 </body>

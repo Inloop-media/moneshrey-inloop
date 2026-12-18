@@ -86,6 +86,15 @@
       </div>
       <div class="pgrid" id="more" role="list"></div>
     </section>
+
+    <!-- the tint, shown only when the store has it -->
+    <section class="more2" id="moreTint" hidden>
+      <div class="rail-head">
+        <div><span class="ui">For lips and cheeks</span><h2 class="disp">Add a <em>tint</em></h2></div>
+        <a class="lnk" id="moreTintAll" href="#">View the tint <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pgrid" role="list"></div>
+    </section>
   </main>
 
   <div id="site-foot"></div>
@@ -96,7 +105,7 @@
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { S, FAM, CFG, $, fmt, lip, pk, img, wa, url, bySlug, eta, card, addShade, reviewsHTML, reveal } = window.MB;
+const { S, FAM, CFG, $, fmt, lip, pk, img, wa, url, bySlug, eta, card, addShade, reviewsHTML, reveal, TINT, tintCards } = window.MB;
 /* the shade comes from /shades/<slug> (Vercel rewrite) or ?shade=<slug> */
 /* shade from the address: the shade slug on the preview site, the store product handle on Shopify */
 const slugOf = () => { const h = location.pathname.split('/').filter(Boolean).pop(); const p = (window.MB_SHOP || {}).p || {}; return Object.keys(p).find(k => p[k].h === h) || new URLSearchParams(location.search).get('shade') || window.MB_SLUG || h; };
@@ -175,6 +184,7 @@ $('qs').innerHTML = reviewsHTML();
 /* more shades */
 /* four other shades: same family first */
 $('more').innerHTML = S.filter(x => x !== s).sort((x, y) => (y.fam.some(f => s.fam.includes(f)) ? 1 : 0) - (x.fam.some(f => s.fam.includes(f)) ? 1 : 0)).slice(0, 4).map(card).join('');
+reveal($('more'));   // these cards are added after the page's first reveal()
 
 };
 /* switch shade in place: no page reload, no flash */
@@ -194,6 +204,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('popstate', () => go(bySlug(slugOf()), false));
 render(); render2();
+if (TINT) { const m = $('moreTint'); m.querySelector('.pgrid').innerHTML = tintCards(); $('moreTintAll').href = TINT.u; m.hidden = false; reveal(m); }
 /* sticky add-to-bag bar on phones, shown once the main button scrolls away */
 $('stAdd').onclick = () => addShade(s.i);
 new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top < 0; $('stick').classList.toggle('on', on); $('stick').setAttribute('aria-hidden', !on); $('stAdd').tabIndex = on ? 0 : -1; }).observe($('add'));
