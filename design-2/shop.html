@@ -22,21 +22,18 @@
     <section class="ph">
       <nav class="crumb ui" aria-label="Breadcrumb"><a href="/design-2/">Home</a><span>/</span><span id="crumbNow">Shop</span></nav>
       <h1 class="disp" id="title">All <em>shades</em></h1>
-      <p id="lede">Eight soft-matte liquid lipsticks, built around Indian undertones. Up to 16-hour wear, waterproof and comfortable all day.</p>
       <div data-shoptabs></div>
-      <p class="pv-note">Lip photos are digital colour previews. The shade may look different on your lips.</p>
     </section>
 
     <div id="lipstick">
-    <nav class="lb-idx" aria-label="Jump to a shade"><div class="lb-idx-in" id="idx"></div></nav>
-    <section class="lb" aria-label="The lookbook" id="lb"></section>
-    <p class="lb-note ui">Every shade ₹520 <s>₹650</s> · or any 3 for ₹999</p>
+    <section class="shp" aria-label="Lipsticks">
+      <h2 class="disp" id="lipH" hidden>Liquid Matte <em>Lipstick</em></h2>
+      <div class="pgrid" id="lb" role="list"></div>
+    </section>
 
     <section class="cta-band cta-fan">
       <div>
-        <span class="ui eyebrow">Winter offer · The Trio</span>
         <h2 class="disp">Any 3 shades, <em>₹999</em></h2>
-        <p>A nude for work, a brown for dinner, a pink for the plot twist. Worth ₹1,950.</p>
         <div class="act"><a class="pill solid" href="/design-2/trio">Build your trio</a><a class="pill" href="/design-2/find-your-shade">Find your shade</a></div>
       </div>
       <a class="fan3" href="/design-2/trio" aria-label="Build your trio">
@@ -57,26 +54,9 @@
 <script src="/design-2/assets/site.js"></script>
 <script>
 (() => {
-const { S, $, lip, pk, url, fmt, reveal, MULTI } = window.MB;
-if (MULTI) { $('title').innerHTML = 'Shop <em>all</em>'; $('lede').textContent = 'Soft-matte liquid lipsticks and a tint for lips and cheeks. Pick a product to start.'; }
-const nm = s => { const w = s.n.split(' '); return `${w.slice(0, -1).join(' ')} <em>${w.at(-1)}</em>`; };
-$('idx').innerHTML = S.map((s, i) => `<a href="#${s.slug}"><i style="background:${s.c}"></i>${s.n}</a>`).join('');
-$('lb').innerHTML = S.map((s, i) => `
-<article class="lb-row rv" id="${s.slug}">
-  <a class="lb-ph" href="${url.shade(s)}" aria-label="${s.n} — view shade">
-    <img src="${lip(s, 1600)}" srcset="${lip(s, 900)} 900w, ${lip(s, 1600)} 1600w, ${lip(s, 2400)} 2400w" sizes="(max-width:900px) 100vw, 58vw" alt="${s.n} colour preview on lips" loading="${i < 2 ? 'eager' : 'lazy'}">
-    <span class="lb-pk"><img src="${pk(s, 400)}" srcset="${pk(s, 400)} 400w, ${pk(s, 800)} 800w" sizes="160px" alt="" loading="lazy"></span>
-  </a>
-  <div class="lb-tx">
-    <div class="lb-top ui"><span>${String(i + 1).padStart(2, '0')} <small>/ ${String(S.length).padStart(2, '0')}</small></span>${s.tag ? `<span class="lb-tag">${s.tag}</span>` : ''}</div>
-    <h2 class="disp"><a href="${url.shade(s)}">${nm(s)}</a></h2>
-    <p class="lb-t ui"><i style="background:${s.c}"></i>${s.t}</p>
-    <p class="lb-d">${s.d[0]}</p>
-    <p class="lb-pr"><b>${fmt(s.price)}</b><s>${fmt(s.mrp)}</s><span>Liquid matte · 16h wear</span></p>
-    <div class="lb-act"><button type="button" class="pill solid" data-add="${s.i}" aria-label="Add ${s.n} to bag"${s.av === false ? ' disabled' : ''}>${s.av === false ? 'Sold out' : 'Add to bag'}</button><a class="pill" href="${url.shade(s)}">View shade</a></div>
-    <a class="lnk lb-trio" href="${url.trioWith(s)}">Start a trio with ${s.n} →</a>
-  </div>
-</article>`).join('');
+const { S, $, card, reveal, MULTI } = window.MB;
+if (MULTI) { $('title').innerHTML = 'Shop <em>all</em>'; $('lipH').hidden = false; }
+$('lb').innerHTML = S.map((s, i) => card(s, i).replace('<article', `<article id="${s.slug}"`)).join('');
 reveal();
 })();
 </script>

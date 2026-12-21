@@ -53,7 +53,7 @@
 
     <section class="box-s hsec det" id="details">
       <div class="det-l">
-        <span class="ui eyebrow">The details</span><h2 class="disp" id="detH"></h2>
+<h2 class="disp" id="detH"></h2>
         <div class="sm" id="onlip"><div class="sm-big" id="smBig"></div><div class="sm-row" id="olRow"></div></div>
       </div>
       <div class="acc" id="acc"></div>
@@ -61,7 +61,7 @@
 
     <section class="more2">
       <div class="rail-head">
-        <div><span class="ui">Pairs well with</span><h2 class="disp">The <em>lipsticks</em></h2></div>
+        <div><h2 class="disp">The <em>lipsticks</em></h2></div>
         <a class="lnk" href="/design-2/shop">Shop all <span aria-hidden="true">→</span></a>
       </div>
       <div class="pgrid" id="more" role="list"></div>
@@ -102,7 +102,7 @@ const buy = () => { const now = total(q), was = T.mrp * q, ok = T.av && V[i].av;
   $('qn').textContent = q; $('add').textContent = ok ? `Add to bag — ${fmt(now)}` : 'Sold out'; $('add').disabled = $('stAdd').disabled = !ok; $('stAdd').textContent = ok ? `Add — ${fmt(now)}` : 'Sold out';
   const up = q < 3 ? q + 1 : 0; $('ups').hidden = !up;
   if (up) $('ups').innerHTML = `<span>${up === 2 ? `Take 2 tints for <b>${fmt(TINT_DEAL[2])}</b> or 3 for <b>${fmt(TINT_DEAL[3])}</b>` : `Add 1 more: 3 tints for <b>${fmt(TINT_DEAL[3])}</b>`}${multi ? ' — mix any shades' : ''}</span><span aria-hidden="true">→</span>`; };
-const show = k => { if (k === i || !V[k]) return; if (mix[0] === i) mix[0] = k; if (mix[1] === i) mix[1] = k; i = k; if (ON) history.replaceState({}, '', `?shade=${V[k].s.s}`); const g = $('gal'); g.style.opacity = 0; setTimeout(() => { g.style.opacity = ''; }, 30); render(); };
+const show = k => { if (k === i || !V[k]) return; if (mix[0] === i) mix[0] = k; if (mix[1] === i) mix[1] = k; i = k; if (ON) { const p = new URLSearchParams(location.search); p.delete('variant'); p.set('shade', V[k].s.s); history.replaceState({}, '', `?${p}`); } const g = $('gal'); g.style.opacity = 0; setTimeout(() => { g.style.opacity = ''; }, 30); render(); };
 const pick = (slot, k) => { if (slot) { mix[slot - 1] = k; buy(); } else show(k); document.querySelector(`[data-slot="${slot}"][data-k="${k}"]`)?.focus({ preventScroll: true }); };
 $('buy').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) pick(+b.dataset.slot, +b.dataset.k); });
 $('buy').addEventListener('change', e => { if (e.target.matches('select')) pick(+e.target.dataset.slot, +e.target.value); });

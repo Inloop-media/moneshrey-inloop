@@ -31,7 +31,6 @@
         <div id="stage" aria-live="polite"></div>
       </div>
     </section>
-    <p class="pv-note">Lip photos are digital colour previews. The shade may look different on your lips.</p>
   </main>
 
   <div id="site-foot"></div>
@@ -104,7 +103,6 @@ const intro = () => {
   let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
   const back = saved && saved.top && bySlug(saved.top[0]);
   $('stage').innerHTML = `<div class="qz-q qz-intro">
-    <span class="ui eyebrow">The shade finder</span>
     <h1 class="disp">Your perfect shade, in <em>thirty seconds</em></h1>
     <p>Three quick questions about your skin, your undertone and your plans. We’ll match you from all eight shades.</p>
     <div class="qz-eight" aria-hidden="true">${S.map((s, i) => `<span style="--i:${i};--c:${s.c}" title="${s.n}"><img src="${lip(s, 900)}" alt="" loading="lazy"></span>`).join('')}</div>

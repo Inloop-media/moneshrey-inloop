@@ -23,7 +23,7 @@ $('pgrid').innerHTML = S.map(card).join('');
 
 /* manifesto + trio + season images */
 pic($('maniImg'), 'lip-drip', '(max-width:900px) 100vw, 46vw', [800, 1400, 2000]);
-pic($('trioImg'), 'trio', '100vw', [800, 1600, 2400]);
+
 
 /* trio builder */
 let trio = [];
@@ -41,7 +41,7 @@ drawTrio();
 const { TINT, TINT_ON, TINT_DEAL, addTint, tp, fmt } = window.MB;
 if (TINT && TINT_ON && TINT.av && TINT.v.length > 2) {
   const V = TINT.v, was = fmt(TINT.mrp * 3), now = fmt(TINT_DEAL[3]); let set = [];
-  $('ttPr').textContent = now; $('ttWas').textContent = `Worth ${was}.`; $('ttSum').innerHTML = `${now}<s>${was}</s>`;
+  $('ttPr').textContent = now; $('ttSum').innerHTML = `${now}<s>${was}</s>`;
   const draw = () => {
     $('ttSlots').innerHTML = [0, 1, 2].map(k => set[k] != null ? `<button class="slot full" style="background:${V[set[k]].s.c}" data-k="${k}" aria-label="Remove ${V[set[k]].s.n}"></button>` : `<div class="slot">${k + 1}</div>`).join('');
     const b = $('ttAdd'); b.disabled = set.length < 3; b.textContent = set.length < 3 ? `Pick ${3 - set.length} more` : 'Add 3 tints to bag';
