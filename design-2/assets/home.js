@@ -37,6 +37,22 @@ $('slots').addEventListener('click', e => { const b = e.target.closest('.slot.fu
 $('trioAdd').addEventListener('click', () => { if (trio.length < 3) return; addTrio(trio); trio = []; drawTrio(); });
 drawTrio();
 
+/* tint offer: any 3 tints at the bundle price */
+const { TINT, TINT_ON, TINT_DEAL, addTint, tp, fmt } = window.MB;
+if (TINT && TINT_ON && TINT.av && TINT.v.length > 2) {
+  const V = TINT.v, was = fmt(TINT.mrp * 3), now = fmt(TINT_DEAL[3]); let set = [];
+  $('ttPr').textContent = now; $('ttWas').textContent = `Worth ${was}.`; $('ttSum').innerHTML = `${now}<s>${was}</s>`;
+  const draw = () => {
+    $('ttSlots').innerHTML = [0, 1, 2].map(k => set[k] != null ? `<button class="slot full" style="background:${V[set[k]].s.c}" data-k="${k}" aria-label="Remove ${V[set[k]].s.n}"></button>` : `<div class="slot">${k + 1}</div>`).join('');
+    const b = $('ttAdd'); b.disabled = set.length < 3; b.textContent = set.length < 3 ? `Pick ${3 - set.length} more` : 'Add 3 tints to bag';
+  };
+  $('ttChips').innerHTML = V.map((v, i) => `<button class="chip" data-i="${i}"${v.av ? '' : ' disabled'}><i style="background:${v.s.c}"></i>${v.s.n}</button>`).join('');
+  $('ttChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; if (set.length > 2) { note('Your set is full', 'Tap a circle to swap a tint', tp(V[set[0]].s.s, 1, 480)); return; } set.push(+b.dataset.i); draw(); });
+  $('ttSlots').addEventListener('click', e => { const b = e.target.closest('.slot.full'); if (b) { set.splice(+b.dataset.k, 1); draw(); } });
+  $('ttAdd').addEventListener('click', () => { if (set.length < 3) return; const c = {}; set.forEach(i => { c[V[i].id] = (c[V[i].id] || 0) + 1; }); addTint(Object.entries(c).map(([id, quantity]) => ({ id: +id, quantity }))); if (!TINT.sample) { set = []; draw(); } });
+  draw(); $('tintTrio').hidden = false;
+}
+
 /* wedding-season hero: the three shade chips */
 if ($('seaSh')) $('seaSh').innerHTML = ['Bronze Flame', 'Chocolate Obsessed', 'Dusky Petal'].map(n => { const s = byName(n); return `<a href="${url.shade(s)}"><i style="background:${s.c}"></i>${s.n}</a>`; }).join('');
 

@@ -51,21 +51,11 @@
       <div class="help-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z M8 10h8 M8 13h5"/></svg><span>Confused about your shade?</span><a class="lnk" id="waP" href="/design-2/contact">Ask us <span aria-hidden="true">→</span></a></div>
     </section>
 
-    <section class="onlip2 ol-t" id="onlip">
-      <figure class="ol-im reveal"><img id="olImg" alt="" loading="lazy"></figure>
-      <div class="ol-tx rv">
-        <span class="ui eyebrow">Up close</span>
-        <h2 class="disp" id="olH"></h2>
-        <p id="olP"></p>
-        <div class="ol-cmp">
-          <span class="ui">Compare the shades</span>
-          <div class="ol-row" id="olRow"></div>
-        </div>
+    <section class="box-s hsec det" id="details">
+      <div class="det-l">
+        <span class="ui eyebrow">The details</span><h2 class="disp" id="detH"></h2>
+        <div class="sm" id="onlip"><div class="sm-big" id="smBig"></div><div class="sm-row" id="olRow"></div></div>
       </div>
-    </section>
-
-    <section class="box-s hsec" id="details">
-      <div><span class="ui eyebrow">The details</span><h2 class="disp" id="detH"></h2></div>
       <div class="acc" id="acc"></div>
     </section>
 
@@ -101,9 +91,7 @@ const render = () => { const v = V[i], n = nm(v);
   $('tone').textContent = [ON && v.s.d, 'Lip N Cheek Tint', '10 g'].filter(Boolean).join(' · ');
   $('swName').textContent = n; $('stN').textContent = ON ? `${n} Tint` : T.t;
   $('onlip').hidden = !ON; $('detH').innerHTML = `Everything about <em>the tint</em>`;
-  if (ON) { $('onlip').style.setProperty('--t', v.s.c); $('olImg').srcset = set(3); $('olImg').sizes = '(max-width:900px) 100vw, 50vw'; $('olImg').src = tp(v.s.s, 3, 1200); $('olImg').alt = `${n} tint stick, up close`;
-    $('olH').innerHTML = `${n} <em>Tint</em>`; $('olP').textContent = `${v.s.d}. One tint for a natural blush on cheeks and a hydrated, tinted look on lips.`;
-    $('olRow').innerHTML = V.map((x, k) => `<a href="?shade=${x.s.s}" data-go="${k}" aria-label="${x.s.n}"${k === i ? ' aria-current="true"' : ''}><i><img src="${tp(x.s.s, 3, 480)}" alt="" loading="lazy"></i><span>${x.s.n}</span></a>`).join(''); }
+  if (ON) { document.querySelectorAll('#olRow [data-go]').forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); [...$('smBig').children].forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-hidden', k !== i); }); }
   buy(); };
 const dots = (on, slot) => ON ? V.map((x, k) => `<button type="button" role="radio" aria-checked="${k === on}" data-slot="${slot}" data-k="${k}" style="background:${x.s.c}" aria-label="${x.s.n}${x.av ? '' : ', sold out'}" title="${x.s.n}"${x.av ? '' : ' disabled'}></button>`).join('')
   : `<select class="tsel" data-slot="${slot}" aria-label="Shade">${V.map((x, k) => `<option value="${k}"${k === on ? ' selected' : ''}${x.av ? '' : ' disabled'}>${x.t}</option>`).join('')}</select>`;
@@ -137,6 +125,9 @@ $('acc').innerHTML = [
   ['Delivery & returns', `<p>Free shipping on every order across India. Orders ship within 1–2 business days and arrive in 3–5 business days in metro cities, 5–7 elsewhere.</p><p>For hygiene reasons, opened products can’t be returned. If your order arrives damaged, defective or wrong, tell us within 48 hours with your order number and photos. <a class="lnk" href="/design-2/help#returns">Returns policy</a></p>`],
 ].map((a, k) => `<details${k ? '' : ' open'}><summary>${a[0]}<span>+</span></summary><div>${a[1]}</div></details>`).join('');
 $('more').innerHTML = S.slice(0, 4).map(card).join('');
+if (ON) { const sm = (x, z, l) => `<img src="${tp(x.s.s, 'smear', 1400)}" srcset="${tp(x.s.s, 'smear', 480)} 480w, ${tp(x.s.s, 'smear', 1400)} 1302w" sizes="${z}" width="1302" height="402" alt=""${l}>`;
+  $('smBig').innerHTML = V.map(x => `<div>${sm(x, '(max-width:900px) 100vw, 44vw', '')}<b class="disp">${x.s.n}</b></div>`).join('');
+  $('olRow').innerHTML = V.map((x, k) => `<a href="?shade=${x.s.s}" data-go="${k}">${sm(x, '200px', ' loading="lazy"')}<span><b>${x.s.n}</b><small>${x.s.d}</small></span></a>`).join(''); }
 render(); reveal();
 new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top < 0; $('stick').classList.toggle('on', on); $('stick').setAttribute('aria-hidden', !on); $('stAdd').tabIndex = on ? 0 : -1; }).observe($('add'));
 })();

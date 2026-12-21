@@ -105,17 +105,20 @@
       </div>
     </section>
 
-    <!-- 5 · BRAND BANNER: lipstick on pink velvet, edge to edge -->
-    <section class="v2b" id="velvet">
-      <img class="v2b-bg reveal" alt="Monèshrey liquid matte lipstick on pink velvet" loading="lazy"
-        src="/images-hd/campaign/velvet-2000.webp"
-        srcset="/images-hd/campaign/velvet-800.webp 800w, /images-hd/campaign/velvet-1400.webp 1400w, /images-hd/campaign/velvet-2000.webp 2000w, /images-hd/campaign/velvet-2800.webp 2800w"
-        sizes="100vw">
-      <div class="v2b-txt rv">
-        <p class="ui h2-k">Liquid matte lipstick · 8 shades</p>
-        <h2>Matte that survives chai, chaos <em>&amp; bad decisions.</em></h2>
-        <p class="h2-sub">Made for Indian skin · Up to 16-hour wear · From ₹520</p>
-        <div class="ctas"><a class="pill light solid" href="/design-2/find-your-shade">Find your shade</a><a class="pill light" href="/design-2/shop">Shop all shades</a></div>
+    <!-- 5 · THE TINT TRIO: same layout as the lipstick offer; filled in home.js, only when the tint is on sale -->
+    <section class="trio2 tt" id="tintTrio" hidden>
+      <div class="t2-banner">
+        <picture><source media="(max-width:700px)" srcset="/images-hd/campaign/tintofferm-800.webp 800w, /images-hd/campaign/tintofferm-1200.webp 1200w" sizes="100vw"><img src="/images-hd/campaign/tintoffer-1600.webp" srcset="/images-hd/campaign/tintoffer-1000.webp 1000w, /images-hd/campaign/tintoffer-1600.webp 1600w, /images-hd/campaign/tintoffer-2400.webp 2400w" sizes="100vw" width="2800" height="980" alt="The four Lip N Cheek Tints, Rosè, Chèrie, Caramelle and Toffeè, closed, each on a swatch of its colour" loading="lazy"></picture>
+        <div class="t2-txt">
+          <p class="ui eyebrow">Lip N Cheek Tint · Set of 3</p>
+          <h2 class="disp">Any 3 tints, <em id="ttPr"></em></h2>
+          <p>One for lips, one for cheeks, one for the friend who “borrows”. <span id="ttWas"></span></p>
+        </div>
+      </div>
+      <div class="t2-build">
+        <div class="slots" id="ttSlots"></div>
+        <div class="chips" id="ttChips"></div>
+        <div class="sum"><b id="ttSum"></b><button class="pill solid" id="ttAdd" disabled>Pick 3 tints</button></div>
       </div>
     </section>
 

@@ -65,8 +65,8 @@
       </div>
     </section>
 
-    <section class="box-s hsec" id="details">
-      <div><span class="ui eyebrow">The details</span><h2 class="disp" id="detH"></h2></div>
+    <section class="box-s hsec det" id="details">
+      <div class="det-l"><span class="ui eyebrow">The details</span><h2 class="disp" id="detH"></h2><img class="det-im" id="detIm" alt="" width="1400" height="1400" loading="lazy"></div>
       <div class="acc" id="acc"></div>
     </section>
 
@@ -171,6 +171,7 @@ $('olRow').innerHTML = S.map(x => `<a href="${url.shade(x)}" data-s="${x.slug}" 
 
 /* details */
 $('detH').innerHTML = `Everything about <em>${s.n}</em>`;
+$('detIm').srcset = `${pk(s, 800)} 800w, ${pk(s, 1400)} 1400w`; $('detIm').sizes = '40vw'; $('detIm').src = pk(s, 800);
 const ACC = [
   ['Description', `<p>${s.d[0]}</p><p>${s.d[1]}</p><p><em>${s.end}</em></p>`],
   ['Why you’ll love it', `<ul>${s.love.map(l => `<li>${l}</li>`).join('')}</ul>`],

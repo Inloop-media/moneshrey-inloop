@@ -356,6 +356,7 @@ const waF = $('waF');
 const waMsg = () => { const s = window.MB_SLUG && S.find(x => x.slug === window.MB_SLUG); return s ? `Hi Monèshrey! I have a question about ${s.n}.` : `Hi Monèshrey! I'm confused about my shade, can you help?`; };
 waF.href = wa(waMsg());
 if (!CFG.WA_NUMBER) waF.removeAttribute('target');
+document.querySelectorAll('.stg').forEach(x => new IntersectionObserver(([en]) => waF.classList.toggle('sm', en.isIntersecting), { rootMargin: '-35% 0px -20% 0px' }).observe(x));   // icon only over the tint section
 const heroEl = $('hero');
 if (heroEl) new IntersectionObserver(([en]) => waF.classList.toggle('on', !en.isIntersecting)).observe(heroEl);
 else { const t = () => waF.classList.toggle('on', scrollY > 320); addEventListener('scroll', t, { passive: true }); t(); }
