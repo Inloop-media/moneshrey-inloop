@@ -38,7 +38,7 @@ $('trioAdd').addEventListener('click', () => { if (trio.length < 3) return; addT
 drawTrio();
 
 /* tint offer: any 3 tints at the bundle price */
-const { TINT, TINT_ON, TINT_DEAL, addTint, tp, fmt } = window.MB;
+const { TINT, TINT_ON, TINT_DEAL, addTint, tp, tintUrl, fmt } = window.MB;
 if (TINT && TINT_ON && TINT.av && TINT.v.length > 2) {
   const V = TINT.v, was = fmt(TINT.mrp * 3), now = fmt(TINT_DEAL[3]); let set = [];
   $('ttPr').textContent = now; $('ttSum').innerHTML = `${now}<s>${was}</s>`;
@@ -55,6 +55,25 @@ if (TINT && TINT_ON && TINT.av && TINT.v.length > 2) {
 
 /* wedding-season hero: the three shade chips */
 if ($('seaSh')) $('seaSh').innerHTML = ['Bronze Flame', 'Chocolate Obsessed', 'Dusky Petal'].map(n => { const s = byName(n); return `<a href="${url.shade(s)}"><i style="background:${s.c}"></i>${s.n}</a>`; }).join('');
+
+/* hero slideshow: lipstick and tint take turns; they keep switching; a swipe (or the hidden keyboard buttons) changes it at once */
+if (TINT && TINT_ON && $('hsNav')) {
+  const H = $('hero'), P = [H.querySelectorAll('.s2-img'), H.querySelectorAll('.s2-txt')], B = $('hsNav').querySelectorAll('button');
+  let at = 0, t, held = false;
+  pic(P[0][1].querySelector('img'), 'tinthero', '(max-width:900px) 100vw, 60vw', [800, 1620, 2280]);
+  $('tintSh').innerHTML = TINT.v.map(v => `<a href="${tintUrl(v.s.s)}"><i style="background:${v.s.c}"></i>${v.s.n}</a>`).join('');
+  $('tintGo').href = TINT.u;
+  const show = i => { at = i; P.forEach(l => l.forEach((el, k) => { el.hidden = false; el.classList.toggle('off', k !== i); el.inert = k !== i; })); B.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = () => { clearInterval(t); if (!still) t = setInterval(() => { if (!held && !document.hidden) show(1 - at); }, 6000); };
+  const pick = i => { show(i); run(); };
+  H.classList.add('hs'); $('hsNav').hidden = false; show(0);
+  run();
+  B.forEach((b, i) => { b.onclick = () => pick(i); });
+  H.addEventListener('focusin', e => { held = e.target.matches(':focus-visible'); }); H.addEventListener('focusout', () => { held = false; });
+  let x0 = null, y0; H.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  H.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) pick(dx < 0 ? 1 : 0); }, { passive: true });
+}
 
 /* reviews: one at a time */
 let ri = 0, rt;

@@ -9,7 +9,7 @@ const CFG = {
   COD: false,                    // not stated in the store's policies, so the site does not promise it
   DELIVERY_DAYS: 7,              // Shipping Policy: metro 3–5, elsewhere 5–7 business days
   EMAIL: 'moneshrey@gmail.com',  // from the live Contact page; the brief recommends a brand address
-  PHONE: '+91 88263 30573',      // customer-care number, as on the store's Contact Us page
+  PHONE: '',                     // not shown on the site (client, 23 Dec); fill in to bring the Contact row back
   RESPONSE: 'quickly',           // no reply time is stated in the store's policies
   POPUP_DELAY: 18,               // seconds before the sign-up pop-up (0 turns it off)
   POPUP_OFFER: 'Any 3 shades for ₹999',  // the store's live offer
@@ -240,7 +240,7 @@ document.body.insertAdjacentHTML('beforeend', chrome);
 /* ---- footer ---- */
 const foot = $('site-foot');
 if (foot) foot.outerHTML = `
-<section class="panel wordmark" aria-hidden="true"><div class="wm"></div><div class="tl ui"><span>Made for Indian skin</span><span>Liquid matte · 8 shades</span><span>Ghaziabad, India</span></div></section>
+<section class="panel wordmark" aria-hidden="true"><div class="wm"></div><div class="tl ui"><span>Made for Indian skin</span><span>Liquid matte · 8 shades</span></div></section>
 <footer class="panel foot">
   <div class="news">
     <div><h3 class="disp">Join the <em>list</em></h3><p>Sign up to unlock any 3 shades for ₹999, plus first dibs on new drops.</p></div>
@@ -387,5 +387,5 @@ if (duoIm) { let px = 0, py = 0; duoIm.addEventListener('pointerdown', e => { px
   duoIm.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (e.detail && Math.hypot(e.clientX - px, e.clientY - py) > 10) { e.preventDefault(); return; }
     if (!matchMedia('(max-width:900px)').matches) return; e.preventDefault();
     duoIm.querySelectorAll('.duo-c').forEach(c => c.classList.toggle('on', c === a)); $('duoCap').innerHTML = `<i style="background:${a.style.getPropertyValue('--t')}"></i><b>${a.getAttribute('aria-label')}</b><small>${a.dataset.d}</small><a class="lnk" href="${a.getAttribute('href')}">Shop <span aria-hidden="true">→</span></a>`; }); }
-window.MB = { tp, tintCards, MULTI, tintSrc, TINT_ON, tpic, TINT, TINT_DEAL, TINT_USP, addTint, CFG, S, FAM, REV, FAQ, $, fmt, lip, pk, img, pic, wa, url, bySlug, byName, eta, card, note, addItem, addShade, addTrio, openBag: () => bagD.open(), reviewsHTML, faqHTML, reveal };
+window.MB = { tintUrl, tp, tintCards, MULTI, tintSrc, TINT_ON, tpic, TINT, TINT_DEAL, TINT_USP, addTint, CFG, S, FAM, REV, FAQ, $, fmt, lip, pk, img, pic, wa, url, bySlug, byName, eta, card, note, addItem, addShade, addTrio, openBag: () => bagD.open(), reviewsHTML, faqHTML, reveal };
 })();

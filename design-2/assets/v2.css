@@ -896,3 +896,20 @@ button.upsell-b[hidden] { display:none; } button.upsell-b { width:100%; border:0
 @media (max-width:359px) { .trio2 { min-height:450px; } .t2-build { gap:8px 10px; padding-inline:16px; } .t2-build .slots { gap:7px; } .t2-build .slot { width:38px; height:38px; } .t2-build .sum b { font-size:28px; } .t2-build .sum s { margin-left:5px; font-size:12px; } .t2-build .sum .pill { height:44px; } }
 @media (max-width:900px), (max-height:480px) { .wa.hid { opacity:0; pointer-events:none; } }
 @media (max-width:900px) { [data-page=shop] .ph { padding-bottom:26px; } [data-page=shop] .sf-tabs { justify-content:center; gap:8px; } } @media (max-width:480px) { [data-page=shop] .sf-tabs a { padding:11px 16px; } }
+/* hero slideshow: lipstick / tint in the same place, cross-fading */
+.hs .s2-img, .hs .s2-txt { transition:opacity .8s var(--ease), visibility 0s; }
+.hs .off { opacity:0; visibility:hidden; pointer-events:none; transition:opacity .8s var(--ease), visibility 0s .8s; }
+/* slide buttons: for keyboard and screen readers only, they appear when focused */
+.hs-nav { position:absolute; z-index:4; right:var(--side); bottom:26px; display:flex; gap:10px; }
+.hs-nav:not(:focus-within) { width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.hs-nav[hidden] { display:none; }
+.hs-nav button { padding:10px 16px; border-radius:99px; background:var(--cream); color:var(--ox); font:inherit; }
+@media (max-width:900px) {
+  .sea-hero.hs { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; }
+  .sea-hero.hs .s2-img { grid-area:1 / 1; } .sea-hero.hs .s2-txt { grid-area:2 / 1; }
+}
+@media (prefers-reduced-motion:reduce) { .hs .s2-img, .hs .s2-txt, .hs .off { transition:none; } }
+/* tint slide: same place and same fade as the lipstick photo */
+.hs .s2-img::before { inset:-2px; }
+@media (min-width:901px) and (max-width:1200px) { #hs2Txt p:not(.eyebrow), #hs2Txt .sea-sh { max-width:34vw; } }
+@media (max-width:1200px) { #hs2Img img { object-position:78% 22%; } }
