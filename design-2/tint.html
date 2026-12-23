@@ -81,11 +81,13 @@ const { TINT: T, TINT_ON: ON, TINT_DEAL, TINT_USP, tp, tintSrc, addTint, S, $, f
 const want = new URLSearchParams(location.search).get('shade'), V = T.v, vid = +new URLSearchParams(location.search).get('variant');
 let i = Math.max(0, V.findIndex(v => vid ? v.id === vid : ON && want ? v.s.s === want : v.av)), q = 1; const mix = [i, i];
 const nm = v => ON ? v.s.n : v.t, total = n => n === 1 ? T.pr : TINT_DEAL[n], multi = V.length > 1;
-const set = k => [480, 900, 1200].map(w => `${tp(V[i].s.s, k, w)} ${w}w`).join(', ');
-const pic = k => ON ? `src="${tp(V[i].s.s, k, 1200)}" srcset="${set(k)}"` : '';
+const pic = (k, s = V[i].s.s) => `src="${tp(s, k, 1200)}" srcset="${[480, 900, 1200].map(w => `${tp(s, k, w)} ${w}w`).join(', ')}"`;
 const render = () => { const v = V[i], n = nm(v);
-  const G = ON ? [[1, `${n} tint, open, with its cap`], [2, `${n} tint, closed`, 'Net wt. 10 g'], [3, `${n} tint stick`, `${n}, up close`], [4, `${n} tint with its box`], [5, `${n} tint box`]].map(g => [pic(g[0]), g[1], g[2]]) : T.im.map(u => [`src="${tintSrc(u, 1200)}"`, T.t]);
-  $('gal').innerHTML = G.map((g, k) => `<figure class="pk"><img ${g[0]} sizes="(max-width:900px) 100vw, ${k ? 28 : 56}vw" alt="${g[1]}"${k ? ' loading="lazy"' : ' fetchpriority="high"'}>${g[2] ? `<figcaption class="ui">${g[2]}</figcaption>` : ''}</figure>`).join(''); $('gal').scrollLeft = 0;
+  /* white pack shots (1, 4) + creatives in this shade; 'all' = creatives with all four shades */
+  const G = ON ? [[pic(1), `${n} tint, open, with its cap`, 1], [pic('features'), `${n} tint: lightweight, non-sticky, hydrating, long-lasting colour, no brush needed, for lips and cheeks`], [pic('heart'), `Heart drawn with the ${n} tint. Tap. Blend. Blush.`],
+    [pic('ribbon'), 'One tint for your lips and cheeks'], [pic('light'), `Hand holding the ${n} tint. So light you’ll forget you’re wearing it`], [pic('swipe'), `Creamy swipe of the ${n} tint. Never sticky. Always hydrating`],
+    [pic('shades', 'all'), 'Four shades: Rosè, Chèrie, Caramelle and Toffeè'], [pic('nobrush', 'all'), 'No brush or blender needed'], [pic(4), `${n} tint with its box`, 1]] : T.im.map(u => [`src="${tintSrc(u, 1200)}"`, T.t, 1]);
+  $('gal').innerHTML = G.map((g, k) => `<figure${g[2] ? ' class="pk"' : ''}><img ${g[0]} sizes="(max-width:900px) 100vw, ${k ? 28 : 56}vw" alt="${g[1]}"${k ? ' loading="lazy"' : ' fetchpriority="high"'}></figure>`).join(''); $('gal').scrollLeft = 0;
   $('dots').innerHTML = G.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('');
   $('name').innerHTML = ON ? `${n} <em>Tint</em>` : 'Lip N Cheek <em>Tint</em>'; document.title = `${ON ? n + ' – ' : ''}Lip N Cheek Tint – Monèshrey`;
   $('tone').textContent = [ON && v.s.d, 'Lip N Cheek Tint', '10 g'].filter(Boolean).join(' · ');
