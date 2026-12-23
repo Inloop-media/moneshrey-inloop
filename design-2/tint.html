@@ -83,8 +83,8 @@ let i = Math.max(0, V.findIndex(v => vid ? v.id === vid : ON && want ? v.s.s ===
 const nm = v => ON ? v.s.n : v.t, total = n => n === 1 ? T.pr : TINT_DEAL[n], multi = V.length > 1;
 const pic = (k, s = V[i].s.s) => `src="${tp(s, k, 1200)}" srcset="${[480, 900, 1200].map(w => `${tp(s, k, w)} ${w}w`).join(', ')}"`;
 const render = () => { const v = V[i], n = nm(v);
-  /* white pack shots (1, 4) + creatives in this shade; 'all' = creatives with all four shades */
-  const G = ON ? [[pic(1), `${n} tint, open, with its cap`, 1], [pic('features'), `${n} tint: lightweight, non-sticky, hydrating, long-lasting colour, no brush needed, for lips and cheeks`], [pic('heart'), `Heart drawn with the ${n} tint. Tap. Blend. Blush.`],
+  /* white box shot (4) + creatives in this shade; 'all' = creatives with all four shades */
+  const G = ON ? [[pic('first'), `${n} tint, open, with its cap`], [pic('features'), `${n} tint: lightweight, non-sticky, hydrating, long-lasting colour, no brush needed, for lips and cheeks`], [pic('heart'), `Heart drawn with the ${n} tint. Tap. Blend. Blush.`],
     [pic('ribbon'), 'One tint for your lips and cheeks'], [pic('light'), `Hand holding the ${n} tint. So light you’ll forget you’re wearing it`], [pic('swipe'), `Creamy swipe of the ${n} tint. Never sticky. Always hydrating`],
     [pic('shades', 'all'), 'Four shades: Rosè, Chèrie, Caramelle and Toffeè'], [pic('nobrush', 'all'), 'No brush or blender needed'], [pic(4), `${n} tint with its box`, 1]] : T.im.map(u => [`src="${tintSrc(u, 1200)}"`, T.t, 1]);
   $('gal').innerHTML = G.map((g, k) => `<figure${g[2] ? ' class="pk"' : ''}><img ${g[0]} sizes="(max-width:900px) 100vw, ${k ? 28 : 56}vw" alt="${g[1]}"${k ? ' loading="lazy"' : ' fetchpriority="high"'}></figure>`).join(''); $('gal').scrollLeft = 0;
