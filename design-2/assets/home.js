@@ -1,6 +1,6 @@
 /* Design 2 homepage: shade wall, manifesto, trio, season, reviews, reels, FAQ */
 (() => {
-const { S, CFG, $, lip, pk, card, pic, wa, url, note, addShade, addTrio, REV, byName, faqHTML, reveal } = window.MB;
+const { S, CFG, $, lip, pk, card, pic, wa, url, note, addShade, addTrio, REV, byName, faqHTML, reveal, addPair } = window.MB;
 
 requestAnimationFrame(() => $('hero').classList.add('on'));
 new IntersectionObserver(([en]) => $('mini').classList.toggle('on', !en.isIntersecting), { threshold: 0 }).observe($('hero'));
@@ -73,6 +73,30 @@ if (TINT && TINT_ON && $('hsNav')) {
   H.addEventListener('focusin', e => { held = e.target.matches(':focus-visible'); }); H.addEventListener('focusout', () => { held = false; });
   let x0 = null, y0; H.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   H.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) pick(dx < 0 ? 1 : 0); }, { passive: true });
+}
+
+/* spin a pair: one lipstick + one tint, both added at today's prices (no combo discount) */
+if (TINT && TINT_ON && $('combo')) {
+  const W = $('combo'), V = TINT.v, NL = S.length, NT = V.length;
+  const cimg = f => `/images-hd/combo/${f}.webp`;
+  let a = Math.max(0, S.findIndex(s => s.slug === 'shocking-pink')), b = Math.max(0, V.findIndex(v => v.s.s === 'cherie'));
+  const ch = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  W.innerHTML = `<h2 class="disp">Spin your <em>perfect pair</em></h2>
+  <div class="dF-r"><img class="dF-sw a" alt="" loading="lazy"><img class="dF-sw b" alt="" loading="lazy">${S.map(s => `<div class="dfi l"><img src="${cimg('lip-' + s.slug)}" alt="${s.n} liquid lipstick" loading="lazy"></div>`).join('')}${V.map(v => `<div class="dfi t"><img src="${cimg('tint-' + v.s.s)}" alt="Lip N Cheek Tint in ${v.s.n}" loading="lazy"></div>`).join('')}</div>
+  <div class="dF-c">${[['a', 'lipstick'], ['b', 'tint']].map(([k, n]) => `<div class="ar" role="group" aria-label="Choose a ${n}"><button type="button" data-g="${k}-1" aria-label="Previous ${n}">${ch('M14.5 5.5 8 12l6.5 6.5')}</button><span class="nm" aria-live="polite"><i></i><b></b></span><button type="button" data-g="${k}1" aria-label="Next ${n}">${ch('M9.5 5.5 16 12l-6.5 6.5')}</button></div>`).join('')}<span class="dp"></span><button class="pill solid" type="button" data-both>Add both</button></div>`;
+  W.hidden = false;
+  const [na, nb] = W.querySelectorAll('.nm'), [sa, sb] = W.querySelectorAll('.dF-sw'), LI = W.querySelectorAll('.dfi.l'), TI = W.querySelectorAll('.dfi.t');
+  const draw = () => {
+    const s = S[a], v = V[b], w = W.clientWidth, m = w < 900, g = m ? .15 : .085;
+    const put = (el, d, x, y, r, k) => { el.style.transform = `translate(-50%,-50%) translateX(${x}px) translateY(${y}%) rotate(${r}deg) scale(${k})`; el.style.opacity = d > (m ? 1 : 2) ? 0 : 1; el.style.zIndex = 9 - d; el.setAttribute('aria-hidden', d > 0); };
+    LI.forEach((el, i) => { const d = (i - a + NL) % NL; put(el, d, -w * (g + d * (m ? .2 : .112)), 0, d ? 0 : -9, d ? .62 : 1); });
+    TI.forEach((el, i) => { const d = (i - b + NT) % NT; put(el, d, w * (g + d * (m ? .24 : .122)), d ? 0 : 6, d ? 0 : 9, d ? .66 : 1); });
+    sa.src = cimg('sm-' + s.slug); sb.src = cimg('tsm-' + v.s.s);
+    na.lastChild.textContent = s.n; na.firstChild.style.background = s.c; nb.lastChild.textContent = v.s.n; nb.firstChild.style.background = v.s.c;
+    W.querySelector('.dp').innerHTML = `${fmt(s.price + TINT.pr)}<s>${fmt(s.mrp + TINT.mrp)}</s>`;
+  };
+  draw(); new ResizeObserver(draw).observe(W);
+  W.onclick = e => { const x = e.target.closest('button'); if (!x) return; if ('both' in x.dataset) return addPair(a, V[b]); const n = +x.dataset.g.slice(1); x.dataset.g[0] === 'a' ? a = (a + n + NL) % NL : b = (b + n + NT) % NT; draw(); };
 }
 
 /* reviews: one at a time */

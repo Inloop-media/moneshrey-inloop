@@ -349,6 +349,7 @@ $('bagItems').addEventListener('click', e => {
 const addItem = (it, qty = 1) => { const f = bag.find(b => b.k === it.k); f ? f.qty += qty : bag.push({ ...it, qty }); saveBag(); drawBag(); bagD.open(); };
 const addShade = (i, qty = 1) => { const s = S[i]; addItem({ k: 's' + i, n: s.n, sub: s.t, img: pk(s, 400), price: s.price, mrp: s.mrp }, qty); };
 const addTrio = ids => addItem({ k: 'trio:' + [...ids].sort().join('-'), trio: true, n: 'The Trio', sub: ids.map(i => S[i].n).join(' · '), img: pk(S[ids[0]], 400), price: 999, mrp: 1950 });
+const addPair = (i, v) => { addShade(i); addItem({ k: 'tint:' + v.s.s, n: 'Lip N Cheek Tint', sub: v.s.n, img: tp(v.s.s, '1', 480), price: TINT.pr, mrp: TINT.mrp }); }; /* one lipstick + one tint */
 drawBag();
 document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { e.preventDefault(); addShade(+b.dataset.add); } });
 
@@ -387,5 +388,5 @@ if (duoIm) { let px = 0, py = 0; duoIm.addEventListener('pointerdown', e => { px
   duoIm.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (e.detail && Math.hypot(e.clientX - px, e.clientY - py) > 10) { e.preventDefault(); return; }
     if (!matchMedia('(max-width:900px)').matches) return; e.preventDefault();
     duoIm.querySelectorAll('.duo-c').forEach(c => c.classList.toggle('on', c === a)); $('duoCap').innerHTML = `<i style="background:${a.style.getPropertyValue('--t')}"></i><b>${a.getAttribute('aria-label')}</b><small>${a.dataset.d}</small><a class="lnk" href="${a.getAttribute('href')}">Shop <span aria-hidden="true">→</span></a>`; }); }
-window.MB = { tintUrl, tp, tintCards, MULTI, tintSrc, TINT_ON, tpic, TINT, TINT_DEAL, TINT_USP, addTint, CFG, S, FAM, REV, FAQ, $, fmt, lip, pk, img, pic, wa, url, bySlug, byName, eta, card, note, addItem, addShade, addTrio, openBag: () => bagD.open(), reviewsHTML, faqHTML, reveal };
+window.MB = { tintUrl, tp, tintCards, MULTI, tintSrc, TINT_ON, tpic, TINT, TINT_DEAL, TINT_USP, addTint, CFG, S, FAM, REV, FAQ, $, fmt, lip, pk, img, pic, wa, url, bySlug, byName, eta, card, note, addItem, addShade, addTrio, addPair, openBag: () => bagD.open(), reviewsHTML, faqHTML, reveal };
 })();
