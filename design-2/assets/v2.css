@@ -630,9 +630,9 @@ html, body { overflow-x: clip; }
 
 /* footer social icons (Shopify footer) */
 .foot .soc { display:flex; flex-wrap:wrap; gap:10px; }
-.foot .soc a { width:40px; height:40px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; color:var(--ox); transition:background .3s, color .3s; }
-.foot .soc a:hover { background:var(--ox); color:var(--cream); }
-.foot .soc svg { width:17px; height:17px; }
+.foot .soc a { width:44px; height:44px; border:1px solid rgba(243,220,220,.45); border-radius:50%; display:grid; place-items:center; color:var(--cream); transition:background .3s, color .3s; }
+.foot .soc a:hover { background:var(--cream); color:var(--ox); }
+.foot .soc svg { width:20px; height:20px; }
 .foot .legal a { text-decoration:underline; text-underline-offset:3px; }
 
 /* ===== performance: nothing heavy repaints while scrolling ===== */
@@ -938,3 +938,7 @@ button.upsell-b[hidden] { display:none; } button.upsell-b { width:100%; border:0
 @media(prefers-reduced-motion:reduce){.dF *{transition:none!important}}
 @media(max-width:900px){.dF{min-height:0;padding:30px 0 28px}.dF-r{height:400px}.dF-r .dfi.l img{height:270px}.dF-r .dfi.t img{height:172px}.dF-sw{height:min(320px,82vw)}.dF-sw.a{transform:translate(34%,-50%) rotate(4deg)}.dF-sw.b{transform:translate(-36%,-50%) scaleX(-1) rotate(4deg)}.dF-c{padding-inline:20px;justify-content:space-between}.dF .dp{margin-top:8px}.dF .pill{margin-top:8px}}
 @media(max-width:350px){.dF-r .dfi.l img{height:230px}.dF-r .dfi.t img{height:146px}.dF-c{padding-inline:14px}.dF .pill{padding:0 20px}}
+
+/* phone and tablet: hamburger icon, 44px tap area, lines start at the page margin */
+.menu svg, .mm svg { display:block; }
+@media (max-width:900px) { .nav, .sh { grid-template-columns:1fr auto 1fr; } .nav .menu, .sh .menu { width:44px; height:44px; padding:0; margin-left:-3px; display:flex; align-items:center; justify-content:flex-start; } .mini .mm { width:36px; height:36px; padding:0; display:flex; align-items:center; justify-content:center; } }

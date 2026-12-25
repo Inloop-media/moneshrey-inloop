@@ -190,7 +190,8 @@ const addTint = lines => window.MB_SHOP && !TINT.sample ? addLines(lines) : note
 document.addEventListener('click', e => { const b = e.target.closest('[data-line]'); if (b) addTint([{ id: +b.dataset.line, quantity: 1 }]); });
 
 /* ---- header (hero overlay on Home, sticky bar elsewhere) ---- */
-const navL = `<button class="menu ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button>
+const BURGER = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>';
+const navL = `<button class="menu ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">${BURGER}</button>
   ${MULTI ? `<div class="dd dd-s"><a href="/design-2/shop"${cur('/design-2/shop')}>Shop</a><div class="dd-m ui">${RANGE.map(r => `<a href="${r.u}">${r.t}<small>${r.tag || r.count}</small></a>`).join('')}<a href="/design-2/shop">Shop all</a></div></div>` : `<a href="/design-2/shop"${cur('/design-2/shop')}>Shop</a>`}
   <a href="/design-2/trio"${cur('/design-2/trio')}>The Trio</a>`;
 const navR = `<a href="/design-2/about"${cur('/design-2/about')}>About</a>
@@ -204,7 +205,7 @@ document.querySelectorAll('[data-nav]').forEach(el => {
 /* ---- body-level chrome: mini header (home), drawers, toast, WhatsApp ---- */
 const isHome = document.body.dataset.page === 'home';
 const chrome = `
-${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">Menu</button><img src="${LOGO}" alt="Monèshrey" width="94" height="20"><a href="/design-2/shop">Shop</a><a href="/design-2/find-your-shade">Find your shade</a><a href="/design-2/trio">The Trio</a><a class="bag" href="#" data-bag aria-controls="bagD">Bag <span class="bc">0</span></a></div>` : ''}
+${isHome ? `<div class="mini ui" id="mini"><button class="mm ui" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">${BURGER}</button><img src="${LOGO}" alt="Monèshrey" width="94" height="20"><a href="/design-2/shop">Shop</a><a href="/design-2/find-your-shade">Find your shade</a><a href="/design-2/trio">The Trio</a><a class="bag" href="#" data-bag aria-controls="bagD">Bag <span class="bc">0</span></a></div>` : ''}
 <a class="wa ui" id="waF" href="#" target="_blank" rel="noopener" aria-label="Ask us"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 6.5h10v-1.5H7Zm0 3.5h7v-1.5H7Z"/></svg><span>Confused about your shade? Ask us</span></a>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert>
   <div class="dr-in">
@@ -259,7 +260,7 @@ if (foot) foot.outerHTML = `
     <div><h4>Shop</h4><ul><li><a href="/design-2/shop">Shop all shades</a></li><li><a href="/design-2/find-your-shade">Find your shade</a></li><li><a href="/design-2/trio">The Trio — 3 for ₹999</a></li></ul></div>
     <div><h4>Discover</h4><ul><li><a href="/design-2/find-your-shade">Find your shade</a></li><li><a href="/design-2/about">Our story</a></li><li><a href="/design-2/#reviews">Reviews</a></li><li><a href="${CFG.INSTAGRAM}">Instagram</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="/design-2/contact">Contact us</a></li><li><a href="/design-2/help#track">Track order</a></li><li><a href="/design-2/help#shipping">Shipping</a></li><li><a href="/design-2/help#returns">Returns &amp; exchange</a></li><li><a href="/design-2/help#cancellation">Cancellation</a></li></ul></div>
-    <div><h4>Official</h4><ul><li><a href="/design-2/help#privacy">Privacy policy</a></li><li><a href="/design-2/help#terms">Terms &amp; conditions</a></li></ul></div>
+    <div><h4>Official</h4><ul><li><a href="/design-2/help#privacy">Privacy policy</a></li><li><a href="/design-2/help#terms">Terms &amp; conditions</a></li></ul><h4 style="margin-top:28px">Follow us</h4><div class="soc"><a href="${CFG.INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/></g><circle cx="17" cy="7" r="1.25"/></svg></a><a href="https://www.facebook.com/p/MoneShrey-61593633786001/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3A21 21 0 0 0 14.3 4c-2.3 0-3.9 1.4-3.9 4v2.3H7.8v3h2.6V21h3.1Z"/></svg></a></div></div>
   </div>
   <div class="legal"><span>© 2026 Monèshrey Beauty</span><span>Made for Indian skin · Waterproof · Cruelty free</span></div>
 </footer>`;
